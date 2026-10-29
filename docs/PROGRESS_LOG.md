@@ -202,3 +202,25 @@
 - All Android/iOS device rows remain `NOT EXECUTED`. No native iOS build or physical-device run exists.
 - **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
 
+## 2026-10-29 — Secure local Git baseline and traceability
+
+### Implemented and verified
+
+- Confirmed `C:\src\tourguy` as both working directory and Git root. Reviewed 62 staged files before commit.
+- Hardened ignore rules for dependencies, native/generated output, evidence, caches, IDE state, local configuration, APK/AAB/IPA files, signing keys/certificates and environment files; added LF/binary Git attributes for reproducible storage.
+- Pre-commit scans found no suspicious credential/signing filenames, private-key headers, common cloud/API token forms, credential-bearing URLs or embedded Git-author email. The only staged binaries were the approved synthetic 4K/8K PNG panoramas and WAV narration. Gitleaks was unavailable locally; its CI job remains configured but has not run because no remote/CI execution exists.
+- Reverified TypeScript compilation, 7/7 Vitest tests, 6/6 Python tests with one third-party deprecation warning, Expo Doctor 21/21, all PowerShell parsers and the unchanged APK SHA-256.
+- Created initial local source baseline commit `0f50e2345ae9d597224ddde755756910b4869bf7` with message `chore: establish TourGuy M1 verified source baseline`.
+- No remote was created; no push, deployment or publication occurred.
+
+### APK traceability limitation
+
+- The internal APK was built at 2026-10-29 11:43:36 +02:00; the initial commit was created at 16:21:48 +02:00. The APK therefore predates the commit.
+- No deliberate mobile runtime source/dependency/content-manifest change occurred during the later baseline work, but no independent pre-build source snapshot exists and the generated Android tree is ignored. The APK is identified by its own SHA-256 and must not be claimed as produced from commit `0f50e23`.
+- Documentation and repository/release-management files changed after the APK build and are included in the baseline/follow-up documentation history.
+
+### Decision
+
+- The source baseline is local and traceable; hardware verification remains `NOT EXECUTED`.
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+

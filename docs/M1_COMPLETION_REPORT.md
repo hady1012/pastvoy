@@ -94,13 +94,24 @@ The API is an in-process, read-only fixture adapter used to validate contracts. 
 | Android Expo export | Passed: 758 modules, 3.8 MB Hermes bundle, three local assets included |
 | iOS Expo export | Passed: 760 modules, 3.8 MB Hermes bundle, three local assets included |
 | PowerShell parser check | Passed for all five repository scripts, including the pnpm-independent safe installer |
-| CI secret scan | **Not executed locally:** Gitleaks is not installed and the Docker engine is not running; the Gitleaks CI job exists but has never run because the repository has no commit |
+| Secret preflight | Passed filename, staged-path, private-key, common credential-token, credential-bearing URL and personal-email scans before the baseline commit; Gitleaks remains configured in CI but was not executed locally because it is not installed and no remote/CI run exists |
 | Native Android development build | **Passed in `C:\src\tourguy`:** arm64 debug APK assembled in 6m54s; artifact SHA-256 recorded below |
 | Native Android release-evidence build | **Passed in `C:\src\tourguy`:** bundled arm64 release APK assembled in 11m33s; embedded JS and three media assets verified |
 | Neutral panorama inspection | Passed; procedural sky/horizon/grid visual, no real or historical imagery |
 | Scope scan | Passed; no AI, payments, accounts, GPS matching, AR, or Unity implementation found |
 
 Production bundle export verifies JavaScript/asset bundling only. It is not equivalent to native compilation, signing, installation, launch, GL rendering, or physical-device performance.
+
+## Local source baseline and APK traceability
+
+- Initial local baseline commit: `0f50e2345ae9d597224ddde755756910b4869bf7` (`chore: establish TourGuy M1 verified source baseline`), created 2026-10-29 at 16:21:48 +02:00.
+- Baseline contents: 62 files covering source, tests, scripts, documentation, safe configuration/lockfiles and three explicitly synthetic fixture media assets.
+- Excluded by policy and verified absent from the commit: APK/AAB/IPA artifacts, native generated projects, `node_modules`, evidence, caches, local environment files, machine-local configuration, signing keys/certificates and credential files.
+- Android candidate: 50,338,665 bytes; SHA-256 `9654d02a3e870aaabe0a7a98ca4ea9a468c0fc07118f79b34d4394be3bb6ae66`; built 2026-10-29 at 11:43:36 +02:00.
+- The APK **predates the initial commit** by approximately 4 hours 38 minutes. It was built from the short-path working tree before any source commit existed. Therefore it must not be described as produced from, reproducible from, or cryptographically attributable to commit `0f50e23`.
+- No deliberate mobile runtime source, dependency lockfile, content manifest or mobile configuration change was made between the recorded APK build and the baseline operation. Documentation, release-management scripts and repository hygiene files did change afterward. Because no independent pre-build source snapshot exists and the generated Android native tree is ignored, the complete APK/source equivalence cannot be independently established.
+- Toolchain recorded for the candidate: Node 22.19.0, pnpm 11.25.0 with hoisted workspace layout, Temurin Java 21.0.9, Expo SDK 57 / React Native 0.86.3, compile/target SDK 36, minimum SDK 29, NDK 27.1.12297006, Kotlin 2.1.20 and Gradle 9.3.1.
+- Repository is local-only. No remote was created and no push or publication occurred.
 
 ## Device benchmark evidence
 

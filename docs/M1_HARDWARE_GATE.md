@@ -88,22 +88,20 @@ Pairing codes are temporary authorization secrets: enter them locally and do not
 
 Native CMake compilation failed from the original OneDrive workspace because pnpm dependency paths produced 234-235-character object directories. A `SUBST` drive did not help because dependency paths were canonicalized. The build has since passed from `C:\src\tourguy` after a clean frozen install using the repository's hoisted pnpm layout. Continue using this short, non-synced build workspace; do not build native Android artifacts from the original OneDrive path.
 
-This repository has no commit or remote yet, so it cannot currently be cloned. Create the build-only working copy from PowerShell as follows. The command refuses to merge into an existing destination; Robocopy exit codes below 8 are success.
+The short-path repository now has a local verified source baseline. Initial baseline commit: `0f50e2345ae9d597224ddde755756910b4869bf7`. It has no remote and has not been pushed. Do not recreate the workspace from the original OneDrive folder.
+
+Continue hardware verification in `C:\src\tourguy`. If a separate local checkout is required on the same machine, clone from the local repository into a new short, non-synced path:
 
 ```powershell
-$source = 'C:\Users\user\OneDrive\Documents\ChatGPT\Tourguy 3'
-$target = 'C:\src\tourguy'
+$source = 'C:\src\tourguy'
+$target = 'C:\src\tourguy-device'
 if (Test-Path -LiteralPath $target) { throw "Target already exists: $target" }
-New-Item -ItemType Directory -Path $target | Out-Null
-robocopy $source $target /E `
-  /XD node_modules .expo .venv evidence `
-      "$source\apps\mobile\android" "$source\apps\mobile\ios"
-if ($LASTEXITCODE -ge 8) { throw "Robocopy failed with exit code $LASTEXITCODE" }
+git clone --no-hardlinks $source $target
 Set-Location -LiteralPath $target
 pnpm install --frozen-lockfile
 ```
 
-Do not use `/MIR` or delete the original workspace. The short copy is only a hardware-gate build workspace; the original remains the source of record until the founder establishes a commit/remote workflow.
+Ignored APK/evidence/native-build files are intentionally absent from a clone. Transfer the approved APK separately only when needed, verify its pinned SHA-256 before installation, and never commit it. The local repository is now the source of record, but the existing APK predates the baseline commit and is not claimed to have been produced from it.
 
 From that short Tourguy working copy in PowerShell:
 
