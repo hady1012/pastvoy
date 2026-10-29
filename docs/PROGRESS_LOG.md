@@ -224,3 +224,21 @@
 - The source baseline is local and traceable; hardware verification remains `NOT EXECUTED`.
 - **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
 
+## 2026-10-29 — Reproducible Android M1 build from Git baseline
+
+### Implemented and verified
+
+- Verified a clean local repository at source commit `59f2358ab212eaa8ba1d370c3d8088006c99040b` (tree `2155853f61cb151d508f89efd1d5a4f5f7faeb64`) with no remote.
+- Preserved the original 50,338,665-byte candidate and reverified its SHA-256 `9654d02a3e870aaabe0a7a98ca4ea9a468c0fc07118f79b34d4394be3bb6ae66` before rebuilding.
+- Pre-build verification passed: TypeScript, 7/7 Vitest tests, 6/6 Python tests, Expo Doctor 21/21, Expo dependency alignment and all PowerShell parsers.
+- Ran `scripts/android-build-development.ps1 -ReleaseEvidenceBuild -Arm64Only` without dependency, runtime, content or feature changes. The clean native regeneration and arm64 release build passed in 6m41s.
+- Produced the current internal candidate at `apps/mobile/android/app/build/outputs/apk/release/app-release.apk`: 50,338,665 bytes; SHA-256 `1356f31d3d477a260081babb85c85423b0be10ad1c5ded9e29e5c1f0ab0500b8`; package `com.tourguy.app` 0.1.0/code 1; minimum API 29; target API 36; ABI `arm64-v8a`.
+- APK Signature Scheme v2 and zip alignment passed. The signer is the generated Android debug certificate with SHA-256 `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c`; the artifact is internal-only and not production-signed.
+- Content comparison found 1,332 identical entry names with zero uncompressed payload, compressed-length or timestamp differences. The whole-file hash difference from the previous candidate is confined to APK container/signing representation; byte identity is not claimed.
+- Updated the safe installer to pin the new hash and record source commit `59f2358ab212eaa8ba1d370c3d8088006c99040b`. Preserved the old and new candidates, logs and metadata under ignored evidence storage.
+
+### Not executed / blocked
+
+- No physical Android or iOS device was used. Installation, launch, 360-degree rendering, 4K/8K performance, gyro, audio/captions, airplane mode, lifecycle, memory, thermal and accessibility tests remain `NOT EXECUTED`.
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+

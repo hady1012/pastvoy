@@ -1,13 +1,14 @@
 param(
     [string]$DeviceSerial,
     [string]$ApkPath,
-    [string]$ExpectedSha256 = '9654d02a3e870aaabe0a7a98ca4ea9a468c0fc07118f79b34d4394be3bb6ae66',
+    [string]$ExpectedSha256 = '1356f31d3d477a260081babb85c85423b0be10ad1c5ded9e29e5c1f0ab0500b8',
     [switch]$DoNotOpenChecklist
 )
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $packageName = 'com.tourguy.app'
+$candidateSourceCommit = '59f2358ab212eaa8ba1d370c3d8088006c99040b'
 $minimumSdk = 29
 $requiredAbi = 'arm64-v8a'
 $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -29,6 +30,7 @@ function Stop-WithEvidence([string]$Message) {
 Add-Report 'TourGuy M1 Android release-evidence installation'
 Add-Report "Test date/time: $((Get-Date).ToString('o'))"
 Add-Report "Repository: $repoRoot"
+Add-Report "Candidate source commit: $candidateSourceCommit"
 Add-Report 'This script does not mark visual, performance, offline, gyro, or accessibility checks as passed.'
 
 if (-not $ApkPath) {

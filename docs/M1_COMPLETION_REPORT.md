@@ -97,6 +97,7 @@ The API is an in-process, read-only fixture adapter used to validate contracts. 
 | Secret preflight | Passed filename, staged-path, private-key, common credential-token, credential-bearing URL and personal-email scans before the baseline commit; Gitleaks remains configured in CI but was not executed locally because it is not installed and no remote/CI run exists |
 | Native Android development build | **Passed in `C:\src\tourguy`:** arm64 debug APK assembled in 6m54s; artifact SHA-256 recorded below |
 | Native Android release-evidence build | **Passed in `C:\src\tourguy`:** bundled arm64 release APK assembled in 11m33s; embedded JS and three media assets verified |
+| Git-baseline Android release-evidence rebuild | **Passed from clean commit `59f2358ab212eaa8ba1d370c3d8088006c99040b`:** arm64 release APK assembled in 6m41s; exact artifact provenance and comparison evidence recorded below |
 | Neutral panorama inspection | Passed; procedural sky/horizon/grid visual, no real or historical imagery |
 | Scope scan | Passed; no AI, payments, accounts, GPS matching, AR, or Unity implementation found |
 
@@ -112,6 +113,20 @@ Production bundle export verifies JavaScript/asset bundling only. It is not equi
 - No deliberate mobile runtime source, dependency lockfile, content manifest or mobile configuration change was made between the recorded APK build and the baseline operation. Documentation, release-management scripts and repository hygiene files did change afterward. Because no independent pre-build source snapshot exists and the generated Android native tree is ignored, the complete APK/source equivalence cannot be independently established.
 - Toolchain recorded for the candidate: Node 22.19.0, pnpm 11.25.0 with hoisted workspace layout, Temurin Java 21.0.9, Expo SDK 57 / React Native 0.86.3, compile/target SDK 36, minimum SDK 29, NDK 27.1.12297006, Kotlin 2.1.20 and Gradle 9.3.1.
 - Repository is local-only. No remote was created and no push or publication occurred.
+
+### Git-baseline Android candidate (current installer target)
+
+- Source identity was verified before the build: clean `master` at commit `59f2358ab212eaa8ba1d370c3d8088006c99040b`, tree `2155853f61cb151d508f89efd1d5a4f5f7faeb64`, with no configured remote.
+- The previous candidate was copied before rebuilding to ignored audit evidence as `evidence/android-build-reproducibility/59f2358ab212eaa8ba1d370c3d8088006c99040b/previous-candidate/app-release-prebaseline-9654d02a.apk`. Its 50,338,665-byte size and SHA-256 `9654d02a3e870aaabe0a7a98ca4ea9a468c0fc07118f79b34d4394be3bb6ae66` were reverified after the copy.
+- Pre-build checks passed: TypeScript compilation, 7/7 Vitest tests, 6/6 Python tests with one third-party deprecation warning, Expo Doctor 21/21, Expo dependency alignment, and all five PowerShell parsers.
+- Exact build command: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/android-build-development.ps1 -ReleaseEvidenceBuild -Arm64Only`. It regenerated the ignored native Android project using the repository's documented clean-prebuild path and completed successfully in 6m41s (415.262 seconds total wrapper time; Gradle reported 547 tasks, 515 executed and 32 up-to-date).
+- Current internal candidate: `apps/mobile/android/app/build/outputs/apk/release/app-release.apk`, completed 2026-10-29 at 16:33:41 +02:00, 50,338,665 bytes, SHA-256 `1356f31d3d477a260081babb85c85423b0be10ad1c5ded9e29e5c1f0ab0500b8`.
+- APK metadata: package `com.tourguy.app`, version `0.1.0` / code 1, compile/target SDK 36, minimum SDK 29, and native ABI `arm64-v8a`. Zip alignment passed. APK Signature Scheme v2 verification passed with one generated Android debug signer; certificate SHA-256 is `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c`. This is not production signing.
+- Comparison with the pre-baseline candidate found identical size and 1,332 matching ZIP entry names. All uncompressed entry hashes, compressed lengths, and entry timestamps match. The APK-level SHA-256 differs at the container/signing layer; no embedded runtime payload difference was detected. Byte identity is neither expected nor claimed.
+- Ignored evidence includes the preserved old/new APK copies, full build log, AAPT badging, signing verification, zip-alignment result, and content-comparison summary under `evidence/android-build-reproducibility/59f2358ab212eaa8ba1d370c3d8088006c99040b/`.
+- Toolchain: Node 22.19.0, pnpm 11.25.0 with the committed hoisted layout, Temurin Java 21.0.9, Expo SDK package 57.0.31 (Expo CLI 57.0.32), React Native 0.86.3, Gradle 9.3.1, Android build tools 36.0.0, compile/target SDK 36, minimum SDK 29, NDK 27.1.12297006, Kotlin 2.1.20 and KSP 2.1.20-2.0.1.
+- The installer now pins the current candidate hash and records its source commit. The previous candidate remains separately preserved for audit but is no longer an approved install target.
+- No APK was installed or launched. Every physical Android and iOS row remains `NOT EXECUTED`; M1 remains open.
 
 ## Device benchmark evidence
 

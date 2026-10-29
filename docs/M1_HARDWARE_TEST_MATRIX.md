@@ -12,12 +12,16 @@ This matrix is the authoritative execution checklist for the M1 hardware gate. A
 |---|---|
 | Artifact | `apps/mobile/android/app/build/outputs/apk/release/app-release.apk` |
 | Package / version | `com.tourguy.app` / `0.1.0` (`versionCode` 1) |
-| SHA-256 | `9654d02a3e870aaabe0a7a98ca4ea9a468c0fc07118f79b34d4394be3bb6ae66` |
+| Source commit | `59f2358ab212eaa8ba1d370c3d8088006c99040b` |
+| SHA-256 | `1356f31d3d477a260081babb85c85423b0be10ad1c5ded9e29e5c1f0ab0500b8` |
 | Size | 50,338,665 bytes |
 | ABI | `arm64-v8a` only |
 | Android compatibility | Minimum API 29 (Android 10); target API 36 |
-| Signing | APK Signature Scheme v2; generated Android debug certificate |
+| Signing | APK Signature Scheme v2; generated Android debug certificate; certificate SHA-256 `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c` |
+| Build provenance | Clean committed source; `scripts/android-build-development.ps1 -ReleaseEvidenceBuild -Arm64Only`; build completed 2026-10-29 16:33:41 +02:00 |
 | Intended use | Internal M1 hardware verification only; not production-signed or publishable |
+
+The superseded pre-baseline candidate is retained only as ignored audit evidence at `evidence/android-build-reproducibility/59f2358ab212eaa8ba1d370c3d8088006c99040b/previous-candidate/app-release-prebaseline-9654d02a.apk`. Its SHA-256 is `9654d02a3e870aaabe0a7a98ca4ea9a468c0fc07118f79b34d4394be3bb6ae66`; it is no longer the installer default and must not be substituted for the approved candidate above.
 
 ## Required run identifiers
 

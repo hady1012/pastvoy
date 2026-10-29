@@ -158,7 +158,7 @@ powershell -NoProfile -ExecutionPolicy Bypass `
   -Arm64Only
 ```
 
-The verified local evidence artifact is `apps/mobile/android/app/build/outputs/apk/release/app-release.apk`, 50,338,665 bytes, SHA-256 `9654d02a3e870aaabe0a7a98ca4ea9a468c0fc07118f79b34d4394be3bb6ae66`. It is arm64-only and signed with the generated Android debug certificate for controlled testing only. Verify the hash again before installation. Do not silently substitute Expo Go.
+The verified local evidence artifact is `apps/mobile/android/app/build/outputs/apk/release/app-release.apk`, built from source commit `59f2358ab212eaa8ba1d370c3d8088006c99040b`, 50,338,665 bytes, SHA-256 `1356f31d3d477a260081babb85c85423b0be10ad1c5ded9e29e5c1f0ab0500b8`. It is arm64-only and signed with the generated Android debug certificate for controlled testing only. Verify the hash again before installation. Do not silently substitute Expo Go or the superseded pre-baseline APK.
 
 ### 5. Evidence collection
 
