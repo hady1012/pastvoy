@@ -1,0 +1,204 @@
+# Progress Log
+
+## 2026-10-28 — Phase 0 and M1 repository foundation
+
+### Implemented and verified
+
+- Repository state and toolchain inspected.
+- Project baseline and master prompt read completely.
+- Phase 0 documentation, architecture decisions, risks, contracts, fixture-backed API, and mobile synthetic slice added.
+- `pnpm verify`: TypeScript compilation passed; 7 Vitest tests passed across contracts and mobile logic.
+- `python -m pytest services/api/tests`: 6 API and asset-integrity tests passed.
+- `expo-doctor`: 21/21 checks passed.
+- Expo production export: Android and iOS Hermes bundles completed and included the local panorama and narration assets.
+
+### Implemented but not verified
+
+- Physical-device panorama performance, memory, thermal behavior, lifecycle stability, airplane-mode playback, and assistive-technology operation.
+- Native Android/iOS compilation and signing; only Metro/Expo production bundle export was available on this Windows host.
+
+### Planned
+
+- Content-rights/site selection matrix with real partner evidence.
+- Licensed historical pack, download manager, generated API client, persistence, optional location, and field testing.
+
+### Blocked
+
+- Authentic historical experience: no approved pilot site, licensed reconstruction assets, or named expert reviewer.
+- M1 device gate: requires representative physical iPhone and Android hardware.
+
+### M1 stop boundary
+
+- Founder conditions were audited: the prototype contains no AI, payments, accounts, GPS matching, AR, Unity, production backend, or authentic historical claim.
+- Package compatibility check passed and the procedural panorama was visually confirmed neutral.
+- No Android device tooling or iOS device tooling is available on this Windows host; therefore no physical-device benchmark is claimed.
+- Work stops at M1. See `docs/M1_COMPLETION_REPORT.md` for the handoff and exact recommendation.
+
+## 2026-10-28 — M1 hardware-gate preparation
+
+### Verified
+
+- Repository implementation, pinned dependencies, tests, Phase 0 documents, and M1 report exist.
+- Added Expo development client; `expo install --check` reports dependencies up to date.
+- Added direct 4K/8K first-frame and FPS sampling inside the panorama render loop.
+- Android SDK 35/36, build-tools 35/36, command-line tools, ADB, and Java 21 are present.
+- Environment/readiness, build/install, and evidence-collection scripts reject emulator serials and default all unexecuted manual rows to `NOT EXECUTED`.
+- Expo Android prebuild completed.
+
+### Failed or blocked
+
+- Gradle debug APK build did not complete because the Kotlin Gradle plugin dependency fetch stalled; the bounded attempt was stopped. No APK or install result exists.
+- ADB reports no connected physical Android device. No device protocol or measurements were executed.
+- iOS local tooling is unavailable on Windows; no EAS cloud build was authorized or started.
+
+### Decision
+
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+
+## 2026-10-29 — M1 hardware-gate execution
+
+### Verified
+
+- Re-audited the repository, implementation, pinned dependencies, M1 documents, generated Android project, and Git state. The repository remains on `master` with no commits and all project files untracked.
+- Environment: Windows 11 build 26300; Node 22.19.0; pnpm 11.25.0; Python 3.13.7; Temurin Java/Javac 21.0.9; Android SDK at the default user path; ADB 1.0.41 / platform-tools 37.0.1.
+- `pnpm verify`: TypeScript passed; 7/7 Vitest tests passed.
+- `.\.venv\Scripts\python.exe -m pytest services/api/tests`: 6/6 passed with one Starlette/AnyIO deprecation warning. The unqualified system Python command failed because pytest is intentionally installed only in `.venv`.
+- `pnpm dlx expo-doctor apps/mobile`: 21/21 passed. `expo install --check`: dependencies up to date.
+- Android and iOS Expo exports passed (758/760 modules respectively); each produced a 3.8 MB Hermes bundle containing the synthetic 4K/8K panoramas and WAV narration.
+- All four PowerShell scripts passed parser validation.
+
+### Failed or not executed
+
+- Three native Android build invocations did not produce an APK. After resolving SDK environment and dependency-download issues, the reproducible blocker was Expo Modules Core native compilation under the long OneDrive/pnpm path: CMake reported 234-235-character object directories and Ninja failed with `build.ninja still dirty after 100 tries`.
+- An arm64-only `SUBST` retry did not shorten canonical dependency paths and additionally exposed mixed-drive Kotlin incremental-cache warnings. The mapping was removed.
+- ADB reported no attached device. Installation, startup, FPS, memory, thermal, 4K/8K device rendering, gyro, lifecycle, offline playback, audio/captions, accessibility, and fallback tests are all **NOT EXECUTED**.
+- Gitleaks is configured in CI but was not executed locally: the executable is absent and the installed Docker CLI has no running engine. With no repository commit, no CI run exists.
+
+### Decision and founder action
+
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+- Build from a short, non-synced working copy such as `C:\src\tourguy`, run `pnpm install --frozen-lockfile` in that location, connect an authorized physical Android phone, and follow `docs/M1_HARDWARE_GATE.md`. iOS remains available through an existing Mac/iPhone Personal Team path, or an explicitly approved EAS physical-device build.
+
+## 2026-10-29 — Android build recovery in short workspace
+
+### Implemented and verified
+
+- The existing arm64 hoisted-layout attempt was confirmed complete and failed; it was not still running or interrupted. Its log ends with the Expo Modules Core `build.ninja still dirty after 100 tries` error and no APK.
+- Verified `nodeLinker: hoisted`, then removed stale dependency-layout influence by preserving the generated dependency trees under ignored evidence storage and performing a clean `pnpm install --frozen-lockfile`.
+- Verified Expo autolinking resolves native modules directly from `C:\src\tourguy\node_modules`, with no `.pnpm` native `sourceDir`.
+- Arm64-only, non-parallel development build passed in 6m54s and produced `app-debug.apk` (102,002,433 bytes; SHA-256 `9fb4bb8feaa32ce75f38a2c629af69309d5c757ea7779e36a1949dcc29fef72f`).
+- Arm64-only release-evidence build passed in 11m33s and produced `app-release.apk` (50,338,665 bytes; SHA-256 `9654d02a3e870aaabe0a7a98ca4ea9a468c0fc07118f79b34d4394be3bb6ae66`).
+- Both artifacts identify as `com.tourguy.app` version `0.1.0` / code 1, minimum SDK 29, target SDK 36, and contain only the `arm64-v8a` ABI.
+- The release APK passed APK Signature Scheme v2 verification with the generated debug certificate and contains the embedded JavaScript bundle plus the synthetic 4K/8K panorama and WAV narration assets.
+
+### Implemented but not verified
+
+- The release-evidence artifact is self-contained at package inspection level. Offline launch/playback, audio, captions, 4K/8K rendering, gyro, lifecycle recovery, accessibility, FPS, memory, startup, and thermal behavior remain unverified on hardware.
+- The Android APKs were not installed or launched because ADB reported no connected device.
+
+### Planned
+
+- Execute the existing Android physical-device protocol using the release-evidence APK, then execute the equivalent iPhone protocol through an existing Mac/Personal Team or a separately approved EAS device build.
+- `TourGuy Discover — Worldwide Offline-First Travel Discovery` is recorded in the roadmap as a future product proposal only. It is not part of M1 or authorized implementation work.
+
+### Blocked and decision
+
+- Physical Android verification is blocked on an authorized arm64 Android phone. Physical iOS verification is blocked on access to a supported iPhone build/install path.
+- Authentic historical content remains blocked on site approval, rights, source material, and qualified expert review.
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+
+## 2026-10-29 — PowerShell environment recovery and safe installer
+
+### Implemented and verified
+
+- Root cause of normal-PowerShell `pnpm` failure: Node 22.19.0 and Corepack 0.34.0 were on the persisted machine PATH, and `C:\Users\user\AppData\Roaming\npm` was already on user PATH, but no pnpm shim existed there. Codex had supplied pnpm only through its private process PATH.
+- The project declares `pnpm@11.25.0`; `C:\Program Files\nodejs\corepack.cmd pnpm --version` resolved exactly 11.25.0. Corepack created user-scoped pnpm/pnpx shims in the existing npm-bin directory. No PATH entry or application dependency changed.
+- A fresh `powershell.exe -NoProfile` process reconstructed from persisted machine plus user PATH resolved pnpm 11.25.0 and ran `pnpm android:check` successfully.
+- Added `scripts/android-install-release-evidence.ps1`, which does not require pnpm and safely verifies the pinned APK hash, SDK/ADB, physical-device identity, authorization, API/ABI compatibility, installation, package presence, launch process, immediate crash/ANR log scan, and evidence capture.
+- The script passed PowerShell parsing and an actual no-device safety run. It reverified the 50,338,665-byte release APK and expected SHA-256, then refused installation and wrote an evidence report because ADB listed no device.
+
+### Implemented but not verified
+
+- The install/launch/evidence branches are implemented but could not execute without a connected authorized physical phone.
+
+### Planned
+
+- Connect one compatible physical arm64 Android phone and rerun the installer, then complete the guided M1 protocol.
+
+### Blocked and decision
+
+- APK installation, launch observation, startup, panorama, offline, lifecycle, gyro, performance, thermal, and accessibility checks remain `NOT EXECUTED` because no physical device is connected.
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+
+## 2026-10-29 — Live Android installation attempt
+
+### Implemented and verified
+
+- Workspace, Node 22.19.0, pnpm 11.25.0, Java 21.0.9, Android SDK, ADB 1.0.41/platform-tools 37.0.1, APK package metadata, size, and expected SHA-256 were reverified.
+- ADB server health and host features were readable. The server process was running from the expected Android SDK.
+- `pnpm android:check` and `adb devices -l` both completed and returned an empty device list.
+- `adb mdns services` found no previously paired Wireless debugging service on the local network.
+- Read-only Windows Plug-and-Play inspection found no present Android, ADB, MTP/WPD, unknown, or failing USB device. The connected USB list contained only host/root infrastructure and an existing unrelated composite device. No relevant Android OEM/WinUSB text match was found in the installed driver inventory.
+- The safe installer reran, verified APK integrity, refused installation, exited nonzero, and saved `evidence/android-install/20261029-115818/installation-report.txt` plus ADB version/device output.
+
+### Implemented but not verified
+
+- APK installation, package confirmation, launch, screenshot/UI hierarchy capture, and launch crash scan remain implemented in the installer but were not reached.
+
+### Planned
+
+- After Windows enumerates one authorized arm64 Android 10+ phone, rerun the existing installer and continue with the documented automated and guided M1 protocol.
+
+### Blocked and decision
+
+- Physical-device detection is blocked before ADB authorization: Windows currently does not enumerate a phone over USB. Installation and every application/device test remain `NOT EXECUTED`.
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+
+## 2026-10-29 — Automatic Android connection recovery
+
+### Implemented and verified
+
+- `adb server-status` confirmed platform-tools 37.0.1 with healthy USB and mDNS backends, an existing host key, and no attached/offline/unauthorized device.
+- Present and historical Windows PnP inspection found no Android, ADB, or phone MTP hardware instance; present USB devices had no error state. Recent System PnP/USB events contained no phone arrival or driver failure.
+- The standard Microsoft MTP class driver is active. No SDK Google USB driver directory and no recognizable Android OEM/WinUSB driver inventory entry were found. Because Windows exposes no phone hardware ID, installing or binding any driver would be speculative and was not attempted.
+- An ADB server restart was intentionally not performed: the server is healthy, no device is offline, and Windows has not enumerated hardware for a restarted server to discover.
+- ADB supports `pair`, `connect`, and mDNS discovery. The host ADB key exists, but there is no wireless known-host record, `adb mdns services` found no service, and `adb devices -l` remained empty. No IP address was scanned or guessed.
+- The safe installer reverified the expected APK and stopped nonzero before installation. Evidence: `evidence/android-install/20261029-120908`.
+
+### Implemented but not verified
+
+- USB and wireless install/launch paths remain ready but unexecuted because neither exposes an authorized physical phone.
+
+### Planned
+
+- Reconnect with a data cable/direct port and enable the correct phone-side USB mode, or complete Android's Wireless debugging pairing flow and supply its displayed endpoint/code.
+
+### Blocked and decision
+
+- APK installation, application launch, automated M1 collection, and all manual device tests remain `NOT EXECUTED` pending physical phone interaction or explicit wireless pairing authorization.
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+
+## 2026-10-29 — Professional M1 hardware-verification handoff
+
+### Implemented and verified
+
+- Reverified the existing internal Android candidate without rebuilding: `com.tourguy.app` 0.1.0/code 1, arm64-v8a, minimum API 29, 50,338,665 bytes, expected SHA-256, APK Signature Scheme v2 with the generated Android debug certificate.
+- Reverified the successful Gradle release log, embedded candidate path, repository state and `nodeLinker: hoisted` workspace configuration. The repository remains on `master` with no commits or remote and all project files untracked.
+- Added `docs/M1_HARDWARE_TEST_MATRIX.md` as the authoritative Android/iOS matrix. Every device test defines preconditions, exact steps, expected result, evidence and status; all rows start `NOT EXECUTED`.
+- Minimally extended the existing safe installer so a successful authorized-device run saves and opens a dated manual checklist tied to the matrix. Hash/device/install/launch behavior is unchanged.
+- Aligned README, hardware gate, test plan and completion report around the same internal candidate, single Android entry point, two controlled iOS routes and explicit M1 completion criteria.
+- Post-handoff validation passed: TypeScript compilation, 7/7 Vitest tests, 6/6 Python tests (one third-party deprecation warning), Expo Doctor 21/21, Expo dependency alignment, and all five PowerShell parsers. Validation caught and corrected a checklist here-string parsing issue before handoff; no device or install action occurred.
+
+### Implemented but not verified
+
+- The installer's successful-device checklist creation/opening path is parser-verified but cannot execute until an authorized physical Android device is available.
+
+### Planned
+
+- Execute the matrix on the approved Android phone and physical iPhone, resolve critical defects, then record founder acceptance.
+
+### Blocked and decision
+
+- All Android/iOS device rows remain `NOT EXECUTED`. No native iOS build or physical-device run exists.
+- **M1 remains OPEN / NO-GO. M2 remains unauthorized.**
+

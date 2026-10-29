@@ -1,0 +1,60 @@
+# Roadmap
+
+Ranges are planning estimates, not promises. No phase advances on documentation alone.
+
+## Phase 0 / M1 — feasibility and trustworthy local slice (7–12 working days)
+
+- Complete project documentation and ADR-001.
+- Validate the lightweight panorama on physical iPhone and mid-range Android devices.
+- Demonstrate the guest/manual/scene/transcript/sources journey using a synthetic fixture.
+- Record performance, memory, thermal, lifecycle, accessibility, and offline evidence.
+
+**Gate:** both physical-device runs complete without crash or blank canvas; touch and fallback work; no unlicensed or misleading content is present.
+
+## Phase 1 — foundation and catalog integration (2–3 weeks)
+
+- CI and reproducible fresh-clone setup.
+- OpenAPI-generated mobile client.
+- Catalog persistence and migrations when requirements stabilize.
+- Content-rights matrix and selected pilot partner.
+
+**Gate:** CI green, API/client contract tests pass, and a rights-cleared content-production plan exists.
+
+## Phase 2 — licensed immersive vertical slice (3–5 weeks)
+
+- Replace the synthetic fixture with one reviewed, licensed site/era pack.
+- Narration, captions, credits, confidence, and source mappings.
+- Download, verification, recovery, and offline playback.
+
+**Gate:** end-to-end evidence on representative Android and iPhone hardware plus historical and licensing approval.
+
+## Phase 3 — location, robustness, accessibility, and field test (2–4 weeks)
+
+- Optional nearby candidate ranking and manual confirmation.
+- Low-storage, weak-network, interruption, reduced-motion, RTL, and assistive-technology coverage.
+
+**Gate:** repeatable field report and remediated critical findings.
+
+## Phase 4 — AI guide (optional P1, 3–4 weeks)
+
+- Reviewed corpus, citation/abstention evaluation, privacy controls, throttling, and spend caps.
+
+## Phase 5 — closed pilot and expansion (4–8+ weeks)
+
+- Visitor validation, operator feedback, privacy materials, quality metrics, and evidence-based expansion decision.
+
+## Future product proposal — TourGuy Discover
+
+**Worldwide Offline-First Travel Discovery** is a future direction only. It is not part of M1, is not authorized for implementation, and does not change any current milestone gate.
+
+Potential capabilities, subject to evidence, licensing, partnerships, and later founder approval:
+
+- Explore selected countries, cities, attractions, and nearby historical or tourist destinations.
+- Save favorite places and suggested itineraries.
+- Download selected country or regional travel packs with offline descriptions, licensed maps, supported routes, narration, subtitles, and licensed historical scenes.
+- Offer **Take Me Back** only where an approved reconstruction, source record, expert review, and redistribution rights exist.
+- Evaluate a source-grounded AI historical guide later, with a curated offline FAQ when live AI is unavailable.
+- Show clear status for content that is downloaded and usable offline.
+
+This proposal does not promise complete country coverage or fully offline AI. Tourguy must not scrape or redistribute unlicensed maps, images, panoramas, or 360-degree assets.
+

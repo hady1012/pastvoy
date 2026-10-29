@@ -1,0 +1,24 @@
+{
+  "landmarks": [
+    {
+      "id": "synthetic-demonstration-site",
+      "name": { "en": "Synthetic Demonstration Site" },
+      "summary": {
+        "en": "An engineering fixture that depicts no real landmark or historical period."
+      },
+      "status": "fixture"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "synthetic-panorama-experience",
+      "landmark_id": "synthetic-demonstration-site",
+      "title": { "en": "Panorama Feasibility Scene" },
+      "era_label": { "en": "No historical era — synthetic fixture" },
+      "evidence_confidence": "artistic",
+      "content_pack_id": "synthetic-panorama-v1",
+      "synthetic_fixture": true
+    }
+  ]
+}
+

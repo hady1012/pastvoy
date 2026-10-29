@@ -1,0 +1,36 @@
+{
+  "name": "@tourguy/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@tourguy/contracts": "workspace:*",
+    "expo": "57.0.31",
+    "expo-asset": "57.0.20",
+    "expo-audio": "57.0.5",
+    "expo-build-properties": "57.0.22",
+    "expo-dev-client": "57.0.20",
+    "expo-gl": "57.0.2",
+    "expo-sensors": "57.0.3",
+    "expo-system-ui": "57.0.4",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.13",
+    "@types/three": "0.186.0",
+    "babel-preset-expo": "57.0.16",
+    "typescript": "6.0.3",
+    "vitest": "5.0.5"
+  }
+}
+

@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Tourguy",
+    "slug": "tourguy",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tourguy.app"
+    },
+    "android": {
+      "package": "com.tourguy.app"
+    },
+    "plugins": [
+      "expo-audio",
+      [
+        "expo-build-properties",
+        {
+          "android": { "minSdkVersion": 29 },
+          "ios": { "deploymentTarget": "16.4" }
+        }
+      ]
+    ]
+  }
+}
+

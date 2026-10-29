@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Keep native module paths below Windows/CMake object-path limits.
+# Expo documents this as the supported fallback when isolated pnpm installs
+# cause native build failures in monorepos.
+nodeLinker: hoisted
+

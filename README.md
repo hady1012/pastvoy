@@ -1,0 +1,80 @@
+# Tourguy
+
+Tourguy is a mobile-first historical time-travel experience. The first pilot is intentionally narrow: a guest chooses one curated site, opens one historically reviewed 360-degree experience, listens to narration, reads captions, and can inspect sources and reconstruction uncertainty.
+
+## Current status
+
+**Phase 0 / M1 feasibility.** The repository contains planning documentation, typed content-pack contracts, a local synthetic mobile demonstration, and a read-only catalog API. It does **not** contain an authentic historical reconstruction, production deployment, approved pilot site, or verified content license.
+
+The bundled demonstration is an engineering fixture. It is not a depiction of Caesarea or any real historical place.
+
+Android native compilation is verified for the internal arm64 release-evidence APK documented in [docs/M1_HARDWARE_TEST_MATRIX.md](docs/M1_HARDWARE_TEST_MATRIX.md). The artifact is debug-certificate signed and is not a production release. Installation, physical Android execution, native iOS execution, offline playback, runtime performance, stability, and accessibility remain **NOT EXECUTED**; M1 is still open.
+
+## Architecture
+
+- `apps/mobile`: Expo SDK 57 / React Native 0.86 application and lightweight Three.js panorama spike.
+- `packages/contracts`: shared Zod schemas and TypeScript types for immutable content packs.
+- `services/api`: FastAPI modular-monolith foundation with a fixture-backed read-only catalog.
+- `content/fixtures`: non-production demonstration metadata and generated local assets.
+- `docs`: product, architecture, risk, historical-integrity, testing, and roadmap records.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DECISIONS.md](docs/DECISIONS.md).
+The verified scope, results, limitations, and remaining hardware gate are recorded in [docs/M1_COMPLETION_REPORT.md](docs/M1_COMPLETION_REPORT.md).
+Founder-ready Android/iOS build and evidence instructions are in [docs/M1_HARDWARE_GATE.md](docs/M1_HARDWARE_GATE.md).
+The authoritative row-by-row device checklist and completion criteria are in [docs/M1_HARDWARE_TEST_MATRIX.md](docs/M1_HARDWARE_TEST_MATRIX.md).
+
+## Prerequisites
+
+- Node.js 22.13 or newer
+- pnpm 11
+- Python 3.13 (3.11+ is expected to work)
+- Xcode/Android Studio and physical devices for the renderer acceptance gate
+
+## Setup and verification
+
+```powershell
+pnpm install
+pnpm verify
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r services/api/requirements-dev.txt
+python -m pytest services/api/tests
+```
+
+Start the API:
+
+```powershell
+python -m uvicorn services.api.app.main:app --reload
+```
+
+Start the mobile development server:
+
+```powershell
+pnpm mobile
+```
+
+Check the local Android toolchain without launching an emulator:
+
+```powershell
+pnpm android:check
+```
+
+See the hardware-gate document before building or installing; emulator results do not satisfy M1.
+
+Use an Expo development build for physical-device GL verification. Simulator results do not satisfy the M1 gate.
+
+For the approved existing Android evidence candidate, use the single founder entry point; it verifies the pinned hash, refuses emulators or ambiguous devices, installs/launches, saves evidence, and opens the manual checklist:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File scripts\android-install-release-evidence.ps1
+```
+
+## Safety and content rules
+
+- Never present a reconstruction as authentic until its sources, uncertainties, reviewer, and redistribution rights are recorded and approved.
+- Never add secrets or production data to the repository.
+- Core use remains guest-first and manual site selection must work without location permission.
+- RSTBIT is a separate project and must not be accessed or copied into this repository.
+

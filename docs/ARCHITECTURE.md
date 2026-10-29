@@ -1,0 +1,63 @@
+# Architecture
+
+## Decision summary
+
+The pilot uses a React Native application with a lightweight panorama renderer. Unity is a contingency for a later confirmed navigable-3D requirement, not part of the first slice. The server begins as a FastAPI modular monolith. PostgreSQL/PostGIS, object storage, and CDN delivery are introduced only with their dependent features.
+
+## Components
+
+```text
+Mobile application
+  -> local validated content pack (M1)
+  -> versioned read-only Catalog API (next integration)
+       -> fixture repository (now)
+       -> PostgreSQL/PostGIS repository (when nearby lookup begins)
+  -> immutable media pack in object storage/CDN (when licensed content exists)
+```
+
+The panorama canvas is isolated behind a small component interface. Application navigation, captions, source disclosure, accessibility, downloads, and audio remain native React Native UI.
+
+## Modules
+
+- `catalog`: landmarks and manual search.
+- `experiences`: eras, experience metadata, confidence, and review status.
+- `content_packs`: immutable manifest, asset integrity, compatibility, and offline lifecycle.
+- `historical_sources`: provenance, claim mappings, rights, and reviewer decisions.
+- `locations`: deferred nearby lookup using PostGIS and ephemeral coordinates.
+- `ai_guide`: P1-only reviewed retrieval and response evaluation.
+
+## Content-pack lifecycle
+
+`not_downloaded -> downloading -> verifying -> ready`
+
+Recoverable exits are `failed` and `outdated`. A pack becomes `ready` only after schema, total-size, per-asset size, and SHA-256 checks pass. Unknown paths, unsupported schema versions, duplicate asset IDs, or unsafe URLs are rejected.
+
+## Security boundaries
+
+- Provider secrets remain server-side.
+- Pack downloads use HTTPS and, when required, short-lived signed URLs.
+- Exact location is processed ephemerally and excluded from analytics by default.
+- The client does not trust manifest paths, declared lengths, checksums, or MIME types.
+- Historical documents and retrieved AI context are untrusted input and cannot override system policy.
+
+## API
+
+Implemented fixture-backed endpoints:
+
+- `GET /health`
+- `GET /v1/landmarks?query=`
+- `GET /v1/landmarks/{landmark_id}/experiences`
+- `GET /v1/experiences/{experience_id}`
+- `GET /v1/content-packs/{pack_id}/manifest`
+
+Deferred endpoints:
+
+- `GET /v1/nearby?lat=&lon=` after privacy and field validation.
+- `POST /v1/ai-guide/query` in P1 only.
+
+OpenAPI is the server/client contract source. Generated clients must be reproducible and checked for drift in CI when mobile/API integration begins.
+
+## Operational direction
+
+Use structured logs without precise coordinates or raw questions. Add crash monitoring only after its privacy configuration and retention are documented. Redis, Kubernetes, microservices, and mandatory identity are explicitly out of scope.
+
