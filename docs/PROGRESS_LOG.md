@@ -1,5 +1,25 @@
 # Progress Log
 
+## 2026-11-04 — Flutter M2 offline browsing MVP
+
+### Implemented and verified
+
+- Preserved the Expo M1 implementation and introduced the intended Flutter mobile direction under `apps/flutter_mobile`.
+- Implemented the complete Home → Discover → Site Details → Take Me Back preview journey using Material 3 and feature-oriented presentation, domain, and local-data layers.
+- Added four local demonstration profiles, search, category/country filters, illustrated placeholder thumbnails, responsive layouts, accessible controls, and an empty-search recovery state.
+- Clearly labels all profiles as demonstration content and the Take Me Back screen as a non-interactive preview. No licensed imagery or historically reviewed narrative is claimed.
+- Initial browsing is genuinely offline: it performs no network request and requires no account, backend, GPS, AI service, or paid provider.
+- `dart format .` completed, `flutter analyze` reported no issues, and 6/6 focused widget tests passed.
+
+### Deferred
+
+- Interactive panorama, narration, captions, gyro, content-pack verification, licensed historical content, location, maps, and AI guidance.
+- Android 15/API 35 emulator evidence is recorded separately under ignored `evidence/flutter-m2` storage; physical-device M1 gates remain unchanged.
+
+### Decision
+
+- **M2 GO for the scoped offline Flutter browsing MVP.** The app built, installed, and launched on the existing Android 15/API 35 emulator. The Home → Discover → Petra search → Site Details → Take Me Back preview journey was exercised successfully and captured. Interactive 360° functionality and historically reviewed content remain explicitly outside M2.
+
 ## 2026-10-28 — Phase 0 and M1 repository foundation
 
 ### Implemented and verified

@@ -1,0 +1,166 @@
+import 'package:flutter/material.dart';
+
+import '../../experience/presentation/take_me_back_screen.dart';
+import '../domain/destination.dart';
+import 'widgets/destination_artwork.dart';
+import 'widgets/destination_card.dart';
+
+class DestinationDetailsScreen extends StatelessWidget {
+  const DestinationDetailsScreen({required this.destination, super.key});
+
+  final Destination destination;
+
+  void _startPreview(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TakeMeBackScreen(destination: destination),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar.large(
+            title: Text(destination.name),
+            pinned: true,
+            expandedHeight: 300,
+            flexibleSpace: FlexibleSpaceBar(
+              background: DestinationArtwork(
+                destination: destination,
+                height: 300,
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 760),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 24, 20, 36),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const DemoContentBadge(),
+                      const SizedBox(height: 18),
+                      Text(
+                        destination.name,
+                        style: Theme.of(context).textTheme.displaySmall,
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 8,
+                        children: [
+                          _Metadata(
+                            icon: Icons.place_outlined,
+                            label:
+                                '${destination.location}, ${destination.country}',
+                          ),
+                          _Metadata(
+                            icon: Icons.history_edu_outlined,
+                            label: destination.period,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 26),
+                      Text(
+                        'About this profile',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        destination.summary,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(destination.description),
+                      const SizedBox(height: 24),
+                      Card(
+                        color: Theme.of(context).colorScheme.tertiaryContainer,
+                        child: const Padding(
+                          padding: EdgeInsets.all(18),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(Icons.fact_check_outlined),
+                              SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  'Demonstration content: no claim-level sources, qualified historical review, or licensed site imagery are included in M2.',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 26),
+                      Text(
+                        'Available experiences',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: destination.experiences
+                            .map(
+                              (experience) => Chip(
+                                avatar: const Icon(
+                                  Icons.check_circle_outline,
+                                  size: 18,
+                                ),
+                                label: Text(experience),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                      const SizedBox(height: 30),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          key: const Key('take-me-back-cta'),
+                          onPressed: () => _startPreview(context),
+                          icon: const Icon(Icons.history_rounded),
+                          label: const Text('Take Me Back'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Metadata extends StatelessWidget {
+  const _Metadata({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18),
+          const SizedBox(width: 7),
+          Flexible(child: Text(label)),
+        ],
+      ),
+    );
+  }
+}

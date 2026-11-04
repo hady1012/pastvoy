@@ -1,0 +1,222 @@
+import 'package:flutter/material.dart';
+
+import '../data/local_destination_repository.dart';
+import '../domain/destination.dart';
+import 'destination_details_screen.dart';
+import 'widgets/destination_card.dart';
+
+class DiscoverScreen extends StatefulWidget {
+  const DiscoverScreen({required this.repository, super.key});
+
+  final LocalDestinationRepository repository;
+
+  @override
+  State<DiscoverScreen> createState() => _DiscoverScreenState();
+}
+
+class _DiscoverScreenState extends State<DiscoverScreen> {
+  final _searchController = TextEditingController();
+  DestinationCategory? _category;
+  String? _country;
+
+  List<Destination> get _results => widget.repository.search(
+    query: _searchController.text,
+    category: _category,
+    country: _country,
+  );
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _clearFilters() {
+    _searchController.clear();
+    setState(() {
+      _category = null;
+      _country = null;
+    });
+  }
+
+  void _openDetails(Destination destination) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DestinationDetailsScreen(destination: destination),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final results = _results;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Discover')),
+      body: CustomScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Find your next story',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Browse local demonstration profiles. Historical narratives are not yet approved for release.',
+                  ),
+                  const SizedBox(height: 18),
+                  TextField(
+                    key: const Key('destination-search'),
+                    controller: _searchController,
+                    onChanged: (_) => setState(() {}),
+                    textInputAction: TextInputAction.search,
+                    decoration: InputDecoration(
+                      hintText: 'Search by destination or location',
+                      prefixIcon: const Icon(Icons.search_rounded),
+                      suffixIcon: _searchController.text.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: 'Clear search',
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() {});
+                              },
+                              icon: const Icon(Icons.close_rounded),
+                            ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Category',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        FilterChip(
+                          label: const Text('All'),
+                          selected: _category == null,
+                          onSelected: (_) => setState(() => _category = null),
+                        ),
+                        for (final category in DestinationCategory.values) ...[
+                          const SizedBox(width: 8),
+                          FilterChip(
+                            label: Text(category.label),
+                            selected: _category == category,
+                            onSelected: (_) =>
+                                setState(() => _category = category),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<String?>(
+                    initialValue: _country,
+                    decoration: const InputDecoration(
+                      labelText: 'Country',
+                      prefixIcon: Icon(Icons.public_rounded),
+                    ),
+                    items: [
+                      const DropdownMenuItem<String?>(
+                        value: null,
+                        child: Text('All countries'),
+                      ),
+                      ...widget.repository.countries.map(
+                        (country) => DropdownMenuItem<String?>(
+                          value: country,
+                          child: Text(country),
+                        ),
+                      ),
+                    ],
+                    onChanged: (value) => setState(() => _country = value),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    '${results.length} ${results.length == 1 ? 'destination' : 'destinations'}',
+                    key: const Key('result-count'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (results.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: _EmptyResults(onReset: _clearFilters),
+            )
+          else
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 32),
+              sliver: SliverLayoutBuilder(
+                builder: (context, constraints) {
+                  final columns = constraints.crossAxisExtent >= 760 ? 2 : 1;
+                  return SliverGrid.builder(
+                    itemCount: results.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      crossAxisSpacing: 16,
+                      mainAxisSpacing: 16,
+                      mainAxisExtent: 360,
+                    ),
+                    itemBuilder: (context, index) => DestinationCard(
+                      destination: results[index],
+                      onTap: () => _openDetails(results[index]),
+                    ),
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptyResults extends StatelessWidget {
+  const _EmptyResults({required this.onReset});
+
+  final VoidCallback onReset;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.search_off_rounded,
+              size: 56,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'No destinations found',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Try a different search or reset the filters.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 18),
+            OutlinedButton(
+              onPressed: onReset,
+              child: const Text('Reset filters'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

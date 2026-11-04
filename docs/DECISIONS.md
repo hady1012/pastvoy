@@ -1,5 +1,14 @@
 # Architecture Decision Records
 
+## ADR-005 — Flutter for the intended mobile product direction
+
+- **Status:** Accepted for incremental migration.
+- **Date:** 2026-11-04
+- **Decision:** Develop new mobile product increments in `apps/flutter_mobile` using Material 3, feature-oriented folders, explicit navigation, and local repositories before backend integration.
+- **Why:** The verified Windows/Android Flutter toolchain supports the current course and product-readiness goals while keeping UI, domain data, and future immersive integrations separable.
+- **Consequences:** Expo M1 remains preserved as historical feasibility evidence. Feature parity is incremental; Flutter M2 does not claim panorama, narration, content-pack verification, or licensed historical content.
+- **M2 boundary:** Local guest browsing and an honest Take Me Back preview only. No accounts, GPS, AI, streaming, or paid services.
+
 ## ADR-001 — React Native lightweight panorama for the pilot
 
 - **Status:** Accepted provisionally; physical-device gate pending.

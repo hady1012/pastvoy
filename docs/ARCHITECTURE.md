@@ -1,6 +1,23 @@
 # Architecture
 
-## Decision summary
+## Flutter M2 application track
+
+The intended mobile direction is now `apps/flutter_mobile`. M2 uses a small, feature-oriented Flutter architecture:
+
+```text
+app/theme
+  -> home presentation
+  -> discover presentation
+       -> local destination repository
+       -> destination domain model
+  -> experience presentation (honest Take Me Back preview)
+```
+
+The initial journey is offline-first and dependency-light: Material 3, explicit `Navigator` routes, immutable local demonstration data, reusable cards/artwork, and no network, account, GPS, or backend requirement. Illustrated thumbnails are placeholders rather than unlicensed site imagery. The Take Me Back screen is explicitly non-interactive until a Flutter panorama approach and licensed reviewed content are separately approved.
+
+The Expo M1 implementation and the architecture record below remain historical evidence and are not overwritten by the Flutter track.
+
+## M1 decision summary (historical Expo track)
 
 The pilot uses a React Native application with a lightweight panorama renderer. Unity is a contingency for a later confirmed navigable-3D requirement, not part of the first slice. The server begins as a FastAPI modular monolith. PostgreSQL/PostGIS, object storage, and CDN delivery are introduced only with their dependent features.
 
