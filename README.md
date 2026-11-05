@@ -4,7 +4,7 @@ Tourguy is a mobile-first historical time-travel experience. The first pilot is 
 
 ## Current status
 
-**Flutter M3 is implemented and Android-emulator verified locally.** `apps/flutter_mobile` preserves the M2 offline Home → Discover → Site Details journey and adds an interactive panorama using a clearly labeled synthetic fixture. Touch rotation, pinch/button zoom, reset, static fallback, captions timeline, transcript, and bundled-asset provenance validation were exercised on Android 15/API 35. It does **not** contain an authentic historical reconstruction, audible Flutter narration playback, production deployment, approved pilot site, or verified license for real historical content.
+**Flutter M4 is implemented and Android-emulator verified locally.** `apps/flutter_mobile` preserves the M2/M3 offline journey and adds bundled audible narration with play, pause, resume, seek, replay, completion, lifecycle handling, Android audio focus, captions synchronized to the real player position, and an independent transcript. The interactive panorama and all content remain clearly labeled synthetic engineering fixtures. It does **not** contain an authentic historical reconstruction, production deployment, approved pilot site, or verified license for real historical content. Physical-device behavior and iOS behavior remain unverified.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
@@ -15,7 +15,7 @@ Android native compilation is verified for the internal arm64 release-evidence A
 ## Architecture
 
 - `apps/mobile`: Expo SDK 57 / React Native 0.86 application and lightweight Three.js panorama spike.
-- `apps/flutter_mobile`: intended mobile direction; Material 3 Flutter M2 browsing baseline plus the synthetic, offline M3 panorama and accessibility foundation.
+- `apps/flutter_mobile`: intended mobile direction; Material 3 Flutter M2 browsing baseline, synthetic offline M3 panorama, and M4 audible narration/accessibility foundation.
 - `packages/contracts`: shared Zod schemas and TypeScript types for immutable content packs.
 - `services/api`: FastAPI modular-monolith foundation with a fixture-backed read-only catalog.
 - `content/fixtures`: non-production demonstration metadata and generated local assets.

@@ -1,5 +1,32 @@
 # Progress Log
 
+## 2026-11-05 — Flutter M4 audible narration and emulator readiness
+
+### Implemented and verified
+
+- Preserved the verified M3 baseline in local commit `e5a8cfac40b5163fa60bdcfbeedc32abebdc2ece` and created `codex/m4-audible-narration`; the verified M4 source, tests, and documentation were subsequently preserved together in a focused local baseline commit before M5 began.
+- Added bundled offline audio playback through `just_audio` 0.10.6 and speech-session handling through `audio_session` 0.2.4.
+- Added play, pause, resume, slider/±5-second seek, completion, replay, loading/error feedback, lifecycle pause/conditional resume, and noisy-route pause.
+- Captions are selected from the real audio position rather than a UI timer; the transcript remains available independently.
+- Formatting was clean, Flutter analysis reported no issues, and 15/15 tests passed. Six focused narration tests use a fake playback controller and cover state, seeking/cues, completion, failure, lifecycle, large text, and RTL.
+- Android 15/API 35 emulator verification exercised the real platform audio player. Position advanced, pause held state, resume preserved position, seeking selected the final cue, completion exposed replay, Android reported speech audio focus and a 22,050 Hz mono AudioTrack, and the transcript opened.
+- Captured debug-emulator cold-start, memory, frame, audio, lifecycle, screenshot, UI-hierarchy, and crash-scan evidence under ignored `evidence/flutter-m4/`.
+
+### Measured limitations
+
+- Debug cold start was 8,205 ms. Panorama-state memory was 302,750 KB PSS / 399,916 KB RSS. A 13-frame Android View sample reported 9 janky frames; this sample is too small and debug/emulator-biased, so it is diagnostic rather than a release target.
+- Coarse panorama semantic-ready detection was 4,311 ms and includes UIAutomator hierarchy-capture overhead.
+- No matching fatal Android/Flutter crash entry was found in the captured runtime scan.
+- A profile-mode APK built and installed successfully. Its emulator cold start was 2,793 ms; home memory was 119,995 KB PSS / 212,596 KB RSS; panorama memory was 141,750 KB PSS / 239,252 KB RSS; and the coarse semantic-ready observation was 3,072 ms. The available two-frame post-reset sample is not enough to claim sustained FPS or jank.
+- Profile cold start still logged 69 skipped frames on this emulator. Physical-device profiling is required before optimization targets are accepted.
+- Aligned the Android app with the audio/JNI plugins' already installed NDK 28.2.13676358 requirement after the first build emitted a mismatch warning.
+
+### Blocked and decision
+
+- `adb devices -l` exposed only the emulator. Physical Android audio, performance, thermal, interruption, route-change, and accessibility verification is **BLOCKED**, not passed.
+- No iOS build or runtime verification was attempted; iOS remains **NOT TESTED**.
+- **GO** for the scoped M4 offline narration implementation and Android-emulator demonstration. **NO-GO** for physical-device or production release qualification.
+
 ## 2026-11-05 — Flutter M3 synthetic interactive panorama
 
 ### Implemented

@@ -4,7 +4,7 @@
 
 Move TourGuy's intended mobile experience to Flutter incrementally without deleting or rewriting the Expo M1 feasibility record.
 
-## Current state — M3
+## Current state — M4
 
 Implemented in `apps/flutter_mobile`:
 
@@ -18,6 +18,11 @@ Implemented in `apps/flutter_mobile`:
 - Touch rotation, pinch/button zoom, reset, loading state, and static fallback.
 - Bundled narration asset validation, WebVTT caption timeline, and full transcript foundation.
 - Manifest schema, safe-path, required-kind, licensing, byte-length, and SHA-256 validation.
+- Audible bundled narration using a maintained platform audio player.
+- Play, pause, resume, ±5-second seek, slider seek, replay, completion, and clear load/playback errors.
+- Speech audio focus, interruption handling, noisy-route pause, and lifecycle pause/conditional resume.
+- Captions selected from the actual player position; transcript remains independent of playback.
+- Fake-controller widget coverage for audio controls, position-driven cues, completion, failure, lifecycle, large text, and RTL.
 
 ## Reused knowledge
 
@@ -27,11 +32,12 @@ Implemented in `apps/flutter_mobile`:
 
 ## Deliberately not migrated yet
 
-- Audible narration playback and production audio lifecycle handling.
 - Gyro controls and physical-device panorama performance qualification.
+- Physical-device audio route, interruption, Bluetooth/headphone, thermal, and release/profile performance qualification.
+- Native iOS build, playback, interruption, and accessibility qualification.
 - Catalog API integration, downloads, accounts, maps, location, AI, or analytics.
 - Any authentic historical narrative or licensed site imagery.
 
 ## Next gate
 
-M4 should complete audible local narration playback, lifecycle/accessibility handling, and physical-device performance qualification. Authentic content production must remain blocked until source, review, and rights requirements are satisfied.
+M5 should qualify the existing offline experience on at least one physical Android phone, then separately establish an authorized iOS build/test route. It should measure profile/release startup, frame timing, memory, audio-route changes, interruption recovery, thermal behavior, and screen-reader operation. Authentic content production remains blocked until source, review, and rights requirements are satisfied.

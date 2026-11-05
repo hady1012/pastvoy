@@ -1,6 +1,6 @@
 # Architecture
 
-## Flutter M2/M3 application track
+## Flutter M2–M4 application track
 
 The intended mobile direction is now `apps/flutter_mobile`. M2 uses a small, feature-oriented Flutter architecture:
 
@@ -20,14 +20,19 @@ M3 keeps immersive behavior behind the experience feature boundary:
 ```text
 experience presentation
   -> panorama viewer (CustomPainter + gesture controls + static fallback)
-  -> narration/caption timeline and transcript
+  -> narration panel
+       -> playback-controller interface (fakeable in widget tests)
+       -> just_audio asset player
+       -> audio_session speech focus / noisy-route handling
+       -> WebVTT cues derived from actual player position
+       -> independent transcript
   -> bundled content-pack repository
        -> manifest/path/license validation
        -> byte-length and SHA-256 validation
        -> WebVTT parsing
 ```
 
-The viewer renders a bundled equirectangular engineering fixture with horizontal wrap, touch rotation, pinch/button zoom, reset, loading, and static fallback. The pack is rejected before use when metadata, paths, byte counts, hashes, required asset kinds, or offline-redistribution rights are invalid. Only the `crypto` package was added, specifically for SHA-256 verification. Audio bytes are verified, but audible playback is deliberately not claimed. The fixture is explicitly synthetic and is never presented as Petra, Caesarea, or a historical reconstruction.
+The viewer renders a bundled equirectangular engineering fixture with horizontal wrap, touch rotation, pinch/button zoom, reset, loading, and static fallback. The pack is rejected before use when metadata, paths, byte counts, hashes, required asset kinds, or offline-redistribution rights are invalid. `crypto` performs SHA-256 verification. M4 uses `just_audio` for bundled asset playback and `audio_session` for speech-oriented audio focus, interruptions, and noisy-route handling. Playback state is isolated behind `NarrationPlaybackController`, so widget tests use a deterministic fake while emulator verification exercises the real platform player. App backgrounding pauses narration and foregrounding resumes only a previously playing session. Captions never run on an independent timer; the active WebVTT cue is selected from the player's actual position. The fixture is explicitly synthetic and is never presented as Petra, Caesarea, or a historical reconstruction.
 
 The Expo M1 implementation and the architecture record below remain historical evidence and are not overwritten by the Flutter track.
 

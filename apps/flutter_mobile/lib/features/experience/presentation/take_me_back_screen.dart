@@ -131,6 +131,7 @@ class _ExperienceContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final manifest = pack.manifest;
     final panorama = manifest.assetById('panorama-4k');
+    final narration = manifest.assetByKind('narration');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -161,7 +162,10 @@ class _ExperienceContent extends StatelessWidget {
         const SizedBox(height: 20),
         PanoramaViewer(assetPath: pack.assetPath(panorama)),
         const SizedBox(height: 22),
-        NarrationPanel(captions: pack.captions),
+        NarrationPanel(
+          assetPath: pack.assetPath(narration),
+          captions: pack.captions,
+        ),
         const SizedBox(height: 18),
         _ProvenancePanel(manifest: manifest),
         const SizedBox(height: 18),

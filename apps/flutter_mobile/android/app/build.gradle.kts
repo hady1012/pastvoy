@@ -7,8 +7,8 @@ plugins {
 android {
     namespace = "com.tourguy.flutter_mobile"
     compileSdk = flutter.compileSdkVersion
-    // Reuse the compatible NDK already installed for TourGuy's Android builds.
-    ndkVersion = "27.1.12297006"
+    // Match the highest NDK required by the M4 audio/JNI plugins.
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
