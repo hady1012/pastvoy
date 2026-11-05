@@ -4,7 +4,7 @@
 
 Move TourGuy's intended mobile experience to Flutter incrementally without deleting or rewriting the Expo M1 feasibility record.
 
-## Current state — M2
+## Current state — M3
 
 Implemented in `apps/flutter_mobile`:
 
@@ -14,6 +14,10 @@ Implemented in `apps/flutter_mobile`:
 - Empty-search recovery, accessible labels, comfortable touch targets, and RTL-aware directional layout primitives.
 - Fully offline initial browsing with no account, network, GPS, backend, or paid service.
 - Focused widget tests for the complete browsing journey.
+- Interactive cylindrical 360° viewer using the existing synthetic equirectangular fixture.
+- Touch rotation, pinch/button zoom, reset, loading state, and static fallback.
+- Bundled narration asset validation, WebVTT caption timeline, and full transcript foundation.
+- Manifest schema, safe-path, required-kind, licensing, byte-length, and SHA-256 validation.
 
 ## Reused knowledge
 
@@ -23,12 +27,11 @@ Implemented in `apps/flutter_mobile`:
 
 ## Deliberately not migrated yet
 
-- Interactive 360° panorama rendering.
-- Narration, synchronized captions, gyro controls, and static panorama fallback.
-- Immutable content-pack parsing and integrity validation.
+- Audible narration playback and production audio lifecycle handling.
+- Gyro controls and physical-device panorama performance qualification.
 - Catalog API integration, downloads, accounts, maps, location, AI, or analytics.
 - Any authentic historical narrative or licensed site imagery.
 
 ## Next gate
 
-M3 should select and benchmark a maintained Flutter panorama approach using only the existing synthetic fixture. It must preserve a static accessible fallback and must not begin authentic content production until source, review, and rights requirements are satisfied.
+M4 should complete audible local narration playback, lifecycle/accessibility handling, and physical-device performance qualification. Authentic content production must remain blocked until source, review, and rights requirements are satisfied.

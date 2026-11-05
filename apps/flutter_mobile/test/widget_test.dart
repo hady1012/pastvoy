@@ -30,6 +30,28 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> openM3Experience(WidgetTester tester) async {
+    await openCaesareaDetails(tester);
+    final cta = find.byKey(const Key('take-me-back-cta'));
+    await tester.ensureVisible(cta);
+    await tester.pumpAndSettle();
+    await tester.tap(cta);
+    await tester.pump();
+    for (var attempt = 0; attempt < 20; attempt++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump();
+      if (find
+          .byKey(const Key('synthetic-fixture-label'))
+          .evaluate()
+          .isNotEmpty) {
+        break;
+      }
+    }
+    expect(find.byKey(const Key('synthetic-fixture-label')), findsOneWidget);
+  }
+
   testWidgets('home screen renders the M2 landing experience', (tester) async {
     await setPhoneSurface(tester);
     await tester.pumpWidget(const TourGuyApp());
@@ -92,19 +114,33 @@ void main() {
     expect(find.byKey(const Key('take-me-back-cta')), findsOneWidget);
   });
 
-  testWidgets('Take Me Back opens an honest offline preview', (tester) async {
+  testWidgets('Take Me Back opens the verified synthetic M3 experience', (
+    tester,
+  ) async {
     await setPhoneSurface(tester);
-    await openCaesareaDetails(tester);
+    await openM3Experience(tester);
 
-    final cta = find.byKey(const Key('take-me-back-cta'));
-    await tester.ensureVisible(cta);
-    await tester.pumpAndSettle();
-    await tester.tap(cta);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Take Me Back'), findsOneWidget);
-    expect(find.text('A glimpse of the journey'), findsOneWidget);
-    expect(find.text('PREVIEW ONLY · NOT A 360° EXPERIENCE'), findsOneWidget);
+    expect(find.text('Take Me Back'), findsWidgets);
+    expect(find.text('SYNTHETIC FIXTURE · INTERACTIVE 360°'), findsOneWidget);
+    expect(find.byKey(const Key('panorama-viewer')), findsOneWidget);
+    expect(find.text('Validated provenance'), findsOneWidget);
     expect(find.textContaining('Available offline:'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('panorama-fallback-toggle')));
+    await tester.pump();
+
+    expect(find.textContaining('Static fallback is active'), findsOneWidget);
+
+    final transcript = find.byKey(const Key('transcript-toggle'));
+    await tester.ensureVisible(transcript);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(transcript);
+    await tester.pump();
+
+    expect(find.text('Full transcript'), findsWidgets);
+    expect(
+      find.textContaining('This is a synthetic engineering demonstration.'),
+      findsWidgets,
+    );
   });
 }

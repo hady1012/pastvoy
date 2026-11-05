@@ -1,5 +1,33 @@
 # Progress Log
 
+## 2026-11-05 — Flutter M3 synthetic interactive panorama
+
+### Implemented
+
+- Preserved the verified M2 baseline at commit `bfd99c65b3d5c6d48410f0645445c8d5e2e78461` and developed M3 on `codex/m3-interactive-panorama`.
+- Added a dependency-light interactive equirectangular viewer with touch rotation, pinch and button zoom, reset, loading, and static fallback.
+- Reused the repository's existing synthetic engineering fixture byte-for-byte. The UI explicitly states that it depicts neither the selected destination nor any real place or historical period.
+- Added a WebVTT caption timeline, full transcript, narration-asset foundation, provenance disclosure, safe-path checks, required-asset checks, offline-license checks, byte-length verification, and SHA-256 validation for five bundled assets.
+
+### Verified on Android emulator
+
+- Android 15/API 35, 1080×1920: Home → Discover → Petra → Take Me Back → interactive panorama completed without startup crash, Flutter exception, or visible overflow.
+- Drag changed the rendered view; injected two-finger input changed zoom from 1.00× to 1.37×; the zoom button advanced it to 1.62×; reset returned to 1.00×; static fallback disabled motion controls and retained the fixture.
+- The timed caption advanced to the second WebVTT cue, the full transcript opened, and the provenance panel reported five validated assets and no historical claim.
+- Coarse semantic-ready panorama observation: 3.029 seconds, including UI-hierarchy polling overhead. Stabilized cold app launch: 6.874 seconds (`am start -W`) on this debug emulator.
+- Panorama-state memory snapshot: 253,992 KB total PSS, 338,548 KB total RSS, and 8,460 KB swap PSS. Android `gfxinfo` reported zero frames for the Flutter SurfaceView, so FPS/jank are **NOT MEASURED**.
+
+### Automated verification
+
+- `dart format`: 18 files, zero changes.
+- `flutter analyze`: no issues.
+- `flutter test`: 9/9 passed, including manifest integrity, unsafe-path rejection, M2 regression coverage, fallback, captions, and transcript behavior.
+
+### Boundaries and decision
+
+- Audible narration playback, gyro, physical-device performance, authentic reconstruction, reviewed historical narrative, and licensed site imagery remain unverified or unimplemented.
+- **M3 GO for the scoped synthetic offline engineering milestone on the Android emulator.** Physical-device release qualification remains NO-GO.
+
 ## 2026-11-04 — Flutter M2 offline browsing MVP
 
 ### Implemented and verified

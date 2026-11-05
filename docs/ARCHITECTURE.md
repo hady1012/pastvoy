@@ -1,6 +1,6 @@
 # Architecture
 
-## Flutter M2 application track
+## Flutter M2/M3 application track
 
 The intended mobile direction is now `apps/flutter_mobile`. M2 uses a small, feature-oriented Flutter architecture:
 
@@ -13,7 +13,21 @@ app/theme
   -> experience presentation (honest Take Me Back preview)
 ```
 
-The initial journey is offline-first and dependency-light: Material 3, explicit `Navigator` routes, immutable local demonstration data, reusable cards/artwork, and no network, account, GPS, or backend requirement. Illustrated thumbnails are placeholders rather than unlicensed site imagery. The Take Me Back screen is explicitly non-interactive until a Flutter panorama approach and licensed reviewed content are separately approved.
+The browsing journey is offline-first and dependency-light: Material 3, explicit `Navigator` routes, immutable local demonstration data, reusable cards/artwork, and no network, account, GPS, or backend requirement. Illustrated thumbnails are placeholders rather than unlicensed site imagery.
+
+M3 keeps immersive behavior behind the experience feature boundary:
+
+```text
+experience presentation
+  -> panorama viewer (CustomPainter + gesture controls + static fallback)
+  -> narration/caption timeline and transcript
+  -> bundled content-pack repository
+       -> manifest/path/license validation
+       -> byte-length and SHA-256 validation
+       -> WebVTT parsing
+```
+
+The viewer renders a bundled equirectangular engineering fixture with horizontal wrap, touch rotation, pinch/button zoom, reset, loading, and static fallback. The pack is rejected before use when metadata, paths, byte counts, hashes, required asset kinds, or offline-redistribution rights are invalid. Only the `crypto` package was added, specifically for SHA-256 verification. Audio bytes are verified, but audible playback is deliberately not claimed. The fixture is explicitly synthetic and is never presented as Petra, Caesarea, or a historical reconstruction.
 
 The Expo M1 implementation and the architecture record below remain historical evidence and are not overwritten by the Flutter track.
 
