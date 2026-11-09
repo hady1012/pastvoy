@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "packId": "synthetic-timeline-v1",
+  "version": "1.0.0",
+  "minimumAppVersion": "1.0.0",
+  "site": {
+    "id": "fictional-grid-observatory",
+    "countryCode": "ZZ",
+    "name": {
+      "en": "Fictional Grid Observatory",
+      "ar": "مرصد الشبكة الخيالي",
+      "he": "מצפה הרשת הבדיוני"
+    }
+  },
+  "periods": [
+    {
+      "id": "fictional-early-grid",
+      "name": {
+        "en": "Fictional Early Grid",
+        "ar": "الشبكة الخيالية المبكرة",
+        "he": "הרשת הבדיונית המוקדמת"
+      },
+      "namedEra": "Synthetic blue-grid state",
+      "dateRange": {
+        "start": { "year": 120, "era": "bce" },
+        "end": { "year": 120, "era": "bce" },
+        "isUncertain": false,
+        "uncertaintyNote": null
+      },
+      "panoramaAssetId": "panorama-4k",
+      "width": 4096,
+      "height": 2048,
+      "confidence": "unreviewedDemonstration",
+      "reviewStatus": "draft",
+      "uncertaintyDisclosure": "Fictional synthetic engineering state; the date is a UI test value and makes no historical claim.",
+      "narrationAssetId": "narration-en",
+      "captionAssetId": "subtitles-en"
+    },
+    {
+      "id": "fictional-dusk-grid",
+      "name": {
+        "en": "Fictional Dusk Grid",
+        "ar": "شبكة الغسق الخيالية",
+        "he": "רשת הדמדומים הבדיונית"
+      },
+      "namedEra": "Synthetic dusk-grid state",
+      "dateRange": {
+        "start": { "year": 40, "era": "bce" },
+        "end": { "year": 20, "era": "ce" },
+        "isUncertain": true,
+        "uncertaintyNote": "Fictional uncertain range used only to test timeline disclosure."
+      },
+      "panoramaAssetId": "panorama-period-b",
+      "width": 1774,
+      "height": 887,
+      "confidence": "aiGeneratedSpeculative",
+      "reviewStatus": "draft",
+      "uncertaintyDisclosure": "AI-generated abstract engineering fixture; not archaeology, evidence, or a historical reconstruction.",
+      "narrationAssetId": null,
+      "captionAssetId": null
+    }
+  ],
+  "rights": {
+    "rightsHolder": "TourGuy project synthetic fixture",
+    "licenseName": "Internal synthetic engineering fixture",
+    "attribution": "Abstract synthetic assets created for TourGuy UI and renderer testing; no historical claim.",
+    "offlineRedistributionAllowed": true,
+    "commercialUseAllowed": false
+  }
+}

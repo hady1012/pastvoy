@@ -1,6 +1,6 @@
 # Architecture
 
-## Flutter M2–M4 application track
+## Flutter M2–M7 application track
 
 The intended mobile direction is now `apps/flutter_mobile`. M2 uses a small, feature-oriented Flutter architecture:
 
@@ -36,9 +36,9 @@ The viewer renders a bundled equirectangular engineering fixture with horizontal
 
 The Expo M1 implementation and the architecture record below remain historical evidence and are not overwritten by the Flutter track.
 
-## Historical Timeline foundation — domain only, no user-facing feature
+## Historical Timeline foundation and synthetic interactive prototype
 
-M6 introduces UI-independent, pure-Dart contracts and tests for the future experience. It does not add a timeline screen or historical content. The model remains site-centric and country-agnostic:
+M6 introduced UI-independent, pure-Dart contracts and tests. M7 connects those contracts to the existing Take Me Back panorama using fictional, synthetic content only. The model remains site-centric and country-agnostic:
 
 ```text
 HistoricalSite
@@ -79,6 +79,19 @@ The schema must distinguish evidence-backed reconstruction, artistic interpretat
 - Confidence is an enum, not marketing prose: verified evidence, expert-reviewed interpretation, unreviewed demonstration, or AI-generated speculative.
 
 The iOS scaffold is a generated native shell only. Its Windows status is **not built, not signed, not run**; Mac prerequisites and gates are in `IOS_READINESS_PLAN.md`. Future AI boundaries are in `AI_HISTORICAL_GUIDE_ARCHITECTURE.md`.
+
+### M7 presentation and loading flow
+
+```text
+TakeMeBackScreen
+  -> validates panorama + timeline manifests and every bundled asset hash
+  -> TimelineSelectionController (camera/session state and race arbitration)
+  -> BundlePanoramaTransitionLoader (one cancellable pending decode)
+  -> PanoramaViewer (controlled yaw/pitch/FOV, gestures, zoom, reset, fallback)
+  -> period disclosure + narration/caption state
+```
+
+The current decoded image remains visible until the pending image is ready. A successful swap publishes the new image then disposes the old image; a stale result is disposed without publication; a failure retains the old image and exposes retry. Narration is disposed/paused while switching, then either recreated with the selected period's verified local tracks or replaced by an explicit unavailable message. The M7 fixture has no authentic historical claims: the first panorama is an unreviewed synthetic grid and the second is an AI-generated abstract engineering asset labelled speculative.
 
 ## M1 decision summary (historical Expo track)
 

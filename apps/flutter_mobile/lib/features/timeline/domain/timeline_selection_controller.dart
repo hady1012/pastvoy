@@ -103,6 +103,8 @@ class TimelineSelectionController {
 
   TimelineSelectionState get state => _state;
 
+  LoadedPanorama? get currentPanorama => _currentPanorama;
+
   List<HistoricalPeriod> get availablePeriods => List.unmodifiable(
     site.orderedPeriods.where(
       (period) =>

@@ -78,5 +78,7 @@ Every reconstruction requires traceable historical sources, claim/asset provenan
 
 **M6 foundation:** immutable domain models, offline validation, transition/camera contracts, iOS readiness, timeline UX, and AI-guide boundaries. No end-user timeline feature or AI integration.
 
-**Next gate:** exercise the contracts using a synthetic, rights-clear two-period pack and accessible selector behind a development flag. An authentic pilot still requires at least two sourced periods, panorama alignment, memory targets, accessibility acceptance criteria, content rights, and qualified historical review.
+**M7 prototype:** the contracts are exercised by an integrated two-period synthetic selector, controlled panorama replacement, period-specific audio state, accessibility semantics, and Android-emulator evidence. Fictional dates and imagery are explicitly labelled and carry no historical claim.
+
+**Next gate:** qualify the prototype on physical Android and authorized Mac/iPhone hardware, add transition/cache instrumentation, and select a rights-cleared content-review candidate. An authentic pilot still requires at least two sourced periods, panorama alignment, memory targets, accessibility acceptance criteria, content rights, and qualified historical review.
 

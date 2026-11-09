@@ -1,16 +1,30 @@
+import 'dart:async';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../discover/domain/destination.dart';
+import '../../timeline/data/bundle_panorama_transition_loader.dart';
+import '../../timeline/domain/historical_timeline_models.dart';
+import '../../timeline/domain/timeline_selection_controller.dart';
 import '../data/bundled_content_pack_repository.dart';
 import '../domain/content_manifest.dart';
 import 'widgets/narration_panel.dart';
 import 'widgets/panorama_viewer.dart';
 
 class TakeMeBackScreen extends StatefulWidget {
-  const TakeMeBackScreen({required this.destination, super.key});
+  const TakeMeBackScreen({
+    required this.destination,
+    this.panoramaLoader,
+    this.validatedPack,
+    super.key,
+  });
 
   final Destination destination;
+  final PanoramaTransitionLoader? panoramaLoader;
+  final ValidatedContentPack? validatedPack;
 
   @override
   State<TakeMeBackScreen> createState() => _TakeMeBackScreenState();
@@ -26,7 +40,9 @@ class _TakeMeBackScreenState extends State<TakeMeBackScreen> {
   }
 
   void _loadPack() {
-    _packFuture = const BundledContentPackRepository().loadAndValidate();
+    _packFuture = widget.validatedPack == null
+        ? const BundledContentPackRepository().loadAndValidate()
+        : Future.value(widget.validatedPack!);
   }
 
   @override
@@ -51,6 +67,7 @@ class _TakeMeBackScreenState extends State<TakeMeBackScreen> {
                     _ => _ExperienceContent(
                       destination: widget.destination,
                       pack: snapshot.requireData,
+                      panoramaLoader: widget.panoramaLoader,
                     ),
                   },
                 ),
@@ -121,17 +138,95 @@ class _PackFailure extends StatelessWidget {
   }
 }
 
-class _ExperienceContent extends StatelessWidget {
-  const _ExperienceContent({required this.destination, required this.pack});
+class _ExperienceContent extends StatefulWidget {
+  const _ExperienceContent({
+    required this.destination,
+    required this.pack,
+    required this.panoramaLoader,
+  });
 
   final Destination destination;
   final ValidatedContentPack pack;
+  final PanoramaTransitionLoader? panoramaLoader;
+
+  @override
+  State<_ExperienceContent> createState() => _ExperienceContentState();
+}
+
+class _ExperienceContentState extends State<_ExperienceContent> {
+  late final TimelineSelectionController _timelineController;
+  late String _requestedPeriodId;
+
+  HistoricalSite get _site => widget.pack.timeline.site;
+
+  @override
+  void initState() {
+    super.initState();
+    final initialPeriod = _site.orderedPeriods.first;
+    _requestedPeriodId = initialPeriod.id;
+    _timelineController = TimelineSelectionController(
+      site: _site,
+      loader: widget.panoramaLoader ?? const BundlePanoramaTransitionLoader(),
+      initialCamera: const CameraOrientation(
+        yawDegrees: 28.8,
+        pitchDegrees: 0,
+        fieldOfViewDegrees: 75,
+      ),
+    );
+    unawaited(_settleSelection(initialPeriod.id));
+  }
+
+  Future<void> _settleSelection(String periodId) async {
+    await _timelineController.selectPeriod(periodId);
+    if (!mounted) return;
+    if (_requestedPeriodId != periodId) return;
+    setState(() {});
+    final selected = _timelineController.state.selectedPeriodId == periodId;
+    final period = _site.periods.firstWhere((value) => value.id == periodId);
+    SemanticsService.sendAnnouncement(
+      View.of(context),
+      selected
+          ? '${period.name.resolve('en')} selected. Panorama ready.'
+          : 'Could not load ${period.name.resolve('en')}. Previous panorama retained.',
+      Directionality.of(context),
+    );
+  }
+
+  void _selectPeriod(String periodId) {
+    if (_timelineController.state.status == TimelineTransitionStatus.idle &&
+        _timelineController.state.selectedPeriodId == periodId) {
+      return;
+    }
+    setState(() => _requestedPeriodId = periodId);
+    unawaited(_settleSelection(periodId));
+  }
+
+  void _updateCamera(CameraOrientation orientation) {
+    _timelineController.updateCamera(orientation);
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    unawaited(_timelineController.dispose());
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final pack = widget.pack;
     final manifest = pack.manifest;
-    final panorama = manifest.assetById('panorama-4k');
-    final narration = manifest.assetByKind('narration');
+    final state = _timelineController.state;
+    final selectedPeriodId = state.selectedPeriodId;
+    final selectedPeriod = selectedPeriodId == null
+        ? null
+        : _site.periods.firstWhere((value) => value.id == selectedPeriodId);
+    final selectedExperience = selectedPeriodId == null
+        ? null
+        : _site.reconstructionFor(selectedPeriodId);
+    final loadedHandle = _timelineController.currentPanorama?.handle;
+    final image = loadedHandle is ui.Image ? loadedHandle : null;
+    final isLoading = state.status == TimelineTransitionStatus.loading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -156,16 +251,60 @@ class _ExperienceContent extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          'Opened from ${destination.name}, but this engineering fixture does not depict ${destination.name} or any real place.',
+          'Opened from ${widget.destination.name}, but this engineering fixture does not depict ${widget.destination.name} or any real place.',
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 20),
-        PanoramaViewer(assetPath: pack.assetPath(panorama)),
-        const SizedBox(height: 22),
-        NarrationPanel(
-          assetPath: pack.assetPath(narration),
-          captions: pack.captions,
+        _TimelineSelector(
+          site: _site,
+          selectedPeriodId: selectedPeriodId,
+          requestedPeriodId: _requestedPeriodId,
+          isLoading: isLoading,
+          onSelected: _selectPeriod,
         ),
+        const SizedBox(height: 16),
+        if (state.status == TimelineTransitionStatus.failed) ...[
+          _TimelineFailure(
+            message:
+                state.errorMessage ?? 'The requested period could not load.',
+            onRetry: () => _selectPeriod(_requestedPeriodId),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (image != null || state.status == TimelineTransitionStatus.failed)
+          PanoramaViewer(
+            image: image,
+            loadError: state.status == TimelineTransitionStatus.failed
+                ? state.errorMessage
+                : null,
+            orientation: state.camera,
+            onOrientationChanged: _updateCamera,
+          )
+        else
+          const _PanoramaInitialLoading(),
+        if (selectedPeriod != null && selectedExperience != null) ...[
+          const SizedBox(height: 14),
+          _PeriodDisclosure(
+            period: selectedPeriod,
+            experience: selectedExperience,
+          ),
+        ],
+        const SizedBox(height: 22),
+        if (isLoading)
+          const _NarrationUnavailable(
+            message: 'Narration paused while the next fictional period loads.',
+          )
+        else if (selectedPeriodId != null &&
+            pack.timeline.hasNarration(selectedPeriodId))
+          NarrationPanel(
+            key: ValueKey('narration-$selectedPeriodId'),
+            assetPath: selectedExperience!.narrationTracks.first.path,
+            captions: pack.captions,
+          )
+        else
+          const _NarrationUnavailable(
+            message: 'Narration is not available for this fictional period. The visual and disclosure remain available offline.',
+          ),
         const SizedBox(height: 18),
         _ProvenancePanel(manifest: manifest),
         const SizedBox(height: 18),
@@ -180,6 +319,222 @@ class _ExperienceContent extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _TimelineSelector extends StatelessWidget {
+  const _TimelineSelector({
+    required this.site,
+    required this.selectedPeriodId,
+    required this.requestedPeriodId,
+    required this.isLoading,
+    required this.onSelected,
+  });
+
+  final HistoricalSite site;
+  final String? selectedPeriodId;
+  final String requestedPeriodId;
+  final bool isLoading;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      key: const Key('timeline-selector'),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Select a fictional period',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Synthetic UI test values only. They are not archaeological dates or reconstructions.',
+            ),
+            if (isLoading) ...[
+              const SizedBox(height: 12),
+              Semantics(
+                liveRegion: true,
+                label: 'Loading selected fictional period panorama',
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    LinearProgressIndicator(key: Key('timeline-loading')),
+                    SizedBox(height: 6),
+                    Text('Loading selected panorama…'),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (final period in site.orderedPeriods)
+                  Semantics(
+                    button: true,
+                    selected: selectedPeriodId == period.id,
+                    label:
+                        '${period.name.resolve('en')}, ${period.dateRange?.label}, ${period.namedEra}',
+                    value: selectedPeriodId == period.id
+                        ? 'Selected'
+                        : isLoading && requestedPeriodId == period.id
+                        ? 'Loading'
+                        : 'Not selected',
+                    excludeSemantics: true,
+                    child: ChoiceChip(
+                      key: Key('timeline-period-${period.id}'),
+                      selected: selectedPeriodId == period.id,
+                      onSelected: isLoading && requestedPeriodId == period.id
+                          ? null
+                          : (_) => onSelected(period.id),
+                      label: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            period.name.resolve('en'),
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            period.dateRange?.label ?? period.namedEra ?? '',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PanoramaInitialLoading extends StatelessWidget {
+  const _PanoramaInitialLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    return const AspectRatio(
+      aspectRatio: 16 / 10,
+      child: Card(
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(),
+              SizedBox(height: 12),
+              Text('Loading validated fictional panorama…'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TimelineFailure extends StatelessWidget {
+  const _TimelineFailure({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      liveRegion: true,
+      child: Card(
+        color: Theme.of(context).colorScheme.errorContainer,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(16),
+          child: Row(
+            children: [
+              const Icon(Icons.warning_amber_rounded),
+              const SizedBox(width: 12),
+              Expanded(child: Text('$message Previous panorama retained.')),
+              TextButton(onPressed: onRetry, child: const Text('Retry')),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PeriodDisclosure extends StatelessWidget {
+  const _PeriodDisclosure({required this.period, required this.experience});
+
+  final HistoricalPeriod period;
+  final ReconstructionExperience experience;
+
+  @override
+  Widget build(BuildContext context) {
+    final confidence = switch (experience.review.confidence) {
+      HistoricalConfidence.verifiedEvidence => 'Verified evidence',
+      HistoricalConfidence.expertReviewedInterpretation =>
+        'Expert-reviewed interpretation',
+      HistoricalConfidence.unreviewedDemonstration =>
+        'Unreviewed synthetic demonstration',
+      HistoricalConfidence.aiGeneratedSpeculative =>
+        'AI-generated synthetic fixture',
+    };
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        key: const Key('timeline-period-disclosure'),
+        width: double.infinity,
+        padding: const EdgeInsetsDirectional.all(14),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${period.name.resolve('en')} · ${period.dateRange?.label}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Text(period.namedEra ?? ''),
+            const SizedBox(height: 6),
+            Text('$confidence · ${experience.review.status.name}'),
+            Text(experience.review.uncertaintyDisclosure),
+            if (period.dateRange?.uncertaintyNote != null)
+              Text(period.dateRange!.uncertaintyNote!),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NarrationUnavailable extends StatelessWidget {
+  const _NarrationUnavailable({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      key: const Key('narration-unavailable'),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(18),
+        child: Row(
+          children: [
+            const Icon(Icons.volume_off_outlined),
+            const SizedBox(width: 12),
+            Expanded(child: Text(message)),
+          ],
+        ),
+      ),
     );
   }
 }

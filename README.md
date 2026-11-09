@@ -4,13 +4,13 @@ Tourguy is a mobile-first historical time-travel experience. The first pilot is 
 
 ## Current status
 
-**Flutter M6 source, tests, iOS scaffold, and documentation are preserved together in a focused local baseline before M7 work.** The M2–M5 offline journey remains intact. M6 adds an additive iOS scaffold (not built or tested on Windows), pure-Dart Historical Timeline domain/controller contracts, validation tests, and future AI-guide architecture. No timeline UI, authentic reconstruction, AI provider, cloud service, or production API was added. Physical Android remains **BLOCKED** after the single M5 device inventory; it was not repeated.
+**Flutter M6 is preserved in local commit `35261fef443cfa86740aca235797e47610161cb3`; M7 interactive Historical Timeline work is implemented and intentionally uncommitted for review.** The existing journey now includes an accessible two-period selector inside Take Me Back, camera-preserving panorama replacement, cancellation/failure handling, period-specific narration state, and two integrity-checked offline synthetic assets. Android 15/API 35 emulator execution is verified. Physical Android and native iOS qualification remain **BLOCKED / NOT EXECUTED**.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
 The bundled demonstration is an engineering fixture. It is not a depiction of Caesarea or any real historical place.
 
-A future Historical Timeline experience is documented in the roadmap and architecture only. It is not implemented. Any period-specific reconstruction must remain source-mapped, rights-cleared, reviewed, uncertainty-labeled, and explicit about artistic interpretation; AI-generated visuals must never be presented as verified historical reality.
+The M7 Historical Timeline is a functional engineering prototype using fictional dates and synthetic imagery only. It is not a historical reconstruction. Any future authentic content must remain source-mapped, rights-cleared, reviewed, uncertainty-labeled, and explicit about artistic interpretation; AI-generated visuals must never be presented as verified historical reality.
 
 Android native compilation is verified for the internal arm64 release-evidence APK documented in [docs/M1_HARDWARE_TEST_MATRIX.md](docs/M1_HARDWARE_TEST_MATRIX.md). The artifact is debug-certificate signed and is not a production release. Installation, physical Android execution, native iOS execution, offline playback, runtime performance, stability, and accessibility remain **NOT EXECUTED**; M1 is still open.
 
@@ -30,6 +30,8 @@ The authoritative row-by-row device checklist and completion criteria are in [do
 Flutter M5 qualification results and remaining hardware checks are in [docs/M5_QUALIFICATION_REPORT.md](docs/M5_QUALIFICATION_REPORT.md) and [docs/M5_DEVICE_TEST_MATRIX.md](docs/M5_DEVICE_TEST_MATRIX.md).
 
 M6 preparation is documented in [docs/IOS_READINESS_PLAN.md](docs/IOS_READINESS_PLAN.md), [docs/HISTORICAL_TIMELINE_UX.md](docs/HISTORICAL_TIMELINE_UX.md), and [docs/AI_HISTORICAL_GUIDE_ARCHITECTURE.md](docs/AI_HISTORICAL_GUIDE_ARCHITECTURE.md).
+
+M7 implementation and verification are recorded in [docs/M7_VERIFICATION_REPORT.md](docs/M7_VERIFICATION_REPORT.md).
 
 ## Prerequisites
 

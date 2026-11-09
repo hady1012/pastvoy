@@ -1,5 +1,22 @@
 # Progress Log
 
+## 2026-11-09 — Flutter M7 interactive Historical Timeline prototype
+
+### Baseline and implementation
+
+- Preserved M6 at local commit `35261fef443cfa86740aca235797e47610161cb3` and created `codex/m7-interactive-historical-timeline`.
+- Integrated the M6 controller into the existing Take Me Back panorama rather than creating a disconnected screen.
+- Added an accessible two-period selector with exact `120 BCE` and explicitly fictional uncertain `Circa 40 BCE–20 CE` values, visible selected/loading states, announcements, retry, RTL wrapping, and large-text coverage.
+- Refactored the panorama into a controlled camera surface. Drag, pinch/buttons, reset, and static fallback remain; yaw/pitch/FOV survive period replacement.
+- Added a second visibly distinct AI-generated abstract panorama. Both local assets are synthetic, offline-redistributable engineering fixtures with byte-length and SHA-256 verification; neither represents a place or archaeological reconstruction.
+- Existing narration/captions remain on the first period. Switching disposes/pauses old playback; the second period displays an explicit narration-unavailable state.
+
+### Verification
+
+- Android 15/API 35 emulator launch and the full Home → Discover → Petra → Take Me Back → select period journey passed in debug mode. Period replacement, retained camera view, static fallback, disclosures, and narration-unavailable behavior were observed and captured under `evidence/flutter-m7/`.
+- Automated failure injection proves the previous working panorama remains after a failed next load. Automated rapid switching proves stale results cannot replace the latest request. These failure paths were not induced in the packaged emulator build.
+- Final quality-gate totals are recorded in `M7_VERIFICATION_REPORT.md`. Physical devices, TalkBack human navigation, and native iOS remain unqualified.
+
 ## 2026-11-09 — Flutter M6 timeline and iOS engineering foundation
 
 ### Preserved baseline

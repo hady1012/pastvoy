@@ -5,17 +5,20 @@ import 'package:flutter/services.dart';
 
 import '../domain/caption_cue.dart';
 import '../domain/content_manifest.dart';
+import '../../timeline/data/bundled_timeline_fixture.dart';
 
 class ValidatedContentPack {
   const ValidatedContentPack({
     required this.manifest,
     required this.assetRoot,
     required this.captions,
+    required this.timeline,
   });
 
   final ContentManifest manifest;
   final String assetRoot;
   final List<CaptionCue> captions;
+  final BundledTimelineFixture timeline;
 
   String assetPath(ContentAsset asset) => '$assetRoot/${asset.path}';
 
@@ -59,10 +62,25 @@ class BundledContentPackRepository {
     final captionSource = await bundle.loadString(
       '$assetRoot/${subtitles.path}',
     );
+    final timelineSource = await bundle.loadString(
+      '$assetRoot/timeline-manifest.json',
+    );
+    final timelineDecoded = jsonDecode(timelineSource);
+    if (timelineDecoded is! Map) {
+      throw const ContentManifestException(
+        'Timeline manifest root must be an object.',
+      );
+    }
+    final timeline = BundledTimelineFixture.fromJson(
+      json: Map<String, Object?>.from(timelineDecoded),
+      assetManifest: manifest,
+      assetRoot: assetRoot,
+    );
     return ValidatedContentPack(
       manifest: manifest,
       assetRoot: assetRoot,
       captions: parseWebVtt(captionSource),
+      timeline: timeline,
     );
   }
 }

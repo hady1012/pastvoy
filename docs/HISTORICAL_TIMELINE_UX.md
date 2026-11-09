@@ -1,6 +1,6 @@
 # Historical Timeline UX Foundation
 
-M6 defines behavior and domain contracts only. It does not ship a timeline selector or claim any reconstruction is historically authentic.
+M7 implements this behavior inside the existing Take Me Back screen using two synthetic engineering periods. It does not claim either reconstruction is historically authentic.
 
 ## Core journey
 
@@ -35,7 +35,7 @@ M6 defines behavior and domain contracts only. It does not ship a timeline selec
 
 ## Phased delivery
 
-1. M6: pure domain/controller contracts and automated tests.
-2. Next slice: synthetic two-period offline fixture and accessible selector behind a development flag.
-3. Content pilot: one rights-cleared site reviewed by qualified historians.
-4. Physical-device and iOS qualification before public historical claims.
+1. M6: pure domain/controller contracts and automated tests — complete.
+2. M7: synthetic two-period offline fixture and accessible integrated selector — emulator verified.
+3. M8 candidate: harden cache/transition observability and complete physical Android plus Mac/iOS qualification.
+4. Content pilot: only after one rights-cleared site is reviewed by qualified historians.

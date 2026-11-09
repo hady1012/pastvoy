@@ -50,6 +50,15 @@ void main() {
       }
     }
     expect(find.byKey(const Key('synthetic-fixture-label')), findsOneWidget);
+    for (var attempt = 0; attempt < 30; attempt++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump();
+      if (find.byKey(const Key('panorama-viewer')).evaluate().isNotEmpty) {
+        break;
+      }
+    }
   }
 
   testWidgets('home screen renders the M2 landing experience', (tester) async {
@@ -126,7 +135,10 @@ void main() {
     expect(find.text('Validated provenance'), findsOneWidget);
     expect(find.textContaining('Available offline:'), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('panorama-fallback-toggle')));
+    final fallback = find.byKey(const Key('panorama-fallback-toggle'));
+    await tester.ensureVisible(fallback);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(fallback);
     await tester.pump();
 
     expect(find.textContaining('Static fallback is active'), findsOneWidget);

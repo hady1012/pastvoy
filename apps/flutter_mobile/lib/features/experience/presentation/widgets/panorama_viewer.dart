@@ -2,71 +2,57 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+
+import '../../../timeline/domain/timeline_selection_controller.dart';
 
 class PanoramaViewer extends StatefulWidget {
-  const PanoramaViewer({required this.assetPath, super.key});
+  const PanoramaViewer({
+    required this.image,
+    required this.orientation,
+    required this.onOrientationChanged,
+    this.loadError,
+    this.resetOrientation = const CameraOrientation(
+      yawDegrees: 28.8,
+      pitchDegrees: 0,
+      fieldOfViewDegrees: 75,
+    ),
+    super.key,
+  });
 
-  final String assetPath;
+  final ui.Image? image;
+  final Object? loadError;
+  final CameraOrientation orientation;
+  final CameraOrientation resetOrientation;
+  final ValueChanged<CameraOrientation> onOrientationChanged;
 
   @override
   State<PanoramaViewer> createState() => _PanoramaViewerState();
 }
 
 class _PanoramaViewerState extends State<PanoramaViewer> {
-  ui.Image? _image;
-  Object? _loadError;
-  double _yaw = 0.08;
-  double _pitch = 0;
-  double _zoom = 1;
-  double _gestureZoom = 1;
+  double _gestureFieldOfView = 75;
   bool _staticFallback = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _loadImage();
-  }
-
-  Future<void> _loadImage() async {
-    try {
-      final bytes = await rootBundle.load(widget.assetPath);
-      final codec = await ui.instantiateImageCodec(
-        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
-      );
-      final frame = await codec.getNextFrame();
-      if (!mounted) {
-        frame.image.dispose();
-        return;
-      }
-      setState(() => _image = frame.image);
-    } catch (error) {
-      if (mounted) setState(() => _loadError = error);
-    }
-  }
-
   void _reset() {
-    setState(() {
-      _yaw = 0.08;
-      _pitch = 0;
-      _zoom = 1;
-      _gestureZoom = 1;
-    });
+    _gestureFieldOfView = widget.resetOrientation.fieldOfViewDegrees;
+    widget.onOrientationChanged(widget.resetOrientation);
   }
 
   void _changeZoom(double delta) {
-    setState(() => _zoom = (_zoom + delta).clamp(1, 3));
-  }
-
-  @override
-  void dispose() {
-    _image?.dispose();
-    super.dispose();
+    widget.onOrientationChanged(
+      CameraOrientation.normalized(
+        yawDegrees: widget.orientation.yawDegrees,
+        pitchDegrees: widget.orientation.pitchDegrees,
+        fieldOfViewDegrees: (widget.orientation.fieldOfViewDegrees + delta)
+            .clamp(25, 75),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final image = _image;
+    final image = widget.image;
+    final zoom = 75 / widget.orientation.fieldOfViewDegrees;
     return Semantics(
       key: const Key('panorama-viewer'),
       label: _staticFallback ? 'Static synthetic panorama fallback' : 'Interactive synthetic 360 degree panorama. Drag to rotate and pinch to zoom.',
@@ -79,7 +65,7 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
               borderRadius: BorderRadius.circular(24),
               child: ColoredBox(
                 color: const Color(0xFF102A25),
-                child: _buildViewport(image),
+                child: _buildViewport(image, zoom),
               ),
             ),
           ),
@@ -94,7 +80,7 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
                 tooltip: 'Zoom out',
                 onPressed: image == null || _staticFallback
                     ? null
-                    : () => _changeZoom(-0.25),
+                    : () => _changeZoom(12.5),
                 icon: const Icon(Icons.zoom_out_rounded),
               ),
               FilledButton.tonalIcon(
@@ -108,12 +94,12 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
                 tooltip: 'Zoom in',
                 onPressed: image == null || _staticFallback
                     ? null
-                    : () => _changeZoom(0.25),
+                    : () => _changeZoom(-12.5),
                 icon: const Icon(Icons.zoom_in_rounded),
               ),
               OutlinedButton.icon(
                 key: const Key('panorama-fallback-toggle'),
-                onPressed: _loadError != null
+                onPressed: image == null
                     ? null
                     : () => setState(() => _staticFallback = !_staticFallback),
                 icon: Icon(
@@ -131,7 +117,7 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
           Text(
             _staticFallback
                 ? 'Static fallback is active. The full synthetic fixture remains visible without motion controls.'
-                : 'Drag to look around · Pinch or use zoom controls · ${_zoom.toStringAsFixed(2)}×',
+                : 'Drag to look around · Pinch or use zoom controls · ${zoom.toStringAsFixed(2)}×',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -140,8 +126,8 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
     );
   }
 
-  Widget _buildViewport(ui.Image? image) {
-    if (_loadError != null) {
+  Widget _buildViewport(ui.Image? image, double zoom) {
+    if (widget.loadError != null && image == null) {
       return const _ViewerMessage(
         icon: Icons.broken_image_outlined,
         title: 'Interactive image unavailable',
@@ -172,21 +158,32 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
     return GestureDetector(
       key: const Key('interactive-panorama'),
       behavior: HitTestBehavior.opaque,
-      onScaleStart: (_) => _gestureZoom = _zoom,
+      onScaleStart: (_) {
+        _gestureFieldOfView = widget.orientation.fieldOfViewDegrees;
+      },
       onScaleUpdate: (details) {
-        setState(() {
-          _yaw = (_yaw - details.focalPointDelta.dx / 900) % 1;
-          _pitch = (_pitch + details.focalPointDelta.dy / 600).clamp(-1, 1);
-          _zoom = (_gestureZoom * details.scale).clamp(1, 3);
-        });
+        widget.onOrientationChanged(
+          CameraOrientation.normalized(
+            yawDegrees:
+                widget.orientation.yawDegrees -
+                details.focalPointDelta.dx / 2.5,
+            pitchDegrees:
+                widget.orientation.pitchDegrees +
+                details.focalPointDelta.dy / 4,
+            fieldOfViewDegrees: (_gestureFieldOfView / details.scale).clamp(
+              25,
+              75,
+            ),
+          ),
+        );
       },
       child: CustomPaint(
         key: const Key('panorama-paint'),
         painter: _PanoramaPainter(
           image: image,
-          yaw: _yaw,
-          pitch: _pitch,
-          zoom: _zoom,
+          yaw: widget.orientation.yawDegrees / 360,
+          pitch: widget.orientation.pitchDegrees / 90,
+          zoom: zoom,
         ),
         child: const SizedBox.expand(),
       ),

@@ -38,6 +38,8 @@ Windows cannot run Xcode, CocoaPods, codesign, the iOS Simulator, or an iPhone b
 - Test VoiceOver order/labels, Dynamic Type through accessibility sizes, Reduce Motion, contrast, Switch Control, and touch targets.
 - Test English, Arabic, and Hebrew with RTL layout, bidirectional dates, captions, transcript navigation, and period announcements.
 - Verify static fallback usability without gestures.
+- For M7, verify VoiceOver announces each period's selected/loading state, exact or uncertain date, confidence disclosure, and load failure without moving focus. Confirm rapid changes do not announce stale periods.
+- Profile panorama replacement on iPhone so only the current decoded image and one cancellable pending decode are resident; validate release under memory pressure.
 
 ## Distribution checklist
 
