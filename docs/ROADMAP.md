@@ -58,3 +58,23 @@ Potential capabilities, subject to evidence, licensing, partnerships, and later 
 
 This proposal does not promise complete country coverage or fully offline AI. Tourguy must not scrape or redistribute unlicensed maps, images, panoramas, or 360-degree assets.
 
+## Future product proposal — Historical Timeline
+
+Historical Timeline is a future product direction only. It is not part of M5 and is not authorized for implementation by this roadmap entry.
+
+The intended journey is:
+
+1. Select a historical location.
+2. Open its immersive 360° experience.
+3. Choose a year or named historical period.
+4. View the reconstruction approved for that period.
+5. Switch periods while retaining viewing direction and zoom where the assets are aligned.
+6. Compare how the site changed over time.
+7. Play period-specific narration, captions, transcript, sources, and contextual explanations.
+
+The catalog and offline-pack model should support multiple countries, regions, sites, locales, and periods without assuming that every site has the same chronology or asset coverage. A site or period may be unavailable when rights, sources, expert review, or technical quality are incomplete.
+
+Every reconstruction requires traceable historical sources, claim/asset provenance, appropriate redistribution rights, explicit confidence and review status, and visible uncertainty disclosures. Artistic interpretation must be labeled at the point of use. AI-generated or AI-assisted reconstruction material must never be represented as verified historical reality; it remains an artistic hypothesis until independently sourced, reviewed, approved, and labeled.
+
+**Future gate:** before implementation, approve a rights-cleared pilot site with at least two reviewable periods, a stable content schema, panorama orientation alignment, memory targets, accessibility acceptance criteria, and qualified historical review.
+

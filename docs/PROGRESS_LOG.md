@@ -1,5 +1,40 @@
 # Progress Log
 
+## 2026-11-09 — Flutter M5 qualification resumed
+
+### Preserved baseline and device gate
+
+- Preserved verified M4 in local commit `e4842ffe6170e4845d656fb46e5bb12207dc1383` and created `codex/m5-physical-readiness` from that commit.
+- The single authorized ADB inventory, performed before the interruption, listed only `emulator-5554`. Physical Android testing is **BLOCKED**; USB, driver, wireless, and repeated physical-device discovery were not performed.
+- Verified M5 source, tests, and documentation were preserved together in a focused local baseline commit before M6 work began. Expo and RSTBIT remain untouched.
+
+### Profile emulator measurements
+
+- Reused one profile APK (76,631,987 bytes; SHA-256 `5D20A9C7CEF3A505E78D893FD0134D695C6783672AB0214E1B64249D2AD2AE68`) on the Android 15/API 35, 1080×1920, 60 Hz emulator.
+- Three cold starts measured 2,531–2,871 ms (mean 2,690 ms). Home memory measured 109,076–116,829 KB PSS and 201,812–209,216 KB RSS. Each cold start logged one skipped-frame event reporting 61–70 frames.
+- Flutter startup tracing reported 1,449.795 ms to first frame, 1,074.678 ms to framework initialization, and 3,341.584 ms to first rasterized frame.
+- Three coarse CTA-to-panorama semantic-ready observations measured 2,720–3,382 ms (mean 3,036 ms), including UIAutomator capture overhead. Panorama memory measured 132,763–133,519 KB PSS and 229,640–230,456 KB RSS.
+- A Flutter VM timeline retained the final 4.082 seconds of scripted panorama interaction. Across 170 paired frames, UI work averaged 2.29 ms (max 6.92 ms); raster work averaged 6.41 ms, p95 16.91 ms, max 46.22 ms. Ten raster frames exceeded 16.667 ms and one exceeded 33.333 ms. Shell-injected input gaps make frame-start intervals unsuitable as a sustained-FPS claim.
+- No speculative renderer optimization was made: the marginal emulator raster signal requires physical profile evidence before accepting a remedy or target.
+
+### Reliability and accessibility
+
+- Airplane-mode profile verification passed: cold launch, panorama, narration to 0:03, captions, pause/resume control, and zero fatal-log matches; network settings were restored afterward.
+- Three emulator background/foreground audio cycles passed and advanced to 0:06, 0:09, and 0:12 while preserving pause/resume intent.
+- Android accessibility hierarchy showed all observed actionable targets at least 144×144 physical pixels (48×48 dp at density 3). Existing tests cover 1.5× text, RTL, captions, transcript, and static fallback.
+- UIAutomator serialized `Full transcript` before `Forward 5 seconds`, which is a potential traversal-order risk but not proof of TalkBack order. Added explicit Flutter semantics sort keys in visual order and a focused regression test. UIAutomator serialization remained unchanged, so human TalkBack validation is still required.
+- TalkBack human testing, physical audio interruptions/routes, headphones/Bluetooth, thermal behavior, and physical sustained performance are **NOT EXECUTED** or **BLOCKED**.
+- Final M5 gates passed: formatting clean across 21 files, analyzer clean, 16/16 tests, incremental profile build/install successful, and `git diff --check` clean.
+
+### iOS and future architecture
+
+- The Flutter app currently has no `ios/` platform directory. Native iOS compilation/testing cannot run on Windows and is **NOT EXECUTED**; the M5 report records a future Mac/Xcode procedure.
+- Added a future Historical Timeline product and architecture proposal covering multiple countries/sites, site-specific periods, aligned panoramas, preserved camera state, bounded decoding/cache policy, sources, review/confidence, rights, narration/captions, and offline packs. No timeline code, AI API, or dependency was added.
+
+### Decision
+
+- **M5 is NO-GO for physical-device or release qualification** while the required Android phone is absent and iOS is unscaffolded/untested. Emulator measurement, offline recovery, lifecycle, and automated accessibility work are complete within available scope.
+
 ## 2026-11-05 — Flutter M4 audible narration and emulator readiness
 
 ### Implemented and verified

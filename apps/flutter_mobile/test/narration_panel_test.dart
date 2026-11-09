@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_mobile/features/experience/domain/caption_cue.dart';
@@ -155,6 +156,24 @@ void main() {
     expect(find.byKey(const Key('narration-toggle')), findsOneWidget);
     expect(find.byKey(const Key('narration-seek')), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('narration actions expose visual screen-reader order', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpPanel(tester);
+
+    double orderFor(Key key) {
+      final widget = tester.widget<Semantics>(find.byKey(key));
+      return (widget.properties.sortKey! as OrdinalSortKey).order;
+    }
+
+    expect(orderFor(const Key('narration-toggle-semantics')), 1.0);
+    expect(orderFor(const Key('narration-back-semantics')), 2.0);
+    expect(orderFor(const Key('narration-forward-semantics')), 3.0);
+    expect(orderFor(const Key('transcript-toggle-semantics')), 4.0);
+    semantics.dispose();
   });
 }
 

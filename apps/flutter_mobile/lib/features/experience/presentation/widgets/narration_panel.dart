@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../../data/just_audio_narration_controller.dart';
 import '../../domain/caption_cue.dart';
@@ -77,6 +78,19 @@ class _NarrationPanelState extends State<NarrationPanel>
 
   Future<void> _seekBy(Duration offset) async {
     await _controller.seek(_snapshot.position + offset);
+  }
+
+  Widget _buildTranscriptButton() {
+    return Semantics(
+      key: const Key('transcript-toggle-semantics'),
+      sortKey: const OrdinalSortKey(4.0, name: 'narration-actions'),
+      child: TextButton.icon(
+        key: const Key('transcript-toggle'),
+        onPressed: () => setState(() => _showTranscript = !_showTranscript),
+        icon: const Icon(Icons.subject_rounded),
+        label: Text(_showTranscript ? 'Hide transcript' : 'Full transcript'),
+      ),
+    );
   }
 
   @override
@@ -180,49 +194,65 @@ class _NarrationPanelState extends State<NarrationPanel>
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  FilledButton.icon(
-                    key: const Key('narration-toggle'),
-                    onPressed: _togglePlayback,
-                    icon: Icon(
-                      _snapshot.isPlaying
-                          ? Icons.pause_rounded
-                          : completed
-                          ? Icons.replay_rounded
-                          : Icons.play_arrow_rounded,
+                  Semantics(
+                    key: const Key('narration-toggle-semantics'),
+                    sortKey: const OrdinalSortKey(
+                      1.0,
+                      name: 'narration-actions',
                     ),
-                    label: Text(
-                      _snapshot.isPlaying
-                          ? 'Pause narration'
-                          : completed
-                          ? 'Replay narration'
-                          : _snapshot.position > Duration.zero
-                          ? 'Resume narration'
-                          : 'Play narration',
+                    child: FilledButton.icon(
+                      key: const Key('narration-toggle'),
+                      onPressed: _togglePlayback,
+                      icon: Icon(
+                        _snapshot.isPlaying
+                            ? Icons.pause_rounded
+                            : completed
+                            ? Icons.replay_rounded
+                            : Icons.play_arrow_rounded,
+                      ),
+                      label: Text(
+                        _snapshot.isPlaying
+                            ? 'Pause narration'
+                            : completed
+                            ? 'Replay narration'
+                            : _snapshot.position > Duration.zero
+                            ? 'Resume narration'
+                            : 'Play narration',
+                      ),
                     ),
                   ),
-                  IconButton.outlined(
-                    tooltip: 'Back 5 seconds',
-                    onPressed: () => _seekBy(const Duration(seconds: -5)),
-                    icon: const Icon(Icons.replay_5_rounded),
+                  Semantics(
+                    key: const Key('narration-back-semantics'),
+                    sortKey: const OrdinalSortKey(
+                      2.0,
+                      name: 'narration-actions',
+                    ),
+                    child: IconButton.outlined(
+                      tooltip: 'Back 5 seconds',
+                      onPressed: () => _seekBy(const Duration(seconds: -5)),
+                      icon: const Icon(Icons.replay_5_rounded),
+                    ),
                   ),
-                  IconButton.outlined(
-                    tooltip: 'Forward 5 seconds',
-                    onPressed: () => _seekBy(const Duration(seconds: 5)),
-                    icon: const Icon(Icons.forward_5_rounded),
+                  Semantics(
+                    key: const Key('narration-forward-semantics'),
+                    sortKey: const OrdinalSortKey(
+                      3.0,
+                      name: 'narration-actions',
+                    ),
+                    child: IconButton.outlined(
+                      tooltip: 'Forward 5 seconds',
+                      onPressed: () => _seekBy(const Duration(seconds: 5)),
+                      icon: const Icon(Icons.forward_5_rounded),
+                    ),
                   ),
+                  _buildTranscriptButton(),
                 ],
               ),
             ],
-            const SizedBox(height: 8),
-            TextButton.icon(
-              key: const Key('transcript-toggle'),
-              onPressed: () =>
-                  setState(() => _showTranscript = !_showTranscript),
-              icon: const Icon(Icons.subject_rounded),
-              label: Text(
-                _showTranscript ? 'Hide transcript' : 'Full transcript',
-              ),
-            ),
+            if (loading || failed) ...[
+              const SizedBox(height: 8),
+              _buildTranscriptButton(),
+            ],
             if (_showTranscript) ...[
               const Divider(height: 28),
               Text(

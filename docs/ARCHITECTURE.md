@@ -36,6 +36,40 @@ The viewer renders a bundled equirectangular engineering fixture with horizontal
 
 The Expo M1 implementation and the architecture record below remain historical evidence and are not overwritten by the Flutter track.
 
+## Future Historical Timeline model — not implemented
+
+Historical Timeline is a future content and experience architecture, not an M5 feature. The model must remain site-centric and country-agnostic:
+
+```text
+HistoricalSite
+  -> country / region / locality metadata
+  -> HistoricalPeriod[] ordered by site-specific chronology
+       -> ReconstructionExperience
+            -> PanoramaAsset + orientation metadata
+            -> SourceReference[] + claim/asset mappings
+            -> confidence + uncertainty disclosures
+            -> ReviewRecord + rights record
+            -> NarrationTrack[]
+                 -> CaptionTrack + transcript
+  -> OfflineContentPack[] containing approved site/period variants
+```
+
+Proposed responsibilities:
+
+- `HistoricalSite`: stable opaque ID, localized name, ISO country code, region/locality, optional coarse map position, and available-period references.
+- `HistoricalPeriod`: stable ID, site ID, localized label, optional start/end year using an explicit calendar/era representation, display order, and availability/review state. Named or uncertain periods must not be forced into a false precise year.
+- `PanoramaAsset`: period ID, projection, dimensions, checksum, byte length, orientation anchor, initial yaw/pitch/FOV, fallback asset, license, and attribution.
+- `SourceReference`: bibliographic identity, rights/access notes, claim or asset mappings, and archival locator. A source list alone is insufficient without mappings to the reconstruction decisions it supports.
+- `ReviewRecord`: `draft`, `under_review`, `approved`, `rejected`, or `superseded`; reviewer identity/qualification, review timestamp, evidence confidence, unresolved uncertainty, and approval scope.
+- `NarrationTrack` and `CaptionTrack`: period/locale-specific asset references, transcript, duration, checksum, provenance, and accessibility metadata.
+- `OfflineContentPack`: immutable site/version envelope containing one or more approved periods, manifests, hashes, compatibility requirements, licenses, and complete provenance. Pack verification remains mandatory before any period is selectable.
+
+Camera state should be independent of the loaded panorama: normalized yaw, pitch, and field of view belong to the viewer session. Period assets for the same site must publish a shared orientation anchor (for example, surveyed north plus a documented yaw offset). Switching periods applies the same normalized camera state after transforming through that anchor, so the user keeps looking in the same direction. If alignment confidence is inadequate, the UI must disclose that limitation and use a reviewed default viewpoint instead of implying exact correspondence.
+
+Memory policy should load manifest metadata and small previews first, decode only the current full panorama, optionally prefetch one adjacent compressed asset, and dispose the previous decoded texture after the replacement's first frame. The cache must use explicit byte budgets and device-tier limits; it must not retain every period panorama. Static fallback, narration, captions, transcript, sources, and uncertainty disclosures remain usable when an interactive asset cannot load.
+
+The schema must distinguish evidence-backed reconstruction, artistic interpretation, and synthetic engineering fixtures. AI-generated or AI-assisted imagery is never a proof source and must never be labeled as verified historical reality. Publication requires independent sources, qualified review, rights approval, uncertainty disclosure, and explicit artistic labeling where applicable.
+
 ## M1 decision summary (historical Expo track)
 
 The pilot uses a React Native application with a lightweight panorama renderer. Unity is a contingency for a later confirmed navigable-3D requirement, not part of the first slice. The server begins as a FastAPI modular monolith. PostgreSQL/PostGIS, object storage, and CDN delivery are introduced only with their dependent features.

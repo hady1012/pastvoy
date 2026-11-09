@@ -4,11 +4,13 @@ Tourguy is a mobile-first historical time-travel experience. The first pilot is 
 
 ## Current status
 
-**Flutter M4 is implemented and Android-emulator verified locally.** `apps/flutter_mobile` preserves the M2/M3 offline journey and adds bundled audible narration with play, pause, resume, seek, replay, completion, lifecycle handling, Android audio focus, captions synchronized to the real player position, and an independent transcript. The interactive panorama and all content remain clearly labeled synthetic engineering fixtures. It does **not** contain an authentic historical reconstruction, production deployment, approved pilot site, or verified license for real historical content. Physical-device behavior and iOS behavior remain unverified.
+**Flutter M5 source, tests, and documentation are preserved in a focused local baseline before M6 work.** The Flutter app retains the M2/M3 offline journey and M4 audible narration. M5 records repeated profile-mode Android-emulator measurements, offline recovery, lifecycle checks, and explicit narration traversal keys for future screen-reader validation. The single authorized device inventory found only `emulator-5554`, so physical Android behavior remains **BLOCKED**. Native iOS behavior is **NOT EXECUTED**, and the M5 baseline does not contain an `ios/` platform directory.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
 The bundled demonstration is an engineering fixture. It is not a depiction of Caesarea or any real historical place.
+
+A future Historical Timeline experience is documented in the roadmap and architecture only. It is not implemented. Any period-specific reconstruction must remain source-mapped, rights-cleared, reviewed, uncertainty-labeled, and explicit about artistic interpretation; AI-generated visuals must never be presented as verified historical reality.
 
 Android native compilation is verified for the internal arm64 release-evidence APK documented in [docs/M1_HARDWARE_TEST_MATRIX.md](docs/M1_HARDWARE_TEST_MATRIX.md). The artifact is debug-certificate signed and is not a production release. Installation, physical Android execution, native iOS execution, offline playback, runtime performance, stability, and accessibility remain **NOT EXECUTED**; M1 is still open.
 
@@ -25,6 +27,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DECISIONS.md](docs/DE
 The verified scope, results, limitations, and remaining hardware gate are recorded in [docs/M1_COMPLETION_REPORT.md](docs/M1_COMPLETION_REPORT.md).
 Founder-ready Android/iOS build and evidence instructions are in [docs/M1_HARDWARE_GATE.md](docs/M1_HARDWARE_GATE.md).
 The authoritative row-by-row device checklist and completion criteria are in [docs/M1_HARDWARE_TEST_MATRIX.md](docs/M1_HARDWARE_TEST_MATRIX.md).
+Flutter M5 qualification results and remaining hardware checks are in [docs/M5_QUALIFICATION_REPORT.md](docs/M5_QUALIFICATION_REPORT.md) and [docs/M5_DEVICE_TEST_MATRIX.md](docs/M5_DEVICE_TEST_MATRIX.md).
 
 ## Prerequisites
 
