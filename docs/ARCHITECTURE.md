@@ -36,9 +36,9 @@ The viewer renders a bundled equirectangular engineering fixture with horizontal
 
 The Expo M1 implementation and the architecture record below remain historical evidence and are not overwritten by the Flutter track.
 
-## Future Historical Timeline model — not implemented
+## Historical Timeline foundation — domain only, no user-facing feature
 
-Historical Timeline is a future content and experience architecture, not an M5 feature. The model must remain site-centric and country-agnostic:
+M6 introduces UI-independent, pure-Dart contracts and tests for the future experience. It does not add a timeline screen or historical content. The model remains site-centric and country-agnostic:
 
 ```text
 HistoricalSite
@@ -69,6 +69,16 @@ Camera state should be independent of the loaded panorama: normalized yaw, pitch
 Memory policy should load manifest metadata and small previews first, decode only the current full panorama, optionally prefetch one adjacent compressed asset, and dispose the previous decoded texture after the replacement's first frame. The cache must use explicit byte budgets and device-tier limits; it must not retain every period panorama. Static fallback, narration, captions, transcript, sources, and uncertainty disclosures remain usable when an interactive asset cannot load.
 
 The schema must distinguish evidence-backed reconstruction, artistic interpretation, and synthetic engineering fixtures. AI-generated or AI-assisted imagery is never a proof source and must never be labeled as verified historical reality. Publication requires independent sources, qualified review, rights approval, uncertainty disclosure, and explicit artistic labeling where applicable.
+
+### M6 transition and offline-pack contracts
+
+- `HistoricalYear` has explicit BCE/CE semantics and no year zero; `HistoricalDateRange` carries uncertainty text instead of hiding it in display copy.
+- `HistoricalSite` owns periods and multiple reconstruction experiences. Each experience binds a panorama, review/confidence, sources, narration, captions, and rights-cleared offline assets.
+- `TimelineSelectionController` is presentation-independent. It rejects invalid/unavailable periods, preserves normalized yaw/pitch/FOV, ignores stale async loads, retains current content after failure, and limits decoded memory to current plus pending content.
+- Offline packs are versioned and validate safe relative paths, SHA-256 metadata, byte lengths, source references, review status, and redistribution rights. Persistent pack eviction is separate from decoded-panorama replacement.
+- Confidence is an enum, not marketing prose: verified evidence, expert-reviewed interpretation, unreviewed demonstration, or AI-generated speculative.
+
+The iOS scaffold is a generated native shell only. Its Windows status is **not built, not signed, not run**; Mac prerequisites and gates are in `IOS_READINESS_PLAN.md`. Future AI boundaries are in `AI_HISTORICAL_GUIDE_ARCHITECTURE.md`.
 
 ## M1 decision summary (historical Expo track)
 

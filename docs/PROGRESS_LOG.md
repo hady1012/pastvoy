@@ -1,5 +1,24 @@
 # Progress Log
 
+## 2026-11-09 — Flutter M6 timeline and iOS engineering foundation
+
+### Preserved baseline
+
+- Committed the audited M5 source, tests, and documentation at `b8cedd0aa1df49de9b8e5fcab280959f13822a59`, then created `codex/m6-timeline-ai-foundation`.
+- Preserved Expo and the M2–M5 Flutter journey. Physical-device discovery was not repeated; the M5 Android hardware gate remains **BLOCKED**.
+
+### Engineering preparation
+
+- Added Flutter's standard iOS scaffold to the existing app while retaining Android platform metadata. Windows cannot build/sign/run it, so iOS is **NOT EXECUTED** pending the documented Mac/Xcode procedure.
+- Added immutable pure-Dart timeline models supporting BCE/CE, exact and uncertain ranges, named eras, localized multinational sites, multiple reconstructions, provenance, review/confidence, narration, captions, rights, and offline packs.
+- Added a UI-independent selection controller that preserves yaw/pitch/FOV, rejects invalid/unavailable periods, ignores stale rapid-switch results, retains current content on failure, and releases stale/replaced panorama handles.
+- Added UX, iOS, and future AI-guide architecture. No historical UI/content, AI SDK/provider, API key, cloud resource, or dependency was introduced.
+
+### Verification
+
+- Final M6 gates passed: formatting clean across 25 Dart files, analyzer clean, 28/28 automated tests, and `git diff --check` clean. The 16 existing M2–M5 tests remain green. Native iOS and physical-device behavior remain outside Windows verification.
+- The reviewed M6 source, tests, generated iOS scaffold, and documentation were preserved in a focused local baseline commit before M7 began.
+
 ## 2026-11-09 — Flutter M5 qualification resumed
 
 ### Preserved baseline and device gate

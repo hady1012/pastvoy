@@ -4,7 +4,7 @@ Tourguy is a mobile-first historical time-travel experience. The first pilot is 
 
 ## Current status
 
-**Flutter M5 source, tests, and documentation are preserved in a focused local baseline before M6 work.** The Flutter app retains the M2/M3 offline journey and M4 audible narration. M5 records repeated profile-mode Android-emulator measurements, offline recovery, lifecycle checks, and explicit narration traversal keys for future screen-reader validation. The single authorized device inventory found only `emulator-5554`, so physical Android behavior remains **BLOCKED**. Native iOS behavior is **NOT EXECUTED**, and the M5 baseline does not contain an `ios/` platform directory.
+**Flutter M6 source, tests, iOS scaffold, and documentation are preserved together in a focused local baseline before M7 work.** The M2–M5 offline journey remains intact. M6 adds an additive iOS scaffold (not built or tested on Windows), pure-Dart Historical Timeline domain/controller contracts, validation tests, and future AI-guide architecture. No timeline UI, authentic reconstruction, AI provider, cloud service, or production API was added. Physical Android remains **BLOCKED** after the single M5 device inventory; it was not repeated.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
@@ -28,6 +28,8 @@ The verified scope, results, limitations, and remaining hardware gate are record
 Founder-ready Android/iOS build and evidence instructions are in [docs/M1_HARDWARE_GATE.md](docs/M1_HARDWARE_GATE.md).
 The authoritative row-by-row device checklist and completion criteria are in [docs/M1_HARDWARE_TEST_MATRIX.md](docs/M1_HARDWARE_TEST_MATRIX.md).
 Flutter M5 qualification results and remaining hardware checks are in [docs/M5_QUALIFICATION_REPORT.md](docs/M5_QUALIFICATION_REPORT.md) and [docs/M5_DEVICE_TEST_MATRIX.md](docs/M5_DEVICE_TEST_MATRIX.md).
+
+M6 preparation is documented in [docs/IOS_READINESS_PLAN.md](docs/IOS_READINESS_PLAN.md), [docs/HISTORICAL_TIMELINE_UX.md](docs/HISTORICAL_TIMELINE_UX.md), and [docs/AI_HISTORICAL_GUIDE_ARCHITECTURE.md](docs/AI_HISTORICAL_GUIDE_ARCHITECTURE.md).
 
 ## Prerequisites
 

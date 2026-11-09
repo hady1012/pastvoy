@@ -60,7 +60,7 @@ This proposal does not promise complete country coverage or fully offline AI. To
 
 ## Future product proposal — Historical Timeline
 
-Historical Timeline is a future product direction only. It is not part of M5 and is not authorized for implementation by this roadmap entry.
+Historical Timeline remains a future product direction. M6 implements only domain/controller contracts, validation tests, and UX/AI architecture; it does not expose a user-facing selector or ship historical reconstructions.
 
 The intended journey is:
 
@@ -76,5 +76,7 @@ The catalog and offline-pack model should support multiple countries, regions, s
 
 Every reconstruction requires traceable historical sources, claim/asset provenance, appropriate redistribution rights, explicit confidence and review status, and visible uncertainty disclosures. Artistic interpretation must be labeled at the point of use. AI-generated or AI-assisted reconstruction material must never be represented as verified historical reality; it remains an artistic hypothesis until independently sourced, reviewed, approved, and labeled.
 
-**Future gate:** before implementation, approve a rights-cleared pilot site with at least two reviewable periods, a stable content schema, panorama orientation alignment, memory targets, accessibility acceptance criteria, and qualified historical review.
+**M6 foundation:** immutable domain models, offline validation, transition/camera contracts, iOS readiness, timeline UX, and AI-guide boundaries. No end-user timeline feature or AI integration.
+
+**Next gate:** exercise the contracts using a synthetic, rights-clear two-period pack and accessible selector behind a development flag. An authentic pilot still requires at least two sourced periods, panorama alignment, memory targets, accessibility acceptance criteria, content rights, and qualified historical review.
 
