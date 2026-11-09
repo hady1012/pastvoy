@@ -2,13 +2,15 @@
 
 Status: **SCAFFOLDED ON WINDOWS / NOT BUILT OR TESTED**
 Prepared: 2026-11-09
-Branch: `codex/m6-timeline-ai-foundation`
+Reviewed for M8: 2026-11-09 on `codex/m8-quality-historical-pilot`
 
 ## What exists
 
 Flutter's standard iOS platform scaffold was added to the existing `apps/flutter_mobile` project with `flutter create --platforms=ios --org com.tourguy .`. This did not create a second app or change the Android application. The generated deployment target is iOS 15.0 and the placeholder bundle identifier is `com.tourguy.flutterMobile`.
 
 Windows cannot run Xcode, CocoaPods, codesign, the iOS Simulator, or an iPhone build. Therefore compilation, plugin integration, signing, runtime behavior, accessibility, audio routing, and App Store readiness are **NOT EXECUTED**.
+
+The M8 static review confirms the iOS 15.0 target, placeholder app/test identifiers, automatic-signing settings without a committed development team, the Runner workspace/project, and generated registration entries for `audio_session` and `just_audio`. No microphone, location, camera, tracking, or background-audio capability is currently requested. The display name and bundle identifier remain placeholders; CocoaPods or Swift Package Manager resolution and the complete plugin build still require the authorized Mac procedure below.
 
 ## Identity and signing strategy
 

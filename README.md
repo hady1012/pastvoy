@@ -4,7 +4,7 @@ Tourguy is a mobile-first historical time-travel experience. The first pilot is 
 
 ## Current status
 
-**Flutter M6 is preserved in local commit `35261fef443cfa86740aca235797e47610161cb3`; M7 interactive Historical Timeline work is implemented and intentionally uncommitted for review.** The existing journey now includes an accessible two-period selector inside Take Me Back, camera-preserving panorama replacement, cancellation/failure handling, period-specific narration state, and two integrity-checked offline synthetic assets. Android 15/API 35 emulator execution is verified. Physical Android and native iOS qualification remain **BLOCKED / NOT EXECUTED**.
+**Flutter M7 is preserved in local commit `32f7175a43ca665df53d35f2096206a617155f21`; M8 quality and historical-pilot preparation is in progress on `codex/m8-quality-historical-pilot`.** The existing journey includes an accessible two-period selector inside Take Me Back, camera-preserving panorama replacement, cancellation/failure handling, period-specific narration state, and two integrity-checked offline synthetic assets. Android 15/API 35 profile-mode stress, offline, lifecycle, memory, and audio-cleanup evidence is recorded. Physical Android and native iOS qualification remain **BLOCKED / NOT EXECUTED**.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
@@ -32,6 +32,8 @@ Flutter M5 qualification results and remaining hardware checks are in [docs/M5_Q
 M6 preparation is documented in [docs/IOS_READINESS_PLAN.md](docs/IOS_READINESS_PLAN.md), [docs/HISTORICAL_TIMELINE_UX.md](docs/HISTORICAL_TIMELINE_UX.md), and [docs/AI_HISTORICAL_GUIDE_ARCHITECTURE.md](docs/AI_HISTORICAL_GUIDE_ARCHITECTURE.md).
 
 M7 implementation and verification are recorded in [docs/M7_VERIFICATION_REPORT.md](docs/M7_VERIFICATION_REPORT.md).
+
+M8 emulator qualification and the conditional Pompeii Forum pilot assessment are recorded in [docs/M8_VERIFICATION_REPORT.md](docs/M8_VERIFICATION_REPORT.md), [docs/HISTORICAL_PILOT_RESEARCH.md](docs/HISTORICAL_PILOT_RESEARCH.md), and [docs/M8_ANDROID_DEVICE_TEST_PLAN.md](docs/M8_ANDROID_DEVICE_TEST_PLAN.md). No authentic reconstruction asset has been created or approved.
 
 ## Prerequisites
 

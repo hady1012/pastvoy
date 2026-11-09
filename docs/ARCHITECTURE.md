@@ -1,6 +1,6 @@
 # Architecture
 
-## Flutter M2–M7 application track
+## Flutter M2–M8 application track
 
 The intended mobile direction is now `apps/flutter_mobile`. M2 uses a small, feature-oriented Flutter architecture:
 
@@ -92,6 +92,26 @@ TakeMeBackScreen
 ```
 
 The current decoded image remains visible until the pending image is ready. A successful swap publishes the new image then disposes the old image; a stale result is disposed without publication; a failure retains the old image and exposes retry. Narration is disposed/paused while switching, then either recreated with the selected period's verified local tracks or replaced by an explicit unavailable message. The M7 fixture has no authentic historical claims: the first panorama is an unreviewed synthetic grid and the second is an AI-generated abstract engineering asset labelled speculative.
+
+### M8 qualification and authentic-pilot boundary
+
+M8 does not add a renderer or content-production dependency. Profile-mode emulator evidence exercises the same M7 decode/disposal path. Two 30-switch batches reached a memory plateau rather than continued linear growth, while the audio player emitted a release event when moving to a period without narration. This is useful engineering evidence, not a physical-device memory or frame-pacing qualification.
+
+The proposed first historical pilot is the Pompeii Forum, with late Samnite/Hellenistic and Augustan/early-imperial phases treated as named, uncertain ranges rather than invented exact years. The current architecture can represent those phases, but no authentic pack may be produced until each visible reconstruction decision is mapped to sources, chronology disputes are reviewed, an orientation/alignment plan is approved, and every survey, photograph, drawing, texture, narration, and derivative output has compatible rights. The available Open Heritage 3D survey is CC BY-NC-SA and therefore cannot silently become a commercial TourGuy production asset.
+
+Pilot production should remain a separate content pipeline:
+
+```text
+authoritative source register + rights ledger
+  -> reconstruction decision/uncertainty matrix
+  -> qualified archaeological and architectural review
+  -> aligned period scenes and orientation anchors
+  -> rendered panorama/fallback/audio/captions
+  -> immutable offline pack validation
+  -> product acceptance on physical Android and iPhone
+```
+
+Raw survey data and working reconstruction models do not belong in the mobile repository. The app should receive optimized, reviewed, checksum-addressed derivatives only. Source facts, visual rights, derivative rights, attribution, and commercial-use permission are independent gates.
 
 ## M1 decision summary (historical Expo track)
 

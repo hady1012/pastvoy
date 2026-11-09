@@ -1,5 +1,25 @@
 # Progress Log
 
+## 2026-11-09 — Flutter M8 quality and historical-pilot preparation
+
+### Preserved baseline
+
+- Audited and reran the M7 gates, then preserved the 19-file timeline implementation in local commit `32f7175a43ca665df53d35f2096206a617155f21`.
+- Created `codex/m8-quality-historical-pilot` from that exact commit. Expo and dependency manifests remain unchanged; no push, merge, or deployment occurred.
+
+### Profile-emulator qualification
+
+- Built and installed one current profile APK on the TourGuy Android 15/API 35 emulator. Five successful cold starts measured 3,250–5,762 ms (median 3,730 ms); an earlier run timed out during emulator System UI instability and is retained as a failure rather than discarded.
+- After 30 timeline switches, settled PSS rose from 135,149 KB to 143,742 KB. After 60 switches it was 144,427 KB, only 685 KB above the first settled batch; a later reading fell to 139,572 KB. This run did not show continuing linear growth, but it does not prove the absence of a leak on physical devices.
+- Twenty additional rapid taps left the latest period responsive without a matching app crash/OOM log. Offline switching, background/foreground state restoration, visual camera continuity, and ExoPlayer release when narration became unavailable passed.
+- Android `gfxinfo` exposed zero Flutter-rendered frames for this SurfaceView and SurfaceFlinger latency output was unusable, so sustained frame pacing and jank are **NOT MEASURED**. No optimization was made without a measurable code defect.
+
+### Product preparation
+
+- Selected the Pompeii Forum as a conditional research candidate for late Samnite/Hellenistic and Augustan/early-imperial periods. Official and scholarly sources support feasibility, and an Open Heritage 3D LiDAR dataset exists.
+- The survey is CC BY-NC-SA and Park imagery/reproduction generally requires authorization and may require fees. The candidate is **not rights-cleared for commercial production**. No reconstruction or AI-generated historical visual was created.
+- Physical Android remains **BLOCKED** without requesting a connection. Human TalkBack/VoiceOver and native iOS remain **NOT EXECUTED**.
+
 ## 2026-11-09 — Flutter M7 interactive Historical Timeline prototype
 
 ### Baseline and implementation

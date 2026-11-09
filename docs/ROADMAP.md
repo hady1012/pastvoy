@@ -80,5 +80,7 @@ Every reconstruction requires traceable historical sources, claim/asset provenan
 
 **M7 prototype:** the contracts are exercised by an integrated two-period synthetic selector, controlled panorama replacement, period-specific audio state, accessibility semantics, and Android-emulator evidence. Fictional dates and imagery are explicitly labelled and carry no historical claim.
 
-**Next gate:** qualify the prototype on physical Android and authorized Mac/iPhone hardware, add transition/cache instrumentation, and select a rights-cleared content-review candidate. An authentic pilot still requires at least two sourced periods, panorama alignment, memory targets, accessibility acceptance criteria, content rights, and qualified historical review.
+**M8 preparation:** preserves M7, records repeatable profile-emulator switching/memory/offline/lifecycle evidence, audits accessibility and iOS prerequisites, and evaluates the Pompeii Forum as a conditional historical pilot. Research identified credible historical and survey sources, but commercial visual rights and expert reconstruction approval remain unresolved; no authentic asset was generated.
+
+**Next gate:** qualify the prototype on physical Android and authorized Mac/iPhone hardware; add in-app transition/frame instrumentation; obtain written rights guidance for the candidate survey and Park imagery; and convene archaeological, architectural, and licensing review before creating a reconstruction. An authentic pilot still requires two approved source-mapped periods, panorama alignment, physical-device memory targets, human assistive-technology acceptance, and rights for every derivative.
 
