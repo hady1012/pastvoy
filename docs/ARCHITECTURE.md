@@ -1,6 +1,6 @@
 # Architecture
 
-## Flutter M2–M8 application track
+## Flutter M2–M9 application track
 
 The intended mobile direction is now `apps/flutter_mobile`. M2 uses a small, feature-oriented Flutter architecture:
 
@@ -112,6 +112,25 @@ authoritative source register + rights ledger
 ```
 
 Raw survey data and working reconstruction models do not belong in the mobile repository. The app should receive optimized, reviewed, checksum-addressed derivatives only. Source facts, visual rights, derivative rights, attribution, and commercial-use permission are independent gates.
+
+### M9 performance observation boundary
+
+```text
+main -> application_startup -> first application frame
+content repository -> pack validation -> per-asset integrity spans
+period request (correlation ID)
+  -> compressed bundle load
+  -> ui.Image decode
+  -> controller publishes decoded image
+  -> old ui.Image disposal
+  -> post-paint first usable frame
+narration widget -> audio initialization / audio cleanup
+SchedulerBinding -> aggregate 60 FrameTiming records
+```
+
+The tracing layer is opt-in, profile-oriented, and always disabled in release mode. It uses process-monotonic microseconds for durations and process-scoped correlation IDs. The panorama correlation follows a request through asset load, decode, controller publication, and first paint; disposal retains the correlation of the resource being released. Frame observations retain aggregates only, avoiding an unbounded per-frame buffer.
+
+Performance logs contain stable engineering identifiers and sizes, never user search input, coordinates, narration/caption text, credentials, or personal data. Full schema and interpretation rules are in `PERFORMANCE_INSTRUMENTATION.md`.
 
 ## M1 decision summary (historical Expo track)
 

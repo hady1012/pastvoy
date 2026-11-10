@@ -1,5 +1,28 @@
 # Progress Log
 
+## 2026-11-10 — Flutter M9 performance instrumentation and Pompeii governance
+
+### Preserved baseline and implementation
+
+- Audited and preserved M8 documentation at local commit `9509c451d037a78b349b2aea47f42440fc300f0a`, then created `codex/m9-performance-pilot-governance` from that commit.
+- Added opt-in, release-disabled tracing with process-monotonic timestamps, process-scoped correlations, Timeline tasks/instants, structured profile logs, and bounded 60-frame aggregates.
+- Instrumented Flutter startup, content-pack/per-asset integrity validation, panorama bundle load, actual decode, controller publication, first painted usable frame, old-image disposal, audio initialization, and audio cleanup.
+- Added focused tests for correlation/duration behavior and single first-frame emission after a correlated panorama paint. Existing accessibility, captions, transcript, RTL, large-text, and M2–M8 regressions remain included.
+
+### Profile evidence
+
+- Built an 89.9 MB trace-enabled profile APK and ran it on the known Android 15/API 35 TourGuy emulator without physical-device discovery.
+- Five valid Flutter startup spans measured a 106.163 ms median from Dart `main` to first application frame.
+- Twenty warm switches measured a 127.727 ms median from transition request to first usable panorama frame and a 13.225 ms median from decode completion to that frame.
+- PSS was 136,380 KB before switching, 148,598 KB after 10, 150,302 KB after 20, and 149,398 KB after later idle. This emulator run approached a plateau; physical leak freedom remains unqualified.
+- Flutter frame batches recorded 714/840 frames over 16.667 ms. This is an actual profile-emulator jank signal, not a physical-device or FPS qualification, and no optimization was made without physical traces.
+
+### Historical governance
+
+- Added a preliminary Pompeii claim matrix separating documented facts, interpretations, disputed comitium chronology, source gaps, visual implications, expert requirements, and rights status.
+- Added a rights register that independently blocks LiDAR, photos, plans, textures, models, renders, narration, commercial use, and offline redistribution. CC BY-NC-SA is not treated as commercial permission.
+- No historical visual was generated, no asset was incorporated, and no rights holder or expert was contacted.
+
 ## 2026-11-09 — Flutter M8 quality and historical-pilot preparation
 
 ### Preserved baseline

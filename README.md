@@ -4,7 +4,7 @@ Tourguy is a mobile-first historical time-travel experience. The first pilot is 
 
 ## Current status
 
-**Flutter M7 is preserved in local commit `32f7175a43ca665df53d35f2096206a617155f21`; M8 quality and historical-pilot preparation is in progress on `codex/m8-quality-historical-pilot`.** The existing journey includes an accessible two-period selector inside Take Me Back, camera-preserving panorama replacement, cancellation/failure handling, period-specific narration state, and two integrity-checked offline synthetic assets. Android 15/API 35 profile-mode stress, offline, lifecycle, memory, and audio-cleanup evidence is recorded. Physical Android and native iOS qualification remain **BLOCKED / NOT EXECUTED**.
+**Flutter M8 is preserved in local commit `9509c451d037a78b349b2aea47f42440fc300f0a`; M9 performance instrumentation and Pompeii governance work is in progress on `codex/m9-performance-pilot-governance`.** The existing journey includes an accessible two-period selector, camera-preserving panorama replacement, cancellation/failure handling, period-specific narration, and integrity-checked offline synthetic assets. Opt-in profile tracing now distinguishes bundle load, decode completion, first usable frame, transition/disposal, and audio lifecycle using correlated monotonic events. Physical Android and native iOS qualification remain **BLOCKED / NOT EXECUTED**.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
@@ -34,6 +34,8 @@ M6 preparation is documented in [docs/IOS_READINESS_PLAN.md](docs/IOS_READINESS_
 M7 implementation and verification are recorded in [docs/M7_VERIFICATION_REPORT.md](docs/M7_VERIFICATION_REPORT.md).
 
 M8 emulator qualification and the conditional Pompeii Forum pilot assessment are recorded in [docs/M8_VERIFICATION_REPORT.md](docs/M8_VERIFICATION_REPORT.md), [docs/HISTORICAL_PILOT_RESEARCH.md](docs/HISTORICAL_PILOT_RESEARCH.md), and [docs/M8_ANDROID_DEVICE_TEST_PLAN.md](docs/M8_ANDROID_DEVICE_TEST_PLAN.md). No authentic reconstruction asset has been created or approved.
+
+M9 tracing, measurements, claim governance, and rights blockers are documented in [docs/PERFORMANCE_INSTRUMENTATION.md](docs/PERFORMANCE_INSTRUMENTATION.md), [docs/M9_VERIFICATION_REPORT.md](docs/M9_VERIFICATION_REPORT.md), [docs/POMPEII_CLAIM_MATRIX.md](docs/POMPEII_CLAIM_MATRIX.md), and [docs/POMPEII_RIGHTS_REGISTER.md](docs/POMPEII_RIGHTS_REGISTER.md).
 
 ## Prerequisites
 

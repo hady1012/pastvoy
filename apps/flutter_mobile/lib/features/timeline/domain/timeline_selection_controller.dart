@@ -1,4 +1,5 @@
 import 'historical_timeline_models.dart';
+import '../../../core/performance/performance_trace.dart';
 
 class CameraOrientation {
   const CameraOrientation({
@@ -32,16 +33,22 @@ class CameraOrientation {
 }
 
 class LoadedPanorama {
-  const LoadedPanorama({required this.assetId, required this.handle});
+  const LoadedPanorama({
+    required this.assetId,
+    required this.handle,
+    this.correlationId,
+  });
 
   final String assetId;
   final Object handle;
+  final String? correlationId;
 }
 
 class PanoramaLoadRequest {
-  PanoramaLoadRequest(this.id);
+  PanoramaLoadRequest(this.id, {this.correlationId});
 
   final int id;
+  final String? correlationId;
   bool _isCancelled = false;
 
   bool get isCancelled => _isCancelled;
@@ -142,9 +149,18 @@ class TimelineSelectionController {
       );
     }
 
+    final correlationId = PerformanceTrace.newCorrelationId('period');
+    final transitionSpan = PerformanceTrace.startSpan(
+      'historical_period_transition',
+      correlationId: correlationId,
+      fields: {'target_period_id': periodId},
+    );
     final generation = ++_transitionGeneration;
     _pendingRequest?.cancel();
-    final request = PanoramaLoadRequest(generation);
+    final request = PanoramaLoadRequest(
+      generation,
+      correlationId: correlationId,
+    );
     _pendingRequest = request;
     _state = TimelineSelectionState(
       selectedPeriodId: _state.selectedPeriodId,
@@ -167,6 +183,9 @@ class TimelineSelectionController {
           errorMessage: 'Could not load this historical period: $error',
         );
       }
+      transitionSpan.finish(
+        outcome: request.isCancelled ? 'cancelled' : 'failed',
+      );
       return;
     }
 
@@ -174,6 +193,7 @@ class TimelineSelectionController {
         request.isCancelled ||
         generation != _transitionGeneration) {
       await loader.release(loaded);
+      transitionSpan.finish(outcome: 'stale');
       return;
     }
 
@@ -185,9 +205,18 @@ class TimelineSelectionController {
       camera: _state.camera,
       status: TimelineTransitionStatus.idle,
     );
+    PerformanceTrace.instant(
+      'historical_period_decode_ready',
+      correlationId: correlationId,
+      fields: {'asset_id': loaded.assetId, 'period_id': periodId},
+    );
     if (previous != null && !identical(previous, loaded)) {
       await loader.release(previous);
     }
+    transitionSpan.finish(
+      outcome: 'decode_ready',
+      fields: {'asset_id': loaded.assetId},
+    );
   }
 
   Future<void> dispose() async {

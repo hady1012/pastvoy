@@ -4,6 +4,8 @@ Status: **BLOCKED — phone acknowledged but unavailable; no connection requeste
 
 When an authorized phone becomes available:
 
+Use an M9 trace-enabled profile candidate built with `TOURGUY_PERF_TRACE=true`; record the exact commit and preserve structured `TOURGUY_PERF` logs. Never enable tracing in a release distribution build.
+
 1. Record model, Android/API, ABI, RAM, free storage, display refresh rate, battery/thermal state, and build SHA. Use one profile or release candidate consistently.
 2. Install cleanly, perform five cold starts, and preserve `am start -W`, crash, and ANR logs.
 3. Run the offline Petra synthetic journey in airplane mode. Verify both periods, fallback, narration, captions, transcript, and restart recovery.

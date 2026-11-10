@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/performance/performance_trace.dart';
 import '../../../timeline/domain/timeline_selection_controller.dart';
 
 class PanoramaViewer extends StatefulWidget {
@@ -11,6 +12,8 @@ class PanoramaViewer extends StatefulWidget {
     required this.orientation,
     required this.onOrientationChanged,
     this.loadError,
+    this.traceAssetId,
+    this.traceCorrelationId,
     this.resetOrientation = const CameraOrientation(
       yawDegrees: 28.8,
       pitchDegrees: 0,
@@ -24,6 +27,8 @@ class PanoramaViewer extends StatefulWidget {
   final CameraOrientation orientation;
   final CameraOrientation resetOrientation;
   final ValueChanged<CameraOrientation> onOrientationChanged;
+  final String? traceAssetId;
+  final String? traceCorrelationId;
 
   @override
   State<PanoramaViewer> createState() => _PanoramaViewerState();
@@ -32,6 +37,47 @@ class PanoramaViewer extends StatefulWidget {
 class _PanoramaViewerState extends State<PanoramaViewer> {
   double _gestureFieldOfView = 75;
   bool _staticFallback = false;
+  String? _reportedFrameCorrelationId;
+
+  @override
+  void initState() {
+    super.initState();
+    _scheduleFirstUsableFrame();
+  }
+
+  @override
+  void didUpdateWidget(covariant PanoramaViewer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.image != widget.image ||
+        oldWidget.traceCorrelationId != widget.traceCorrelationId) {
+      _scheduleFirstUsableFrame();
+    }
+  }
+
+  void _scheduleFirstUsableFrame() {
+    final correlationId = widget.traceCorrelationId;
+    if (widget.image == null ||
+        correlationId == null ||
+        correlationId == _reportedFrameCorrelationId) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted ||
+          widget.image == null ||
+          widget.traceCorrelationId != correlationId ||
+          _reportedFrameCorrelationId == correlationId) {
+        return;
+      }
+      _reportedFrameCorrelationId = correlationId;
+      PerformanceTrace.instant(
+        'first_usable_panorama_frame',
+        correlationId: correlationId,
+        fields: {
+          if (widget.traceAssetId != null) 'asset_id': widget.traceAssetId,
+        },
+      );
+    });
+  }
 
   void _reset() {
     _gestureFieldOfView = widget.resetOrientation.fieldOfViewDegrees;

@@ -12,12 +12,14 @@ class NarrationPanel extends StatefulWidget {
     required this.assetPath,
     required this.captions,
     this.playbackController,
+    this.tracePeriodId,
     super.key,
   });
 
   final String assetPath;
   final List<CaptionCue> captions;
   final NarrationPlaybackController? playbackController;
+  final String? tracePeriodId;
 
   @override
   State<NarrationPanel> createState() => _NarrationPanelState();
@@ -46,7 +48,9 @@ class _NarrationPanelState extends State<NarrationPanel>
   void initState() {
     super.initState();
     _ownsController = widget.playbackController == null;
-    _controller = widget.playbackController ?? JustAudioNarrationController();
+    _controller =
+        widget.playbackController ??
+        JustAudioNarrationController(tracePeriodId: widget.tracePeriodId);
     _snapshot = _controller.current;
     _subscription = _controller.snapshots.listen((snapshot) {
       if (mounted) setState(() => _snapshot = snapshot);

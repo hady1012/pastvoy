@@ -225,6 +225,7 @@ class _ExperienceContentState extends State<_ExperienceContent> {
         ? null
         : _site.reconstructionFor(selectedPeriodId);
     final loadedHandle = _timelineController.currentPanorama?.handle;
+    final loadedPanorama = _timelineController.currentPanorama;
     final image = loadedHandle is ui.Image ? loadedHandle : null;
     final isLoading = state.status == TimelineTransitionStatus.loading;
     return Column(
@@ -274,6 +275,8 @@ class _ExperienceContentState extends State<_ExperienceContent> {
         if (image != null || state.status == TimelineTransitionStatus.failed)
           PanoramaViewer(
             image: image,
+            traceAssetId: loadedPanorama?.assetId,
+            traceCorrelationId: loadedPanorama?.correlationId,
             loadError: state.status == TimelineTransitionStatus.failed
                 ? state.errorMessage
                 : null,
@@ -300,6 +303,7 @@ class _ExperienceContentState extends State<_ExperienceContent> {
             key: ValueKey('narration-$selectedPeriodId'),
             assetPath: selectedExperience!.narrationTracks.first.path,
             captions: pack.captions,
+            tracePeriodId: selectedPeriodId,
           )
         else
           const _NarrationUnavailable(
