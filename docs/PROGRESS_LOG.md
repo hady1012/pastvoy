@@ -1,5 +1,23 @@
 # Progress Log
 
+## 2026-11-10 — Flutter M10 Course MVP Release Candidate
+
+### Preserved baseline and UI/accessibility correction
+
+- Audited and committed M9 at `d6e4309f1d853c52304b7a2a6e55c90e96d6042a`, then created `codex/m10-course-mvp-release-candidate` for the focused local M10 baseline; no push, merge, publication, or deployment occurred.
+- Updated Android/iOS display names to TourGuy, corrected obsolete M2/offline copy, exposed a search label, expanded the country selector, wrapped category filters, made destination cards large-text responsive, and removed duplicate image/badge semantics.
+- Automated 2× text plus RTL testing found and verified the country-selector overflow correction. The complete integrated course-flow test now reuses an explicitly injected validated pack so it remains deterministic under the full parallel suite.
+- Camera gesture deltas now repaint within `PanoramaViewer` and commit the surrounding experience once at interaction end. Camera yaw/pitch/FOV, zoom/reset, period switching, failure retention, and static fallback remain covered.
+
+### Verification and artifact
+
+- Final gates passed: 30 Dart files formatted with zero changes, analyzer clean, 38/38 tests passed, and `git diff --check` clean.
+- The Android 15/API 35 emulator completed Home → Discover → Petra → Details → Take Me Back, panorama drag, 1.50× zoom, reset to 1.00×, static fallback, period switching, missing narration, audible narration/captions, transcript, and a network-disabled cold launch. Network settings were restored. No matching fatal/ANR/Flutter error was recorded for the final APK run.
+- A final uninstrumented profile APK built and installed successfully: package `com.tourguy.flutter_mobile`, version `1.0.0` (1), 94,245,037 bytes, SHA-256 `0190ecb1d9c7d672898abddba70bc69747d38fdf3a4f0239f6b14741e0b4b3dd`.
+- Comparable gesture traces showed the intended build-phase reduction (2.757 ms to 2.220 ms in the first matched 360-frame run), but raster variability made total frame time worse; no FPS, total-frame, or physical-device improvement is claimed.
+- Repository search found no official course rubric requiring live AI. AI grading compliance remains **UNVERIFIED**; no live AI, provider, key, backend, or cloud service was added.
+- **M10 GO for an internal Android-emulator course demonstration; NO-GO for public production.** Physical Android, native iOS, human TalkBack/VoiceOver, authentic historical review/rights, and production readiness remain open.
+
 ## 2026-11-10 — Flutter M9 performance instrumentation and Pompeii governance
 
 ### Preserved baseline and implementation

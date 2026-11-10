@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../data/local_destination_repository.dart';
 import '../domain/destination.dart';
+import '../../experience/data/bundled_content_pack_repository.dart';
 import 'destination_details_screen.dart';
 import 'widgets/destination_card.dart';
 
 class DiscoverScreen extends StatefulWidget {
-  const DiscoverScreen({required this.repository, super.key});
+  const DiscoverScreen({
+    required this.repository,
+    this.validatedPack,
+    super.key,
+  });
 
   final LocalDestinationRepository repository;
+  final ValidatedContentPack? validatedPack;
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
@@ -42,7 +48,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   void _openDetails(Destination destination) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => DestinationDetailsScreen(destination: destination),
+        builder: (_) => DestinationDetailsScreen(
+          destination: destination,
+          validatedPack: widget.validatedPack,
+        ),
       ),
     );
   }
@@ -50,6 +59,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   @override
   Widget build(BuildContext context) {
     final results = _results;
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final destinationCardExtent =
+        360.0 + ((textScale - 1).clamp(0.0, 1.0) * 120);
     return Scaffold(
       appBar: AppBar(title: const Text('Discover')),
       body: CustomScrollView(
@@ -76,7 +88,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     onChanged: (_) => setState(() {}),
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
-                      hintText: 'Search by destination or location',
+                      labelText: 'Search destinations',
+                      hintText: 'Name or location',
                       prefixIcon: const Icon(Icons.search_rounded),
                       suffixIcon: _searchController.text.isEmpty
                           ? null
@@ -96,30 +109,28 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      FilterChip(
+                        label: const Text('All'),
+                        selected: _category == null,
+                        onSelected: (_) => setState(() => _category = null),
+                      ),
+                      for (final category in DestinationCategory.values)
                         FilterChip(
-                          label: const Text('All'),
-                          selected: _category == null,
-                          onSelected: (_) => setState(() => _category = null),
+                          label: Text(category.label),
+                          selected: _category == category,
+                          onSelected: (_) =>
+                              setState(() => _category = category),
                         ),
-                        for (final category in DestinationCategory.values) ...[
-                          const SizedBox(width: 8),
-                          FilterChip(
-                            label: Text(category.label),
-                            selected: _category == category,
-                            onSelected: (_) =>
-                                setState(() => _category = category),
-                          ),
-                        ],
-                      ],
-                    ),
+                    ],
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String?>(
                     initialValue: _country,
+                    isExpanded: true,
                     decoration: const InputDecoration(
                       labelText: 'Country',
                       prefixIcon: Icon(Icons.public_rounded),
@@ -165,7 +176,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       crossAxisCount: columns,
                       crossAxisSpacing: 16,
                       mainAxisSpacing: 16,
-                      mainAxisExtent: 360,
+                      mainAxisExtent: destinationCardExtent,
                     ),
                     itemBuilder: (context, index) => DestinationCard(
                       destination: results[index],

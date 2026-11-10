@@ -188,11 +188,17 @@ class JustAudioNarrationController implements NarrationPlaybackController {
       fields: {if (tracePeriodId != null) 'period_id': tracePeriodId},
     );
     _disposed = true;
-    for (final subscription in _subscriptions) {
-      await subscription.cancel();
+    var cleanupFailed = false;
+    try {
+      for (final subscription in _subscriptions) {
+        await subscription.cancel();
+      }
+      await _player.dispose();
+    } catch (_) {
+      cleanupFailed = true;
+    } finally {
+      await _snapshotController.close();
+      span.finish(outcome: cleanupFailed ? 'failed' : 'success');
     }
-    await _player.dispose();
-    await _snapshotController.close();
-    span.finish();
   }
 }

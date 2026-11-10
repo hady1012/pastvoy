@@ -47,10 +47,13 @@ class DestinationCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 14),
-                  Row(
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const DemoContentBadge(),
-                      const Spacer(),
                       TextButton.icon(
                         onPressed: onTap,
                         iconAlignment: IconAlignment.end,
@@ -76,6 +79,7 @@ class DemoContentBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       label: 'Demonstration content, not historically approved',
+      excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
         decoration: BoxDecoration(

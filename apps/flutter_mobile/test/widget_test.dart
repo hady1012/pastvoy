@@ -2,10 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_mobile/app/tourguy_app.dart';
+import 'package:flutter_mobile/core/theme/app_theme.dart';
+import 'package:flutter_mobile/features/discover/data/local_destination_repository.dart';
+import 'package:flutter_mobile/features/experience/data/bundled_content_pack_repository.dart';
+import 'package:flutter_mobile/features/home/presentation/home_screen.dart';
 
 void main() {
-  setUp(() {
-    TestWidgetsFlutterBinding.ensureInitialized();
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late ValidatedContentPack validatedPack;
+
+  setUpAll(() async {
+    validatedPack = await const BundledContentPackRepository()
+        .loadAndValidate();
   });
 
   Future<void> setPhoneSurface(WidgetTester tester) async {
@@ -13,8 +21,11 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
   }
 
-  Future<void> openDiscover(WidgetTester tester) async {
-    await tester.pumpWidget(const TourGuyApp());
+  Future<void> openDiscover(
+    WidgetTester tester, {
+    Widget app = const TourGuyApp(),
+  }) async {
+    await tester.pumpWidget(app);
     await tester.tap(find.text('Where do you want to explore?'));
     await tester.pumpAndSettle();
   }
@@ -61,6 +72,27 @@ void main() {
     }
   }
 
+  Future<void> pumpUntilVisible(
+    WidgetTester tester,
+    Finder finder, {
+    int attempts = 100,
+  }) async {
+    for (var attempt = 0; attempt < attempts; attempt++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump();
+      if (finder.evaluate().isNotEmpty) return;
+    }
+    final visibleText = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((widget) => widget.data)
+        .whereType<String>()
+        .take(20)
+        .join(' | ');
+    fail('Timed out waiting for $finder. Current text: $visibleText');
+  }
+
   testWidgets('home screen renders the M2 landing experience', (tester) async {
     await setPhoneSurface(tester);
     await tester.pumpWidget(const TourGuyApp());
@@ -80,6 +112,42 @@ void main() {
     expect(find.text('Find your next story'), findsOneWidget);
     expect(find.byKey(const Key('destination-search')), findsOneWidget);
     expect(find.text('4 destinations'), findsOneWidget);
+  });
+
+  testWidgets('home and Discover reflow at 2x text in RTL', (tester) async {
+    await setPhoneSurface(tester);
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        builder: (context, child) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+        ),
+        home: HomeScreen(repository: LocalDestinationRepository.instance),
+      ),
+    );
+
+    expect(find.text('History is closer than you think.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    final searchEntry = find.text('Where do you want to explore?');
+    await tester.ensureVisible(searchEntry);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(searchEntry);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.bySemanticsLabel(RegExp('Search destinations')),
+      findsOneWidget,
+    );
+    expect(find.text('4 destinations'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
   });
 
   testWidgets('destination search filters local results', (tester) async {
@@ -155,4 +223,46 @@ void main() {
       findsWidgets,
     );
   });
+
+  testWidgets(
+    'complete Course MVP journey switches period and opens transcript',
+    (tester) async {
+      await setPhoneSurface(tester);
+      await openDiscover(tester, app: TourGuyApp(validatedPack: validatedPack));
+      await tester.enterText(
+        find.byKey(const Key('destination-search')),
+        'Petra',
+      );
+      await tester.pump();
+      await tester.tap(find.text('Petra').last);
+      await tester.pumpAndSettle();
+
+      final cta = find.byKey(const Key('take-me-back-cta'));
+      await tester.ensureVisible(cta);
+      await tester.pumpAndSettle();
+      await tester.tap(cta);
+      await tester.pump();
+      await pumpUntilVisible(tester, find.byKey(const Key('panorama-viewer')));
+
+      final transcript = find.byKey(const Key('transcript-toggle'));
+      await tester.ensureVisible(transcript);
+      await tester.tap(transcript);
+      await tester.pump();
+      expect(find.text('Full transcript'), findsWidgets);
+      expect(find.byKey(const Key('full-transcript')), findsOneWidget);
+
+      final dusk = find.byKey(const Key('timeline-period-fictional-dusk-grid'));
+      await tester.ensureVisible(dusk);
+      await tester.tap(dusk);
+      await pumpUntilVisible(
+        tester,
+        find.byKey(const Key('narration-unavailable')),
+      );
+      expect(
+        find.textContaining('AI-generated abstract engineering fixture'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -5,16 +5,21 @@ import '../../discover/domain/destination.dart';
 import '../../discover/presentation/destination_details_screen.dart';
 import '../../discover/presentation/discover_screen.dart';
 import '../../discover/presentation/widgets/destination_card.dart';
+import '../../experience/data/bundled_content_pack_repository.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({required this.repository, super.key});
+  const HomeScreen({required this.repository, this.validatedPack, super.key});
 
   final LocalDestinationRepository repository;
+  final ValidatedContentPack? validatedPack;
 
   void _openDiscover(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => DiscoverScreen(repository: repository),
+        builder: (_) => DiscoverScreen(
+          repository: repository,
+          validatedPack: validatedPack,
+        ),
       ),
     );
   }
@@ -22,13 +27,19 @@ class HomeScreen extends StatelessWidget {
   void _openDetails(BuildContext context, Destination destination) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => DestinationDetailsScreen(destination: destination),
+        builder: (_) => DestinationDetailsScreen(
+          destination: destination,
+          validatedPack: validatedPack,
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final destinationCardExtent =
+        360.0 + ((textScale - 1).clamp(0.0, 1.0) * 120);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -84,7 +95,7 @@ class HomeScreen extends StatelessWidget {
                     crossAxisCount: columns,
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
-                    mainAxisExtent: 360,
+                    mainAxisExtent: destinationCardExtent,
                   ),
                   itemBuilder: (context, index) {
                     final destination = repository.featured[index];
@@ -181,6 +192,7 @@ class _Hero extends StatelessWidget {
           Semantics(
             button: true,
             label: 'Search historical destinations',
+            excludeSemantics: true,
             child: InkWell(
               onTap: onDiscover,
               borderRadius: BorderRadius.circular(18),
@@ -226,11 +238,11 @@ class _OfflineSheet extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             const Text(
-              'All M2 destination profiles and navigation are bundled in the app. No login, network request, GPS, AI service, or cloud account is required.',
+              'Destination profiles, interactive synthetic panoramas, narration, captions, transcripts, and provenance details are bundled in this Course MVP. No login, GPS, cloud account, or network request is required.',
             ),
             const SizedBox(height: 12),
             const Text(
-              'Panorama streaming, narration downloads, maps, and AI guidance are planned features and are not available in this build.',
+              'Maps, downloaded content packs, live AI guidance, and historically reviewed reconstructions are future work and are not available in this build.',
             ),
           ],
         ),

@@ -84,5 +84,7 @@ Every reconstruction requires traceable historical sources, claim/asset provenan
 
 **M9 instrumentation and governance:** adds opt-in, release-disabled correlated tracing for startup, validation, panorama load/decode/first paint, transitions, disposal, audio, and Flutter frame batches. Emulator traces now provide actual timing rather than screenshot-delay proxies. The Pompeii claim matrix and rights register keep disputed chronology and each asset/use class explicitly blocked pending qualified review and written clearance.
 
-**Next gate:** run the same trace protocol on an authorized physical Android phone and Mac/iPhone; investigate physical frame and memory behavior before optimizing; obtain owner approval before contacting the Park/data owners or experts; and turn only cleared, reviewed claims into a reconstruction brief. No authentic visual production begins until claim and rights gates pass.
+**M10 Course MVP RC:** polishes the existing offline journey, corrects 2×/RTL layout defects and stale disclosures, isolates panorama gesture rebuilds, adds an integrated course-flow test, verifies the complete emulator demonstration and network-disabled launch, and produces a hashed internal profile APK. It adds no authentic reconstruction, live AI, cloud service, or dependency.
+
+**Next gate:** obtain the official course AI rubric; run the same trace and full acceptance protocol on an authorized physical Android phone and Mac/iPhone; complete human TalkBack/VoiceOver testing; and obtain owner approval before contacting the Park/data owners or experts. Turn only rights-cleared, reviewed claims into a reconstruction brief. No authentic visual production begins until claim and rights gates pass.
 

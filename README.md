@@ -4,7 +4,7 @@ Tourguy is a mobile-first historical time-travel experience. The first pilot is 
 
 ## Current status
 
-**Flutter M8 is preserved in local commit `9509c451d037a78b349b2aea47f42440fc300f0a`; M9 performance instrumentation and Pompeii governance work is in progress on `codex/m9-performance-pilot-governance`.** The existing journey includes an accessible two-period selector, camera-preserving panorama replacement, cancellation/failure handling, period-specific narration, and integrity-checked offline synthetic assets. Opt-in profile tracing now distinguishes bundle load, decode completion, first usable frame, transition/disposal, and audio lifecycle using correlated monotonic events. Physical Android and native iOS qualification remain **BLOCKED / NOT EXECUTED**.
+**M9 is preserved in local commit `d6e4309f1d853c52304b7a2a6e55c90e96d6042a`; the M10 Course MVP Release Candidate is verified on `codex/m10-course-mvp-release-candidate`.** Formatting and analysis pass, 38/38 tests pass, the full offline course journey is emulator-verified, and a reproducible profile APK is recorded by SHA-256. M10 is **GO for an Android-emulator course demonstration only**. Physical Android, native iOS, human assistive-technology testing, authentic historical content/rights, official AI grading compliance, and public production release remain **BLOCKED / NOT EXECUTED / UNVERIFIED** as applicable.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
@@ -17,7 +17,7 @@ Android native compilation is verified for the internal arm64 release-evidence A
 ## Architecture
 
 - `apps/mobile`: Expo SDK 57 / React Native 0.86 application and lightweight Three.js panorama spike.
-- `apps/flutter_mobile`: intended mobile direction; Material 3 Flutter M2 browsing baseline, synthetic offline M3 panorama, and M4 audible narration/accessibility foundation.
+- `apps/flutter_mobile`: intended mobile direction; Material 3 browsing, interactive synthetic timeline panoramas, offline narration/captions/transcript, provenance validation, accessibility-oriented reflow, and opt-in profile instrumentation.
 - `packages/contracts`: shared Zod schemas and TypeScript types for immutable content packs.
 - `services/api`: FastAPI modular-monolith foundation with a fixture-backed read-only catalog.
 - `content/fixtures`: non-production demonstration metadata and generated local assets.
@@ -36,6 +36,8 @@ M7 implementation and verification are recorded in [docs/M7_VERIFICATION_REPORT.
 M8 emulator qualification and the conditional Pompeii Forum pilot assessment are recorded in [docs/M8_VERIFICATION_REPORT.md](docs/M8_VERIFICATION_REPORT.md), [docs/HISTORICAL_PILOT_RESEARCH.md](docs/HISTORICAL_PILOT_RESEARCH.md), and [docs/M8_ANDROID_DEVICE_TEST_PLAN.md](docs/M8_ANDROID_DEVICE_TEST_PLAN.md). No authentic reconstruction asset has been created or approved.
 
 M9 tracing, measurements, claim governance, and rights blockers are documented in [docs/PERFORMANCE_INSTRUMENTATION.md](docs/PERFORMANCE_INSTRUMENTATION.md), [docs/M9_VERIFICATION_REPORT.md](docs/M9_VERIFICATION_REPORT.md), [docs/POMPEII_CLAIM_MATRIX.md](docs/POMPEII_CLAIM_MATRIX.md), and [docs/POMPEII_RIGHTS_REGISTER.md](docs/POMPEII_RIGHTS_REGISTER.md).
+
+M10 course readiness is documented in [docs/M10_COURSE_MVP_VERIFICATION_REPORT.md](docs/M10_COURSE_MVP_VERIFICATION_REPORT.md), [docs/COURSE_MVP_RELEASE_CHECKLIST.md](docs/COURSE_MVP_RELEASE_CHECKLIST.md), [docs/COURSE_MVP_DEMO_SCRIPT.md](docs/COURSE_MVP_DEMO_SCRIPT.md), and [docs/COURSE_AI_REQUIREMENTS.md](docs/COURSE_AI_REQUIREMENTS.md).
 
 ## Prerequisites
 

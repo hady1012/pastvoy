@@ -203,8 +203,9 @@ class _ExperienceContentState extends State<_ExperienceContent> {
 
   void _updateCamera(CameraOrientation orientation) {
     _timelineController.updateCamera(orientation);
-    setState(() {});
   }
+
+  void _commitCameraInteraction() => setState(() {});
 
   @override
   void dispose() {
@@ -282,6 +283,7 @@ class _ExperienceContentState extends State<_ExperienceContent> {
                 : null,
             orientation: state.camera,
             onOrientationChanged: _updateCamera,
+            onInteractionEnd: _commitCameraInteraction,
           )
         else
           const _PanoramaInitialLoading(),

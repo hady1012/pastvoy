@@ -1,19 +1,28 @@
 import 'package:flutter/material.dart';
 
 import '../../experience/presentation/take_me_back_screen.dart';
+import '../../experience/data/bundled_content_pack_repository.dart';
 import '../domain/destination.dart';
 import 'widgets/destination_artwork.dart';
 import 'widgets/destination_card.dart';
 
 class DestinationDetailsScreen extends StatelessWidget {
-  const DestinationDetailsScreen({required this.destination, super.key});
+  const DestinationDetailsScreen({
+    required this.destination,
+    this.validatedPack,
+    super.key,
+  });
 
   final Destination destination;
+  final ValidatedContentPack? validatedPack;
 
   void _startPreview(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TakeMeBackScreen(destination: destination),
+        builder: (_) => TakeMeBackScreen(
+          destination: destination,
+          validatedPack: validatedPack,
+        ),
       ),
     );
   }
@@ -89,7 +98,7 @@ class DestinationDetailsScreen extends StatelessWidget {
                               SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  'Demonstration content: no claim-level sources, qualified historical review, or licensed site imagery are included in M2.',
+                                  'Demonstration profile: no claim-level sources, qualified historical review, or licensed imagery for this real site are included in the Course MVP.',
                                 ),
                               ),
                             ],

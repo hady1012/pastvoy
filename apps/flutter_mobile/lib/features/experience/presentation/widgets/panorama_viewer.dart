@@ -11,6 +11,7 @@ class PanoramaViewer extends StatefulWidget {
     required this.image,
     required this.orientation,
     required this.onOrientationChanged,
+    this.onInteractionEnd,
     this.loadError,
     this.traceAssetId,
     this.traceCorrelationId,
@@ -27,6 +28,7 @@ class PanoramaViewer extends StatefulWidget {
   final CameraOrientation orientation;
   final CameraOrientation resetOrientation;
   final ValueChanged<CameraOrientation> onOrientationChanged;
+  final VoidCallback? onInteractionEnd;
   final String? traceAssetId;
   final String? traceCorrelationId;
 
@@ -35,6 +37,7 @@ class PanoramaViewer extends StatefulWidget {
 }
 
 class _PanoramaViewerState extends State<PanoramaViewer> {
+  late CameraOrientation _orientation;
   double _gestureFieldOfView = 75;
   bool _staticFallback = false;
   String? _reportedFrameCorrelationId;
@@ -42,12 +45,16 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
   @override
   void initState() {
     super.initState();
+    _orientation = widget.orientation;
     _scheduleFirstUsableFrame();
   }
 
   @override
   void didUpdateWidget(covariant PanoramaViewer oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.orientation != widget.orientation) {
+      _orientation = widget.orientation;
+    }
     if (oldWidget.image != widget.image ||
         oldWidget.traceCorrelationId != widget.traceCorrelationId) {
       _scheduleFirstUsableFrame();
@@ -81,24 +88,36 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
 
   void _reset() {
     _gestureFieldOfView = widget.resetOrientation.fieldOfViewDegrees;
-    widget.onOrientationChanged(widget.resetOrientation);
+    _updateOrientation(widget.resetOrientation, commit: true);
   }
 
   void _changeZoom(double delta) {
-    widget.onOrientationChanged(
+    _updateOrientation(
       CameraOrientation.normalized(
-        yawDegrees: widget.orientation.yawDegrees,
-        pitchDegrees: widget.orientation.pitchDegrees,
-        fieldOfViewDegrees: (widget.orientation.fieldOfViewDegrees + delta)
-            .clamp(25, 75),
+        yawDegrees: _orientation.yawDegrees,
+        pitchDegrees: _orientation.pitchDegrees,
+        fieldOfViewDegrees: (_orientation.fieldOfViewDegrees + delta).clamp(
+          25,
+          75,
+        ),
       ),
+      commit: true,
     );
+  }
+
+  void _updateOrientation(
+    CameraOrientation orientation, {
+    bool commit = false,
+  }) {
+    setState(() => _orientation = orientation);
+    widget.onOrientationChanged(orientation);
+    if (commit) widget.onInteractionEnd?.call();
   }
 
   @override
   Widget build(BuildContext context) {
     final image = widget.image;
-    final zoom = 75 / widget.orientation.fieldOfViewDegrees;
+    final zoom = 75 / _orientation.fieldOfViewDegrees;
     return Semantics(
       key: const Key('panorama-viewer'),
       label: _staticFallback ? 'Static synthetic panorama fallback' : 'Interactive synthetic 360 degree panorama. Drag to rotate and pinch to zoom.',
@@ -205,17 +224,15 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
       key: const Key('interactive-panorama'),
       behavior: HitTestBehavior.opaque,
       onScaleStart: (_) {
-        _gestureFieldOfView = widget.orientation.fieldOfViewDegrees;
+        _gestureFieldOfView = _orientation.fieldOfViewDegrees;
       },
       onScaleUpdate: (details) {
-        widget.onOrientationChanged(
+        _updateOrientation(
           CameraOrientation.normalized(
             yawDegrees:
-                widget.orientation.yawDegrees -
-                details.focalPointDelta.dx / 2.5,
+                _orientation.yawDegrees - details.focalPointDelta.dx / 2.5,
             pitchDegrees:
-                widget.orientation.pitchDegrees +
-                details.focalPointDelta.dy / 4,
+                _orientation.pitchDegrees + details.focalPointDelta.dy / 4,
             fieldOfViewDegrees: (_gestureFieldOfView / details.scale).clamp(
               25,
               75,
@@ -223,12 +240,13 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
           ),
         );
       },
+      onScaleEnd: (_) => widget.onInteractionEnd?.call(),
       child: CustomPaint(
         key: const Key('panorama-paint'),
         painter: _PanoramaPainter(
           image: image,
-          yaw: widget.orientation.yawDegrees / 360,
-          pitch: widget.orientation.pitchDegrees / 90,
+          yaw: _orientation.yawDegrees / 360,
+          pitch: _orientation.pitchDegrees / 90,
           zoom: zoom,
         ),
         child: const SizedBox.expand(),

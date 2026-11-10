@@ -132,6 +132,14 @@ The tracing layer is opt-in, profile-oriented, and always disabled in release mo
 
 Performance logs contain stable engineering identifiers and sizes, never user search input, coordinates, narration/caption text, credentials, or personal data. Full schema and interpretation rules are in `PERFORMANCE_INSTRUMENTATION.md`.
 
+### M10 Course MVP presentation and camera isolation
+
+M10 keeps the feature-oriented Material 3 structure and adds no dependency. Home, Discover, Details, and Take Me Back accept an optional already-validated pack only as a deterministic test seam; production continues to validate the bundled pack before use. Search, country/category filtering, large-text card sizing, and filter wrapping remain presentation concerns over the same immutable local repository.
+
+`PanoramaViewer` now owns the transient camera value during an active drag or pinch. Each gesture delta repaints only the panorama surface and updates the presentation-independent `TimelineSelectionController`; the surrounding experience commits one rebuild at interaction end. Button zoom and reset also update locally, then commit. Period replacement still reads the controller's normalized yaw, pitch, and field of view, so camera preservation, rapid-switch cancellation, failed-load retention, static fallback, and resource disposal contracts are unchanged.
+
+The Course MVP artifact is a profile-mode classroom build with performance tracing disabled by default. This is not a production signing or distribution architecture. Authentic content packs, live AI, accounts, GPS, maps, cloud services, and paid providers remain absent.
+
 ## M1 decision summary (historical Expo track)
 
 The pilot uses a React Native application with a lightweight panorama renderer. Unity is a contingency for a later confirmed navigable-3D requirement, not part of the first slice. The server begins as a FastAPI modular monolith. PostgreSQL/PostGIS, object storage, and CDN delivery are introduced only with their dependent features.

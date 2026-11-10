@@ -17,6 +17,7 @@ class DestinationArtwork extends StatelessWidget {
     return Semantics(
       image: true,
       label: 'Illustrated placeholder for ${destination.name}',
+      excludeSemantics: true,
       child: Container(
         height: height,
         decoration: BoxDecoration(
