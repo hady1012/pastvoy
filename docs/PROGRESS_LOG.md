@@ -1,5 +1,24 @@
 # Progress Log
 
+## 2026-11-12 — PastVoy controlled visual rebrand
+
+### Implemented
+
+- Preserved the verified M11 offline-guide foundation in local commit `cc7cf2f0578d83531e76cef2603bcc5011b9912d`, then created `codex/pastvoy-rebrand` without rewriting history.
+- Updated active Flutter product copy, Home wordmark/tagline, Material application title, Ask PastVoy labels, accessibility naming, Android display label, and iOS display/name fields.
+- Preserved Android/iOS package identifiers, namespaces, Kotlin path, Flutter directory/package, content identifiers, trace schemas, stable internal Dart/test symbols, Expo source, and historical milestone records.
+- Documented `pastvoy.com` as an intended but unverified/inactive website, policy, support-information, future API, and future verified-deep-link domain. No purchase, ownership claim, DNS, hosting, email, account, or deep-link action occurred.
+- Added a technical-identifier migration assessment and rebrand verification record. The existing Material 3 forest/parchment/amber design remains dependency-free, readable, responsive, and RTL-oriented.
+
+### Verification
+
+- Formatting and analysis pass; 46/46 tests pass; the diff check and identifier audit pass.
+- A profile APK built, installed, and launched on the existing Android 15/API 35 emulator. The APK label is PastVoy while package `com.tourguy.flutter_mobile` remains unchanged.
+- Emulator observation verified PastVoy Home, Discover/Petra navigation, panorama, Ask PastVoy, the `NOT LIVE AI` disclosure, and a deterministic answer. App-process logs contain no fatal exception match.
+- One emulator `System UI isn't responding` dialog appeared after cold boot/install; **Wait** recovered it and the full app journey passed. This is recorded as emulator infrastructure instability, not app success evidence by itself.
+- Physical Android, native iOS, human TalkBack/VoiceOver, domain control, production signing/store release, authentic historical review/rights, and live AI remain blocked or not executed.
+- Rebrand changes passed final local baseline review; no push, merge, deployment, or publication occurred.
+
 ## 2026-11-10 — Flutter M11 AI Historical Guide foundation
 
 ### Implemented and verified

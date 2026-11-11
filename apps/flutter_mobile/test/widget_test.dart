@@ -32,12 +32,15 @@ void main() {
 
   Future<void> openCaesareaDetails(WidgetTester tester) async {
     await tester.pumpWidget(const TourGuyApp());
+    final caesarea = find.text('Caesarea').first;
     await tester.scrollUntilVisible(
-      find.text('Caesarea'),
+      caesarea,
       260,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('Caesarea'));
+    await tester.ensureVisible(caesarea);
+    await tester.pumpAndSettle();
+    await tester.tap(caesarea);
     await tester.pumpAndSettle();
   }
 
@@ -97,8 +100,16 @@ void main() {
     await setPhoneSurface(tester);
     await tester.pumpWidget(const TourGuyApp());
 
-    expect(find.text('TourGuy'), findsOneWidget);
-    expect(find.text('History is closer than you think.'), findsOneWidget);
+    expect(find.text('PastVoy'), findsOneWidget);
+    expect(find.text('Explore the Past. Experience History.'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('PastVoy, Explore the Past. Experience History.'),
+      findsOneWidget,
+    );
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).title,
+      'PastVoy',
+    );
     expect(find.text('Featured destinations'), findsOneWidget);
     expect(find.text('Where do you want to explore?'), findsOneWidget);
     expect(find.text('Caesarea'), findsOneWidget);
@@ -132,7 +143,7 @@ void main() {
       ),
     );
 
-    expect(find.text('History is closer than you think.'), findsOneWidget);
+    expect(find.text('Explore the Past. Experience History.'), findsOneWidget);
     expect(tester.takeException(), isNull);
     final searchEntry = find.text('Where do you want to explore?');
     await tester.ensureVisible(searchEntry);
@@ -249,6 +260,7 @@ void main() {
       await tester.tap(guideEntry);
       await tester.pump();
       expect(find.byKey(const Key('ask-tourguy-input')), findsOneWidget);
+      expect(find.text('Ask PastVoy'), findsOneWidget);
       expect(find.text('OFFLINE DEMO · NOT LIVE AI'), findsOneWidget);
 
       final transcript = find.byKey(const Key('transcript-toggle'));

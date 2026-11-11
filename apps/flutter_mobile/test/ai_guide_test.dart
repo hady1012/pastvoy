@@ -72,11 +72,12 @@ void main() {
     }
   });
 
-  testWidgets('Ask TourGuy opens and renders a source-linked answer', (
+  testWidgets('Ask PastVoy opens and renders a source-linked answer', (
     tester,
   ) async {
     await _pumpPanel(tester);
 
+    expect(find.text('Ask PastVoy'), findsOneWidget);
     expect(find.text('OFFLINE DEMO · NOT LIVE AI'), findsOneWidget);
     await tester.tap(find.byKey(const Key('ask-tourguy-entry')));
     await tester.pump();
@@ -98,7 +99,7 @@ void main() {
     expect(find.textContaining('not historical evidence'), findsWidgets);
   });
 
-  testWidgets('Ask TourGuy safely handles unsupported questions', (
+  testWidgets('Ask PastVoy safely handles unsupported questions', (
     tester,
   ) async {
     await _pumpPanel(tester);
@@ -137,7 +138,7 @@ void main() {
     expect(find.byKey(const Key('ask-tourguy-empty')), findsOneWidget);
   });
 
-  testWidgets('Ask TourGuy exposes an error state and retry control', (
+  testWidgets('Ask PastVoy exposes an error state and retry control', (
     tester,
   ) async {
     await _pumpPanel(tester, repository: const _FailingRepository());
@@ -154,7 +155,7 @@ void main() {
     expect(find.text('Try again'), findsOneWidget);
   });
 
-  testWidgets('Ask TourGuy reflows at 2x text in RTL', (tester) async {
+  testWidgets('Ask PastVoy reflows at 2x text in RTL', (tester) async {
     await tester.binding.setSurfaceSize(const Size(430, 932));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final semantics = tester.ensureSemantics();
@@ -188,7 +189,7 @@ void main() {
     expect(input, findsOneWidget);
     expect(
       tester.getSemantics(input).label,
-      contains('Question for the offline TourGuy demonstration'),
+      contains('Question for the offline PastVoy demonstration'),
     );
     semantics.dispose();
   });

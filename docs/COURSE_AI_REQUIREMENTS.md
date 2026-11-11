@@ -6,7 +6,7 @@ Status: **UNVERIFIED** as of 2026-11-10.
 
 The authorized `C:\src\tourguy` repository was searched for course, assignment, rubric, grading, intelligent-mobile, artificial-intelligence, AI-feature, and MVP requirements. The repository contains product plans and course-readiness notes, but no lecturer-issued rubric or requirement that explicitly mandates a live AI call in the Course MVP. No external course portal or private material was accessed.
 
-This absence is not proof that the course has no AI requirement. Until the owner supplies the official rubric, TourGuy must not invent a grading rule or claim compliance with one.
+This absence is not proof that the course has no AI requirement. Until the owner supplies the official rubric, PastVoy must not invent a grading rule or claim compliance with one.
 
 ## Implemented AI-related material
 
@@ -36,7 +36,7 @@ If the rubric specifically requires generative AI or a trained model, that optio
 
 ## M11 foundation assessment
 
-M11 adds a functional Ask TourGuy interaction using deterministic keyword retrieval over predefined synthetic educational answers. It provides source references, uncertainty, refusal, offline operation, and clear `NOT LIVE AI` disclosure. It does not run a trained or generative model, call an AI API, or generate content.
+M11 adds a functional guide interaction using deterministic keyword retrieval over predefined synthetic educational answers. Following the visual rebrand it is presented as Ask PastVoy. It provides source references, uncertainty, refusal, offline operation, and clear `NOT LIVE AI` disclosure. It does not run a trained or generative model, call an AI API, or generate content.
 
 This may demonstrate an intelligent offline interaction if the course permits transparent retrieval, but it cannot be claimed to satisfy a rubric requiring generative inference, a trained model, an external AI API, or on-device AI. Those interpretations remain **UNVERIFIED** until the official rubric is supplied.
 

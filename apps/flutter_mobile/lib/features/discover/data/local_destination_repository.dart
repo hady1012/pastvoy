@@ -48,7 +48,7 @@ const _destinations = <Destination>[
     location: 'Mediterranean coast',
     country: 'Israel',
     period: 'Roman and Byzantine periods',
-    summary: 'A demonstration destination for the TourGuy coastal journey.',
+    summary: 'A demonstration destination for the PastVoy coastal journey.',
     description: _demoDisclosure,
     category: DestinationCategory.archaeology,
     icon: Icons.waves_rounded,

@@ -96,7 +96,7 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'Ask TourGuy',
+                  'Ask PastVoy',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 Container(
@@ -125,12 +125,12 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
                 key: const Key('ask-tourguy-entry'),
                 onPressed: () => setState(() => _expanded = true),
                 icon: const Icon(Icons.question_answer_outlined),
-                label: const Text('Open Ask TourGuy'),
+                label: const Text('Open Ask PastVoy'),
               )
             else ...[
               Semantics(
                 textField: true,
-                label: 'Question for the offline TourGuy demonstration',
+                label: 'Question for the offline PastVoy demonstration',
                 child: TextField(
                   key: const Key('ask-tourguy-input'),
                   controller: _controller,

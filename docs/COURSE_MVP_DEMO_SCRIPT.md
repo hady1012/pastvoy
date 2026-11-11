@@ -1,10 +1,10 @@
-# TourGuy Course MVP Demo Script
+# PastVoy Course MVP Demo Script
 
 Target length: 3–5 minutes. Use the Android 15/API 35 emulator and the installed profile APK. Keep the emulator at phone size and begin on Home.
 
 ## Before class
 
-1. Start `TourGuy_API_35` and confirm the TourGuy launcher opens.
+1. Start the legacy-named `TourGuy_API_35` emulator and confirm the PastVoy launcher opens.
 2. Open the app once, verify audio output, and return to Home.
 3. Keep `evidence/flutter-m10/audit/` available as the visual fallback.
 4. Do not describe the synthetic scenes as Petra, an archaeological reconstruction, or verified history.
@@ -13,7 +13,7 @@ Target length: 3–5 minutes. Use the Android 15/API 35 emulator and the install
 
 ### 0:00–0:30 — Purpose and scope
 
-“TourGuy is an offline-first historical-tourism prototype. A guest can discover a destination, enter an immersive panorama, change the displayed period without losing their viewing direction, and use synchronized narration, captions, and a transcript. This Course MVP uses synthetic engineering fixtures; it does not claim to reconstruct Petra or any real historical period.”
+“PastVoy is an offline-first historical-tourism prototype. A guest can discover a destination, enter an immersive panorama, change the displayed period without losing their viewing direction, and use synchronized narration, captions, a transcript, and a source-linked offline guide. This Course MVP uses synthetic engineering fixtures; it does not claim to reconstruct Petra or any real historical period.”
 
 Show the Home hero, the no-sign-in message, and the offline-access button.
 
@@ -60,9 +60,13 @@ Switch back to **Fictional Early Grid**.
 
 Show **Validated provenance** and **Available offline**.
 
-### 4:15–4:45 — AI and release boundary
+### 4:15–4:45 — Ask PastVoy and release boundary
 
-“There is no live AI guide, cloud backend, or API key in this MVP. The repository contains a future source-grounded AI guide architecture, and the abstract period-B fixture records AI-generated provenance. The actual course requirement for a live AI feature was not found in the authorized repository, so that grading requirement is UNVERIFIED.”
+1. Open **Ask PastVoy**.
+2. Select **Which details are historically verified?**
+3. Point out **OFFLINE DEMO · NOT LIVE AI**, the uncertainty notice, and manifest sources.
+
+“Ask PastVoy uses deterministic bundled answers; it is not a live or on-device model. There is no cloud backend or API key in this MVP. Unsupported questions are not guessed, and the displayed engineering-manifest references are not historical evidence. The actual course requirement for a live AI feature was not found in the authorized repository, so that grading requirement is UNVERIFIED.”
 
 Close with: “This is GO for an emulator course demonstration, but not for public distribution. Physical Android, native iOS, human accessibility, authentic historical review, and commercial rights remain open gates.”
 

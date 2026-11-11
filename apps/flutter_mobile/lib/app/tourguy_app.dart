@@ -14,7 +14,7 @@ class TourGuyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'TourGuy',
+      title: 'PastVoy',
       theme: AppTheme.light(),
       home: HomeScreen(
         repository: LocalDestinationRepository.instance,

@@ -43,7 +43,7 @@ Ranges are planning estimates, not promises. No phase advances on documentation 
 
 - Visitor validation, operator feedback, privacy materials, quality metrics, and evidence-based expansion decision.
 
-## Future product proposal — TourGuy Discover
+## Future product proposal — PastVoy Discover
 
 **Worldwide Offline-First Travel Discovery** is a future direction only. It is not part of M1, is not authorized for implementation, and does not change any current milestone gate.
 
@@ -56,7 +56,7 @@ Potential capabilities, subject to evidence, licensing, partnerships, and later 
 - Evaluate a source-grounded AI historical guide later, with a curated offline FAQ when live AI is unavailable.
 - Show clear status for content that is downloaded and usable offline.
 
-This proposal does not promise complete country coverage or fully offline AI. Tourguy must not scrape or redistribute unlicensed maps, images, panoramas, or 360-degree assets.
+This proposal does not promise complete country coverage or fully offline AI. PastVoy must not scrape or redistribute unlicensed maps, images, panoramas, or 360-degree assets.
 
 ## Future product proposal — Historical Timeline
 
@@ -86,7 +86,7 @@ Every reconstruction requires traceable historical sources, claim/asset provenan
 
 **M10 Course MVP RC:** polishes the existing offline journey, corrects 2×/RTL layout defects and stale disclosures, isolates panorama gesture rebuilds, adds an integrated course-flow test, verifies the complete emulator demonstration and network-disabled launch, and produces a hashed internal profile APK. It adds no authentic reconstruction, live AI, cloud service, or dependency.
 
-**M11 AI guide foundation:** integrates an accessible Ask TourGuy panel into Take Me Back and demonstrates deterministic offline retrieval over explicitly synthetic, source-linked educational entries. It adds input validation, abstention, uncertainty, allowlisted attribution, and provider-neutral contracts, but no live model, AI API, provider key, authentic claim, or cloud deployment. This foundation does not prove compliance with an unavailable course AI rubric.
+**M11 AI guide foundation:** integrates an accessible guide panel into Take Me Back and demonstrates deterministic offline retrieval over explicitly synthetic, source-linked educational entries. The rebranded interface calls it Ask PastVoy. It adds input validation, abstention, uncertainty, allowlisted attribution, and provider-neutral contracts, but no live model, AI API, provider key, authentic claim, or cloud deployment. This foundation does not prove compliance with an unavailable course AI rubric.
 
 **Next gate:** obtain the official course AI rubric and decide whether deterministic retrieval is sufficient. If live inference is required, first approve the reviewed corpus, server-side threat/privacy model, response schema, citation/abstention evaluation, rate and spend ceilings, and provider procurement boundary. Separately run the full acceptance protocol on an authorized physical Android phone and Mac/iPhone and complete human TalkBack/VoiceOver testing. No authentic answer or visual production begins until claim, expert, and rights gates pass.
 

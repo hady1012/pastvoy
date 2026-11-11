@@ -1,5 +1,11 @@
 # Architecture
 
+## PastVoy visual identity and compatibility boundary
+
+PastVoy is the user-facing name of the existing product. The Flutter task-switcher title, Home identity, guide copy, Android label, and iOS display/name fields use PastVoy. This visual rebrand does not change application identity: Android remains `com.tourguy.flutter_mobile`, iOS remains `com.tourguy.flutterMobile`, and existing namespaces, internal symbols, trace schemas, content-pack IDs, project paths, and Expo source remain stable.
+
+The proposed `pastvoy.com` domain is inactive and unverified. No API origin, deep link, association file, privacy/terms endpoint, support address, or network dependency is introduced. A future identifier/domain migration must follow `PASTVOY_REBRAND_PLAN.md` and pass upgrade, signing, platform-association, privacy, and physical-device gates.
+
 ## Flutter M2–M9 application track
 
 The intended mobile direction is now `apps/flutter_mobile`. M2 uses a small, feature-oriented Flutter architecture:
@@ -97,7 +103,7 @@ The current decoded image remains visible until the pending image is ready. A su
 
 M8 does not add a renderer or content-production dependency. Profile-mode emulator evidence exercises the same M7 decode/disposal path. Two 30-switch batches reached a memory plateau rather than continued linear growth, while the audio player emitted a release event when moving to a period without narration. This is useful engineering evidence, not a physical-device memory or frame-pacing qualification.
 
-The proposed first historical pilot is the Pompeii Forum, with late Samnite/Hellenistic and Augustan/early-imperial phases treated as named, uncertain ranges rather than invented exact years. The current architecture can represent those phases, but no authentic pack may be produced until each visible reconstruction decision is mapped to sources, chronology disputes are reviewed, an orientation/alignment plan is approved, and every survey, photograph, drawing, texture, narration, and derivative output has compatible rights. The available Open Heritage 3D survey is CC BY-NC-SA and therefore cannot silently become a commercial TourGuy production asset.
+The proposed first historical pilot is the Pompeii Forum, with late Samnite/Hellenistic and Augustan/early-imperial phases treated as named, uncertain ranges rather than invented exact years. The current architecture can represent those phases, but no authentic pack may be produced until each visible reconstruction decision is mapped to sources, chronology disputes are reviewed, an orientation/alignment plan is approved, and every survey, photograph, drawing, texture, narration, and derivative output has compatible rights. The available Open Heritage 3D survey is CC BY-NC-SA and therefore cannot silently become a commercial PastVoy production asset.
 
 Pilot production should remain a separate content pipeline:
 

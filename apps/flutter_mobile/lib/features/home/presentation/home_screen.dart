@@ -129,16 +129,21 @@ class _Wordmark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          Icons.account_balance_rounded,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-        const SizedBox(width: 9),
-        const Text('TourGuy', style: TextStyle(fontWeight: FontWeight.w900)),
-      ],
+    return Semantics(
+      label: 'PastVoy, Explore the Past. Experience History.',
+      header: true,
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.travel_explore_rounded,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(width: 9),
+          const Text('PastVoy', style: TextStyle(fontWeight: FontWeight.w900)),
+        ],
+      ),
     );
   }
 }
@@ -178,13 +183,13 @@ class _Hero extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'History is closer than you think.',
+            'Explore the Past. Experience History.',
             style: Theme.of(context).textTheme.displaySmall
                 ?.copyWith(color: colors.onPrimary),
           ),
           const SizedBox(height: 12),
           Text(
-            'Discover places, understand their context, and preview how TourGuy will bring reviewed stories to life.',
+            'Discover places, understand their context, and preview how PastVoy can bring reviewed stories to life.',
             style: Theme.of(context).textTheme.bodyLarge
                 ?.copyWith(color: colors.onPrimary.withAlpha(220)),
           ),

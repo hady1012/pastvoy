@@ -1,10 +1,12 @@
-# Tourguy
+# PastVoy
 
-Tourguy is a mobile-first historical time-travel experience. The first pilot is intentionally narrow: a guest chooses one curated site, opens one historically reviewed 360-degree experience, listens to narration, reads captions, and can inspect sources and reconstruction uncertainty.
+**Explore the Past. Experience History.**
+
+PastVoy is a mobile-first historical exploration experience. The first pilot is intentionally narrow: a guest chooses one curated site, opens one historically reviewed 360-degree experience, listens to narration, reads captions, and can inspect sources and reconstruction uncertainty.
 
 ## Current status
 
-**M10 is preserved in local commit `67b7387e06cb5aefda7b7bab19f9f05bf59b7cbb`; M11 is in review on `codex/m11-ai-guide-foundation`.** M11 integrates a deterministic, source-linked Ask TourGuy demonstration into Take Me Back. It is visibly labelled offline and not live AI; no provider, model, API key, cloud service, or personal-data flow was added. Physical Android, native iOS, human assistive-technology testing, authentic historical content/rights, official AI grading compliance, live-AI readiness, and public production release remain **BLOCKED / NOT EXECUTED / UNVERIFIED** as applicable.
+**M11 is preserved in local commit `cc7cf2f0578d83531e76cef2603bcc5011b9912d`; the controlled visual rebrand is preserved on `codex/pastvoy-rebrand`.** The active Flutter interface and native display names use PastVoy and the new tagline. The deterministic guide is now presented as Ask PastVoy and remains visibly labelled offline and not live AI. Technical identifiers stay unchanged to protect upgrades and native builds. Physical Android, native iOS, human assistive-technology testing, authentic historical content/rights, official AI grading compliance, live-AI readiness, verified domain control, and public production release remain **BLOCKED / NOT EXECUTED / UNVERIFIED** as applicable.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
@@ -40,6 +42,8 @@ M9 tracing, measurements, claim governance, and rights blockers are documented i
 M10 course readiness is documented in [docs/M10_COURSE_MVP_VERIFICATION_REPORT.md](docs/M10_COURSE_MVP_VERIFICATION_REPORT.md), [docs/COURSE_MVP_RELEASE_CHECKLIST.md](docs/COURSE_MVP_RELEASE_CHECKLIST.md), [docs/COURSE_MVP_DEMO_SCRIPT.md](docs/COURSE_MVP_DEMO_SCRIPT.md), and [docs/COURSE_AI_REQUIREMENTS.md](docs/COURSE_AI_REQUIREMENTS.md).
 
 M11 offline guide behavior, security boundary, evidence, and deferred live-service gates are documented in [docs/M11_AI_GUIDE_VERIFICATION_REPORT.md](docs/M11_AI_GUIDE_VERIFICATION_REPORT.md) and [docs/AI_INTEGRATION_READINESS.md](docs/AI_INTEGRATION_READINESS.md).
+
+The PastVoy visual rebrand, preserved technical identifiers, and inactive `pastvoy.com` domain plan are documented in [docs/PASTVOY_REBRAND_PLAN.md](docs/PASTVOY_REBRAND_PLAN.md) and [docs/PASTVOY_REBRAND_VERIFICATION.md](docs/PASTVOY_REBRAND_VERIFICATION.md). The domain is not assumed to be registered, controlled, or configured.
 
 ## Prerequisites
 

@@ -4,7 +4,7 @@ Status: **FOUNDATION ONLY — NO LIVE AI** as of 2026-11-10.
 
 ## Implemented in M11
 
-TourGuy now has an embedded, accessible **Ask TourGuy** panel inside the existing Take Me Back experience. It performs deterministic keyword retrieval over four predefined synthetic educational entries. Answers are bundled, source-linked, uncertainty-labelled, and available without a network connection.
+PastVoy has an embedded, accessible **Ask PastVoy** panel inside the existing Take Me Back experience. It performs deterministic keyword retrieval over four predefined synthetic educational entries. Answers are bundled, source-linked, uncertainty-labelled, and available without a network connection.
 
 This is a functional offline retrieval demonstration. It is not a language model, generative AI, on-device AI, or an API-backed chatbot. The interface states `OFFLINE DEMO · NOT LIVE AI` at the point of use.
 
@@ -21,6 +21,8 @@ Future trusted server only
 ```
 
 The current repository never invokes `HistoricalAiServiceAdapter`. That interface documents a replaceable future server boundary; it is not a client-side provider hook.
+
+`AskTourGuyPanel` remains an internal pre-rebrand Dart symbol for compatibility and review clarity; all user-visible and accessibility copy says Ask PastVoy. Renaming internal symbols is not required for the visual rebrand.
 
 ## Current safety behavior
 

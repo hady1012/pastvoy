@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 const _hash =
     'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 const _rights = ContentRights(
-  rightsHolder: 'TourGuy synthetic fixture',
+  rightsHolder: 'PastVoy synthetic fixture',
   licenseName: 'Internal demonstration license',
-  attribution: 'Synthetic TourGuy demonstration content',
+  attribution: 'Synthetic PastVoy demonstration content',
   offlineRedistributionAllowed: true,
   commercialUseAllowed: false,
 );
@@ -150,7 +150,7 @@ void main() {
     final source = SourceReference(
       id: 'source-1',
       title: 'Synthetic fixture specification',
-      citation: 'TourGuy internal demonstration fixture, 2026.',
+      citation: 'PastVoy internal demonstration fixture, 2026.',
       rights: _rights,
     );
     final validPack = OfflineContentPack(
