@@ -140,6 +140,26 @@ M10 keeps the feature-oriented Material 3 structure and adds no dependency. Home
 
 The Course MVP artifact is a profile-mode classroom build with performance tracing disabled by default. This is not a production signing or distribution architecture. Authentic content packs, live AI, accounts, GPS, maps, cloud services, and paid providers remain absent.
 
+### M11 AI Historical Guide foundation
+
+M11 adds an `ai_guide` feature boundary inside the Flutter application without adding a dependency or network path:
+
+```text
+TakeMeBackScreen -> AskTourGuyPanel
+  -> HistoricalGuideRepository
+       -> HistoricalKnowledgeRepository (synthetic bundled entries)
+       -> HistoricalSourceRetriever (deterministic keyword matching)
+       -> GuideResponseValidator (answer completeness + source allowlist)
+       -> GuideSourceAttribution
+
+Future server trust boundary only
+  -> HistoricalAiServiceAdapter
+```
+
+The current repository never invokes the AI adapter. It accepts a bounded question and returns only predefined fixture answers or an abstention. Citations resolve to stable bundled-manifest identifiers; none is represented as historical evidence. User text cannot select a URL, tool, prompt, file, provider, or arbitrary content source. Questions are not persisted or transmitted.
+
+The presentation is embedded after the active period disclosure so it inherits the current site/period context without becoming a separate generic chatbot. Empty, loading, answer, validation-error, repository-error, and unsupported states remain explicit. Directional layout, wrapping controls, semantics, and text reflow support RTL and large text. A future live service must be server-side, retrieval-grounded, schema-validated, citation-allowlisted, rate/cost bounded, privacy reviewed, and independently evaluated; provider credentials never cross into Flutter.
+
 ## M1 decision summary (historical Expo track)
 
 The pilot uses a React Native application with a lightweight panorama renderer. Unity is a contingency for a later confirmed navigable-3D requirement, not part of the first slice. The server begins as a FastAPI modular monolith. PostgreSQL/PostGIS, object storage, and CDN delivery are introduced only with their dependent features.

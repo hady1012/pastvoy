@@ -1,5 +1,22 @@
 # Progress Log
 
+## 2026-11-10 — Flutter M11 AI Historical Guide foundation
+
+### Implemented and verified
+
+- Preserved M10 at `67b7387e06cb5aefda7b7bab19f9f05bf59b7cbb` and created `codex/m11-ai-guide-foundation` with a clean starting tree.
+- Integrated Ask TourGuy inside Take Me Back with question input, suggestions, explicit offline/not-live-AI disclosure, loading, empty, error, answer, sources, uncertainty, and safe unsupported-question states.
+- Added provider-neutral presentation, knowledge, retrieval, adapter, validation, and attribution contracts. The active repository is deterministic and local; the future AI adapter is not called from Flutter.
+- Added four synthetic educational entries whose sources are bundled engineering manifests, not historical evidence. No authentic claim, invented citation, API key, provider SDK, network call, personal-data flow, or new dependency was introduced.
+- Added focused tests for retrieval, input validation, suggestions, sources, uncertainty, loading/error/unsupported states, semantics, RTL, and 2× text scaling, plus the existing end-to-end journey assertion for the embedded entry point.
+- Built and installed the profile app on Android 15/API 35. Observed Home → Discover → Petra → Take Me Back, panorama rendering, period switching, guide loading, and a source-linked answer. A second answer succeeded with emulator Wi-Fi and mobile data disabled; networking was restored. Captured logs contain no fatal runtime match.
+
+### Deferred and decision
+
+- The official course AI rubric is unavailable, so AI-specific compliance remains **UNVERIFIED**.
+- Live inference, authentic historical guidance, physical Android, native iOS, TalkBack, VoiceOver, production privacy/security, and public distribution remain **NOT EXECUTED / BLOCKED**.
+- **M11 GO for an internal offline Android-emulator academic demonstration; NO-GO for live AI or production.**
+
 ## 2026-11-10 — Flutter M10 Course MVP Release Candidate
 
 ### Preserved baseline and UI/accessibility correction

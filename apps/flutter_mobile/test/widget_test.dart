@@ -244,6 +244,13 @@ void main() {
       await tester.pump();
       await pumpUntilVisible(tester, find.byKey(const Key('panorama-viewer')));
 
+      final guideEntry = find.byKey(const Key('ask-tourguy-entry'));
+      await tester.ensureVisible(guideEntry);
+      await tester.tap(guideEntry);
+      await tester.pump();
+      expect(find.byKey(const Key('ask-tourguy-input')), findsOneWidget);
+      expect(find.text('OFFLINE DEMO · NOT LIVE AI'), findsOneWidget);
+
       final transcript = find.byKey(const Key('transcript-toggle'));
       await tester.ensureVisible(transcript);
       await tester.tap(transcript);

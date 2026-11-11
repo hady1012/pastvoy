@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../ai_guide/data/offline_historical_guide_repository.dart';
+import '../../ai_guide/domain/historical_guide.dart';
+import '../../ai_guide/presentation/ask_tourguy_panel.dart';
 import '../../discover/domain/destination.dart';
 import '../../timeline/data/bundle_panorama_transition_loader.dart';
 import '../../timeline/domain/historical_timeline_models.dart';
@@ -19,12 +22,14 @@ class TakeMeBackScreen extends StatefulWidget {
     required this.destination,
     this.panoramaLoader,
     this.validatedPack,
+    this.guideRepository = const OfflineHistoricalGuideRepository(),
     super.key,
   });
 
   final Destination destination;
   final PanoramaTransitionLoader? panoramaLoader;
   final ValidatedContentPack? validatedPack;
+  final HistoricalGuideRepository guideRepository;
 
   @override
   State<TakeMeBackScreen> createState() => _TakeMeBackScreenState();
@@ -68,6 +73,7 @@ class _TakeMeBackScreenState extends State<TakeMeBackScreen> {
                       destination: widget.destination,
                       pack: snapshot.requireData,
                       panoramaLoader: widget.panoramaLoader,
+                      guideRepository: widget.guideRepository,
                     ),
                   },
                 ),
@@ -143,11 +149,13 @@ class _ExperienceContent extends StatefulWidget {
     required this.destination,
     required this.pack,
     required this.panoramaLoader,
+    required this.guideRepository,
   });
 
   final Destination destination;
   final ValidatedContentPack pack;
   final PanoramaTransitionLoader? panoramaLoader;
+  final HistoricalGuideRepository guideRepository;
 
   @override
   State<_ExperienceContent> createState() => _ExperienceContentState();
@@ -294,6 +302,12 @@ class _ExperienceContentState extends State<_ExperienceContent> {
             experience: selectedExperience,
           ),
         ],
+        const SizedBox(height: 18),
+        AskTourGuyPanel(
+          siteId: _site.id,
+          periodId: selectedPeriodId,
+          repository: widget.guideRepository,
+        ),
         const SizedBox(height: 22),
         if (isLoading)
           const _NarrationUnavailable(

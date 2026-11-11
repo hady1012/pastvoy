@@ -4,7 +4,7 @@ Tourguy is a mobile-first historical time-travel experience. The first pilot is 
 
 ## Current status
 
-**M9 is preserved in local commit `d6e4309f1d853c52304b7a2a6e55c90e96d6042a`; the M10 Course MVP Release Candidate is verified on `codex/m10-course-mvp-release-candidate`.** Formatting and analysis pass, 38/38 tests pass, the full offline course journey is emulator-verified, and a reproducible profile APK is recorded by SHA-256. M10 is **GO for an Android-emulator course demonstration only**. Physical Android, native iOS, human assistive-technology testing, authentic historical content/rights, official AI grading compliance, and public production release remain **BLOCKED / NOT EXECUTED / UNVERIFIED** as applicable.
+**M10 is preserved in local commit `67b7387e06cb5aefda7b7bab19f9f05bf59b7cbb`; M11 is in review on `codex/m11-ai-guide-foundation`.** M11 integrates a deterministic, source-linked Ask TourGuy demonstration into Take Me Back. It is visibly labelled offline and not live AI; no provider, model, API key, cloud service, or personal-data flow was added. Physical Android, native iOS, human assistive-technology testing, authentic historical content/rights, official AI grading compliance, live-AI readiness, and public production release remain **BLOCKED / NOT EXECUTED / UNVERIFIED** as applicable.
 
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
@@ -38,6 +38,8 @@ M8 emulator qualification and the conditional Pompeii Forum pilot assessment are
 M9 tracing, measurements, claim governance, and rights blockers are documented in [docs/PERFORMANCE_INSTRUMENTATION.md](docs/PERFORMANCE_INSTRUMENTATION.md), [docs/M9_VERIFICATION_REPORT.md](docs/M9_VERIFICATION_REPORT.md), [docs/POMPEII_CLAIM_MATRIX.md](docs/POMPEII_CLAIM_MATRIX.md), and [docs/POMPEII_RIGHTS_REGISTER.md](docs/POMPEII_RIGHTS_REGISTER.md).
 
 M10 course readiness is documented in [docs/M10_COURSE_MVP_VERIFICATION_REPORT.md](docs/M10_COURSE_MVP_VERIFICATION_REPORT.md), [docs/COURSE_MVP_RELEASE_CHECKLIST.md](docs/COURSE_MVP_RELEASE_CHECKLIST.md), [docs/COURSE_MVP_DEMO_SCRIPT.md](docs/COURSE_MVP_DEMO_SCRIPT.md), and [docs/COURSE_AI_REQUIREMENTS.md](docs/COURSE_AI_REQUIREMENTS.md).
+
+M11 offline guide behavior, security boundary, evidence, and deferred live-service gates are documented in [docs/M11_AI_GUIDE_VERIFICATION_REPORT.md](docs/M11_AI_GUIDE_VERIFICATION_REPORT.md) and [docs/AI_INTEGRATION_READINESS.md](docs/AI_INTEGRATION_READINESS.md).
 
 ## Prerequisites
 

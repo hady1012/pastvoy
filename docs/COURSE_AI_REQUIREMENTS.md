@@ -34,6 +34,12 @@ If the rubric specifically requires generative AI or a trained model, that optio
 - AI-generated imagery or prose is not historical evidence and must never be presented as verified reality.
 - Production answers require reviewed sources, claim mapping, rights approval, privacy/security review, and qualified historian acceptance.
 
+## M11 foundation assessment
+
+M11 adds a functional Ask TourGuy interaction using deterministic keyword retrieval over predefined synthetic educational answers. It provides source references, uncertainty, refusal, offline operation, and clear `NOT LIVE AI` disclosure. It does not run a trained or generative model, call an AI API, or generate content.
+
+This may demonstrate an intelligent offline interaction if the course permits transparent retrieval, but it cannot be claimed to satisfy a rubric requiring generative inference, a trained model, an external AI API, or on-device AI. Those interpretations remain **UNVERIFIED** until the official rubric is supplied.
+
 ## Decision
 
-M10 preserves the verified offline scope. No live AI integration is added. Course demonstration readiness is **GO subject to the official AI rubric remaining unverified**; AI-specific grading compliance is **UNVERIFIED**.
+M11 preserves the verified offline scope and adds a safe retrieval foundation. Course demonstration readiness is **GO subject to the official AI rubric remaining unverified**; AI-specific grading compliance is **UNVERIFIED**. No live AI integration is claimed.
