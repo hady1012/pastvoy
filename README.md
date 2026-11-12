@@ -8,6 +8,8 @@ PastVoy is a mobile-first historical exploration experience. The first pilot is 
 
 **M11 is preserved in local commit `cc7cf2f0578d83531e76cef2603bcc5011b9912d`; the controlled visual rebrand is preserved on `codex/pastvoy-rebrand`.** The active Flutter interface and native display names use PastVoy and the new tagline. The deterministic guide is now presented as Ask PastVoy and remains visibly labelled offline and not live AI. Technical identifiers stay unchanged to protect upgrades and native builds. Physical Android, native iOS, human assistive-technology testing, authentic historical content/rights, official AI grading compliance, live-AI readiness, verified domain control, and public production release remain **BLOCKED / NOT EXECUTED / UNVERIFIED** as applicable.
 
+M13 adds a localization foundation on top of the preserved M12 work: device fallback, persistent language selection, Flutter ARBs for eight declared locales, RTL direction, and honest coverage warnings. Most UI and all real historical/narration content remain English; translations are draft and unreviewed. No alternate voice, account, billing, paid entitlement, or live AI service exists. Freemium prices and allowances are planning hypotheses only.
+
 The earlier Expo M1 feasibility implementation remains preserved in `apps/mobile`; its historical hardware-gate status below is unchanged.
 
 The bundled demonstration is an engineering fixture. It is not a depiction of Caesarea or any real historical place.
@@ -44,6 +46,8 @@ M10 course readiness is documented in [docs/M10_COURSE_MVP_VERIFICATION_REPORT.m
 M11 offline guide behavior, security boundary, evidence, and deferred live-service gates are documented in [docs/M11_AI_GUIDE_VERIFICATION_REPORT.md](docs/M11_AI_GUIDE_VERIFICATION_REPORT.md) and [docs/AI_INTEGRATION_READINESS.md](docs/AI_INTEGRATION_READINESS.md).
 
 The PastVoy visual rebrand, preserved technical identifiers, and inactive `pastvoy.com` domain plan are documented in [docs/PASTVOY_REBRAND_PLAN.md](docs/PASTVOY_REBRAND_PLAN.md) and [docs/PASTVOY_REBRAND_VERIFICATION.md](docs/PASTVOY_REBRAND_VERIFICATION.md). The domain is not assumed to be registered, controlled, or configured.
+
+M13 localization, voice, freemium, entitlement, economics, security, store, and global-readiness planning is indexed by [docs/M13_ACCEPTANCE_AND_VERIFICATION.md](docs/M13_ACCEPTANCE_AND_VERIFICATION.md), [docs/M13_LOCALIZATION_AND_VOICE_PLAN.md](docs/M13_LOCALIZATION_AND_VOICE_PLAN.md), and [docs/PASTVOY_GLOBAL_PRODUCT_ROADMAP.md](docs/PASTVOY_GLOBAL_PRODUCT_ROADMAP.md). These documents describe gated future architecture; they do not activate production services.
 
 ## Prerequisites
 

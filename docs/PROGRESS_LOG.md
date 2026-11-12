@@ -1,5 +1,39 @@
 # Progress Log
 
+## 2026-11-12 — M13 localization foundation and production-readiness architecture
+
+### Implemented
+
+- Preserved baseline `4a707cc82e48dbffe491ba9588a32be7944a6ca7`, the `codex/m12-physical-android` branch, and all uncommitted M12 documentation; no commit, remote, Expo, device, or store action occurred.
+- Added Flutter `gen_l10n`, ARBs for English, Hebrew, Arabic, French, Spanish, German, Italian, and Portuguese, automatic device fallback, persistent explicit locale selection, RTL direction, accessible selectors on Home/Take Me Back, and visible incomplete-translation disclosure.
+- Added automated coverage for supported/stale stored locales and locale switching during panorama use. The test verifies camera orientation and the existing narration controller/widget state survive the switch.
+- Documented product acceptance, Android/iOS release gaps, OWASP-aligned threat/privacy boundaries, global scaling, startup/pilot assumptions, multilingual content workflow, voice fallbacks, freemium UX, store billing, server-authoritative AI allowance accounting, and subscription unit economics.
+
+### Honest limitations and decision
+
+- Only selector/coverage strings are draft-localized; most UI, errors, dates, search, historical content, captions, transcript, and the one synthetic English narration remain English. No translation has qualified human review.
+- No alternative voice, playback-speed UI, multilingual audio, account, paid entitlement, billing SDK/product, purchase, live AI, API key, backend, production signing, or deployment was added.
+- Physical Android M12 remains BLOCKED; native iOS, store sandboxes, TalkBack/VoiceOver, linguistic QA, authentic historical rights/review, and production release remain NOT EXECUTED/BLOCKED.
+- **GO for local foundation review; NO-GO for translated-product, premium-voice, freemium-service, production-AI, store, or production claims.**
+
+## 2026-11-12 — M12 physical Android qualification blocked at device gate
+
+### Environment and detection
+
+- Preserved PastVoy rebrand baseline `4a707cc82e48dbffe491ba9588a32be7944a6ca7` and created `codex/m12-physical-android` without changing history.
+- Verified Flutter 3.47.9, Dart 3.13.7, Android SDK/platform/build-tools 36, Java 21, accepted Android licenses, ADB 37.0.1, and 19.33 GB free on the system drive.
+- Performed one authorized `adb devices -l` inventory. It found only `emulator-5554`; zero physical Android phones were connected.
+- Stopped all device operations at the gate. No emulator substitution, install, launch, property query, connectivity change, personal-data access, or physical-device claim occurred.
+
+### Verification and decision
+
+- Repository gates remain healthy: formatting PASS with 34 files and zero changes, analyzer PASS, and 46/46 tests PASS.
+- Physical navigation, panorama gestures/performance, offline recovery, audio routes, background/foreground behavior, crash/ANR capture, battery/thermals, and phone accessibility remain **BLOCKED**.
+- Human TalkBack and subjective audio checks remain **NOT EXECUTED**.
+- **M12 Android NO-GO / BLOCKED** until one authorized, unlocked phone appears in ADB `device` state after USB-debugging authorization.
+- Prepared a fresh release-mode APK for owner-operated wireless sideloading without installing it. Verified package `com.tourguy.flutter_mobile`, PastVoy label, version `1.0.0` (1), SDK 24–36, three ABIs, v2 debug signature, 56,704,926-byte size, and SHA-256 `0BF5EC974CA43D8A73EEE2D81CB9AA1D8EAE8330AA59F81C25DFBD9E48DBEDC2`.
+- Documented an approval-gated private GitHub Release procedure. No Git remote is configured and no repository, push, tag, release, APK upload, or publication occurred. Manual wireless installation does not provide ADB performance traces, automated logs, or full M12 qualification.
+
 ## 2026-11-12 — PastVoy controlled visual rebrand
 
 ### Implemented
