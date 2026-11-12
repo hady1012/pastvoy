@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_mobile/app/tourguy_app.dart';
+import 'package:flutter_mobile/core/localization/app_locale_controller.dart';
 import 'package:flutter_mobile/core/theme/app_theme.dart';
 import 'package:flutter_mobile/features/discover/data/local_destination_repository.dart';
 import 'package:flutter_mobile/features/experience/data/bundled_content_pack_repository.dart';
+import 'package:flutter_mobile/features/experience/presentation/widgets/narration_panel.dart';
+import 'package:flutter_mobile/features/experience/presentation/widgets/panorama_viewer.dart';
 import 'package:flutter_mobile/features/home/presentation/home_screen.dart';
+import 'package:flutter_mobile/l10n/app_localizations.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -30,8 +35,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openCaesareaDetails(WidgetTester tester) async {
-    await tester.pumpWidget(const TourGuyApp());
+  Future<void> openCaesareaDetails(
+    WidgetTester tester, {
+    Widget app = const TourGuyApp(),
+  }) async {
+    await tester.pumpWidget(app);
     final caesarea = find.text('Caesarea').first;
     await tester.scrollUntilVisible(
       caesarea,
@@ -44,8 +52,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openM3Experience(WidgetTester tester) async {
-    await openCaesareaDetails(tester);
+  Future<void> openM3Experience(
+    WidgetTester tester, {
+    Widget app = const TourGuyApp(),
+  }) async {
+    await openCaesareaDetails(tester, app: app);
     final cta = find.byKey(const Key('take-me-back-cta'));
     await tester.ensureVisible(cta);
     await tester.pumpAndSettle();
@@ -125,12 +136,49 @@ void main() {
     expect(find.text('4 destinations'), findsOneWidget);
   });
 
+  testWidgets('accessible language selector applies an RTL locale', (
+    tester,
+  ) async {
+    await setPhoneSurface(tester);
+    final semantics = tester.ensureSemantics();
+    final store = MemoryLocalePreferenceStore();
+    final controller = AppLocaleController(store: store);
+    await tester.pumpWidget(TourGuyApp(localeController: controller));
+
+    final selector = find.byKey(const Key('language-selector'));
+    expect(tester.widget<IconButton>(selector).tooltip, 'Choose language');
+    await tester.tap(selector);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('עברית'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('language-he')));
+    await tester.pumpAndSettle();
+
+    expect(store.languageCode, 'he');
+    expect(
+      Directionality.of(tester.element(find.byType(HomeScreen))),
+      TextDirection.rtl,
+    );
+    expect(
+      find.byKey(const Key('translation-coverage-notice')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
+  });
+
   testWidgets('home and Discover reflow at 2x text in RTL', (tester) async {
     await setPhoneSurface(tester);
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light(),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocaleController.supportedLocales,
         builder: (context, child) => Directionality(
           textDirection: TextDirection.rtl,
           child: MediaQuery(
@@ -282,6 +330,80 @@ void main() {
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('language change preserves panorama camera and narration state', (
+    tester,
+  ) async {
+    await setPhoneSurface(tester);
+    final store = MemoryLocalePreferenceStore();
+    final controller = AppLocaleController(store: store);
+    await openM3Experience(
+      tester,
+      app: TourGuyApp(
+        validatedPack: validatedPack,
+        localeController: controller,
+      ),
+    );
+
+    final panorama = find.byKey(const Key('interactive-panorama'));
+    final gesture = await tester.startGesture(tester.getCenter(panorama));
+    await gesture.moveBy(const Offset(90, 24));
+    await gesture.up();
+    await tester.pump();
+    final cameraBefore = tester
+        .widget<PanoramaViewer>(find.byType(PanoramaViewer))
+        .orientation;
+
+    await tester.scrollUntilVisible(
+      find.byType(NarrationPanel),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    final narrationStateBefore = tester.state(find.byType(NarrationPanel));
+
+    await controller.selectLocale(const Locale('he'));
+    await tester.pump();
+
+    final cameraAfter = tester
+        .widget<PanoramaViewer>(find.byType(PanoramaViewer))
+        .orientation;
+    expect(cameraAfter.yawDegrees, closeTo(cameraBefore.yawDegrees, 0.001));
+    expect(cameraAfter.pitchDegrees, closeTo(cameraBefore.pitchDegrees, 0.001));
+    expect(
+      cameraAfter.fieldOfViewDegrees,
+      closeTo(cameraBefore.fieldOfViewDegrees, 0.001),
+    );
+    expect(tester.state(find.byType(NarrationPanel)), narrationStateBefore);
+    expect(
+      Directionality.of(tester.element(find.byType(PanoramaViewer))),
+      TextDirection.rtl,
+    );
+    expect(store.languageCode, 'he');
+    expect(
+      find.byKey(const Key('translation-coverage-notice')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  test(
+    'locale preference loads supported values and rejects stale values',
+    () async {
+      final supportedStore = MemoryLocalePreferenceStore('fr');
+      final supported = AppLocaleController(store: supportedStore);
+      await supported.load();
+      expect(supported.locale, const Locale('fr'));
+
+      final stale = AppLocaleController(
+        store: MemoryLocalePreferenceStore('unsupported'),
+      );
+      await stale.load();
+      expect(stale.locale, isNull);
+
+      supported.dispose();
+      stale.dispose();
     },
   );
 }

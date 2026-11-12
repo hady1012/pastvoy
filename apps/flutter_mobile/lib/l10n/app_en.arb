@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "languageSelectorTooltip": "Choose language",
+  "languageSelectorTitle": "Language",
+  "systemLanguage": "Use device language",
+  "translationCoverageNotice": "Language foundation preview: most interface and historical content remains in English. Translations require human review."
+}

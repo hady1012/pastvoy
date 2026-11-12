@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
 import 'app/tourguy_app.dart';
+import 'core/localization/app_locale_controller.dart';
 import 'core/performance/performance_trace.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final startup = PerformanceTrace.startSpan('application_startup');
   PerformanceTrace.installFrameTimingObserver();
+  final localeController = AppLocaleController();
+  await localeController.load();
   WidgetsBinding.instance.addPostFrameCallback((_) {
     startup.finish(fields: const {'milestone': 'first_application_frame'});
   });
-  runApp(const TourGuyApp());
+  runApp(TourGuyApp(localeController: localeController));
 }

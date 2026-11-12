@@ -1,0 +1,7 @@
+{
+  "@@locale": "fr",
+  "languageSelectorTooltip": "Choisir la langue",
+  "languageSelectorTitle": "Langue",
+  "systemLanguage": "Utiliser la langue de l’appareil",
+  "translationCoverageNotice": "Aperçu de la base multilingue : la majeure partie de l’interface et du contenu historique reste en anglais. Les traductions doivent être révisées par une personne."
+}

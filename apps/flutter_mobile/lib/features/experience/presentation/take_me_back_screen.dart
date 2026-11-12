@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
+import '../../../core/localization/language_selector.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../ai_guide/data/offline_historical_guide_repository.dart';
 import '../../ai_guide/domain/historical_guide.dart';
@@ -53,33 +54,43 @@ class _TakeMeBackScreenState extends State<TakeMeBackScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Take Me Back')),
+      appBar: AppBar(
+        title: const Text('Take Me Back'),
+        actions: const [LanguageSelectorButton(), SizedBox(width: 8)],
+      ),
       body: SafeArea(
-        child: FutureBuilder<ValidatedContentPack>(
-          future: _packFuture,
-          builder: (context, snapshot) {
-            return Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 720),
-                  child: switch (snapshot.connectionState) {
-                    ConnectionState.waiting ||
-                    ConnectionState.active => const _PackLoading(),
-                    _ when snapshot.hasError => _PackFailure(
-                      onRetry: () => setState(_loadPack),
+        child: Column(
+          children: [
+            const LanguageCoverageNotice(),
+            Expanded(
+              child: FutureBuilder<ValidatedContentPack>(
+                future: _packFuture,
+                builder: (context, snapshot) {
+                  return Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(20),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 720),
+                        child: switch (snapshot.connectionState) {
+                          ConnectionState.waiting ||
+                          ConnectionState.active => const _PackLoading(),
+                          _ when snapshot.hasError => _PackFailure(
+                            onRetry: () => setState(_loadPack),
+                          ),
+                          _ => _ExperienceContent(
+                            destination: widget.destination,
+                            pack: snapshot.requireData,
+                            panoramaLoader: widget.panoramaLoader,
+                            guideRepository: widget.guideRepository,
+                          ),
+                        },
+                      ),
                     ),
-                    _ => _ExperienceContent(
-                      destination: widget.destination,
-                      pack: snapshot.requireData,
-                      panoramaLoader: widget.panoramaLoader,
-                      guideRepository: widget.guideRepository,
-                    ),
-                  },
-                ),
+                  );
+                },
               ),
-            );
-          },
+            ),
+          ],
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/language_selector.dart';
 import '../../discover/data/local_destination_repository.dart';
 import '../../discover/domain/destination.dart';
 import '../../discover/presentation/destination_details_screen.dart';
@@ -45,6 +46,7 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         title: const _Wordmark(),
         actions: [
+          const LanguageSelectorButton(),
           IconButton(
             tooltip: 'About offline access',
             onPressed: () => showModalBottomSheet<void>(
@@ -59,6 +61,7 @@ class HomeScreen extends StatelessWidget {
       ),
       body: CustomScrollView(
         slivers: [
+          const SliverToBoxAdapter(child: LanguageCoverageNotice()),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 28),
