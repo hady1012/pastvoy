@@ -39,8 +39,56 @@ void main() {
     }
   });
 
+  test('Hebrew ARB has complete key and placeholder parity', () async {
+    final hebrewValues = jsonDecode(
+      File('lib/l10n/app_he.arb').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final englishKeys = english.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
+    final hebrewKeys = hebrewValues.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
+    expect(hebrewKeys, englishKeys);
+
+    final placeholderPattern = RegExp(r'\{([A-Za-z][A-Za-z0-9]*)');
+    for (final key in englishKeys) {
+      final englishMessage = english[key]! as String;
+      final hebrewMessage = hebrewValues[key]! as String;
+      final englishPlaceholders = placeholderPattern
+          .allMatches(englishMessage)
+          .map((match) => match.group(1))
+          .toSet();
+      final hebrewPlaceholders = placeholderPattern
+          .allMatches(hebrewMessage)
+          .map((match) => match.group(1))
+          .toSet();
+      expect(hebrewPlaceholders, englishPlaceholders, reason: key);
+    }
+
+    const intentionallyIdentical = {
+      'appTitle',
+      'destinationLocation',
+      'periodSemantics',
+      'periodReviewSummary',
+    };
+    final untranslated = englishKeys
+        .where((key) => !intentionallyIdentical.contains(key))
+        .where((key) => hebrewValues[key] == english[key])
+        .toList();
+    expect(untranslated, isEmpty);
+
+    final hebrew = await AppLocalizations.delegate.load(const Locale('he'));
+    expect(hebrew.languageSelectorTitle, 'שפה');
+    expect(hebrew.homeTagline, 'חוקרים את העבר. חווים את ההיסטוריה.');
+    expect(hebrew.destinationResultCount(0), 'לא נמצאו יעדים');
+    expect(hebrew.destinationResultCount(1), 'יעד אחד');
+    expect(hebrew.destinationResultCount(3), '3 יעדים');
+    expect(hebrew.narrationPositionValue('0:05', '0:17'), '0:05 מתוך 0:17');
+  });
+
   test(
-    'non-English ARBs retain reviewed drafts and use English fallback',
+    'remaining non-English ARBs retain drafts and use English fallback',
     () async {
       const originalFoundationKeys = {
         'languageSelectorTooltip',
@@ -48,7 +96,7 @@ void main() {
         'systemLanguage',
         'translationCoverageNotice',
       };
-      for (final code in ['he', 'ar', 'fr', 'es', 'de', 'it', 'pt']) {
+      for (final code in ['ar', 'fr', 'es', 'de', 'it', 'pt']) {
         final values = jsonDecode(
           File('lib/l10n/app_$code.arb').readAsStringSync(),
         ) as Map<String, dynamic>;
@@ -57,11 +105,9 @@ void main() {
             .toSet();
         expect(translatedKeys, originalFoundationKeys, reason: code);
       }
-
-      final hebrew = await AppLocalizations.delegate.load(const Locale('he'));
-      expect(hebrew.languageSelectorTitle, 'שפה');
-      expect(hebrew.homeTagline, english['homeTagline']);
-      expect(hebrew.guideGenericFailure, english['guideGenericFailure']);
+      final arabic = await AppLocalizations.delegate.load(const Locale('ar'));
+      expect(arabic.homeTagline, english['homeTagline']);
+      expect(arabic.guideGenericFailure, english['guideGenericFailure']);
     },
   );
 
