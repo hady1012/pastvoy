@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../../../../core/performance/performance_trace.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../timeline/domain/timeline_selection_controller.dart';
 
 class PanoramaViewer extends StatefulWidget {
@@ -116,11 +117,14 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     final image = widget.image;
     final zoom = 75 / _orientation.fieldOfViewDegrees;
     return Semantics(
       key: const Key('panorama-viewer'),
-      label: _staticFallback ? 'Static synthetic panorama fallback' : 'Interactive synthetic 360 degree panorama. Drag to rotate and pinch to zoom.',
+      label: _staticFallback
+          ? localizations.staticPanoramaSemantics
+          : localizations.interactivePanoramaSemantics,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -142,7 +146,7 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
             children: [
               IconButton.filledTonal(
                 key: const Key('panorama-zoom-out'),
-                tooltip: 'Zoom out',
+                tooltip: localizations.zoomOutTooltip,
                 onPressed: image == null || _staticFallback
                     ? null
                     : () => _changeZoom(12.5),
@@ -152,11 +156,11 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
                 key: const Key('panorama-reset'),
                 onPressed: image == null || _staticFallback ? null : _reset,
                 icon: const Icon(Icons.center_focus_strong_rounded),
-                label: const Text('Reset view'),
+                label: Text(localizations.resetView),
               ),
               IconButton.filledTonal(
                 key: const Key('panorama-zoom-in'),
-                tooltip: 'Zoom in',
+                tooltip: localizations.zoomInTooltip,
                 onPressed: image == null || _staticFallback
                     ? null
                     : () => _changeZoom(-12.5),
@@ -173,7 +177,9 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
                       : Icons.image_outlined,
                 ),
                 label: Text(
-                  _staticFallback ? 'Interactive view' : 'Static fallback',
+                  _staticFallback
+                      ? localizations.interactiveView
+                      : localizations.staticFallback,
                 ),
               ),
             ],
@@ -181,8 +187,10 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
           const SizedBox(height: 6),
           Text(
             _staticFallback
-                ? 'Static fallback is active. The full synthetic fixture remains visible without motion controls.'
-                : 'Drag to look around · Pinch or use zoom controls · ${zoom.toStringAsFixed(2)}×',
+                ? localizations.staticFallbackActive
+                : localizations.panoramaGestureInstructions(
+                    zoom.toStringAsFixed(2),
+                  ),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -192,30 +200,31 @@ class _PanoramaViewerState extends State<PanoramaViewer> {
   }
 
   Widget _buildViewport(ui.Image? image, double zoom) {
+    final localizations = AppLocalizations.of(context);
     if (widget.loadError != null && image == null) {
-      return const _ViewerMessage(
+      return _ViewerMessage(
         icon: Icons.broken_image_outlined,
-        title: 'Interactive image unavailable',
-        message: 'Use the accessible transcript and provenance details below.',
+        title: localizations.interactiveImageUnavailable,
+        message: localizations.interactiveImageUnavailableGuidance,
       );
     }
     if (_staticFallback) {
       return image == null
-          ? const _ViewerMessage(
+          ? _ViewerMessage(
               icon: Icons.image_outlined,
-              title: 'Static fallback',
-              message: 'Loading the bundled synthetic fixture…',
+              title: localizations.staticFallback,
+              message: localizations.loadingBundledSyntheticFixture,
             )
           : RawImage(image: image, fit: BoxFit.cover);
     }
     if (image == null) {
-      return const Center(
+      return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircularProgressIndicator(),
-            SizedBox(height: 12),
-            Text('Loading verified offline panorama…'),
+            const CircularProgressIndicator(),
+            const SizedBox(height: 12),
+            Text(localizations.loadingVerifiedOfflinePanorama),
           ],
         ),
       );

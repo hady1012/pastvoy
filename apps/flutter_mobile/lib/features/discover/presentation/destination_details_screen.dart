@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../experience/presentation/take_me_back_screen.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
 import '../domain/destination.dart';
@@ -29,6 +30,7 @@ class DestinationDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -65,8 +67,10 @@ class DestinationDetailsScreen extends StatelessWidget {
                         children: [
                           _Metadata(
                             icon: Icons.place_outlined,
-                            label:
-                                '${destination.location}, ${destination.country}',
+                            label: localizations.destinationLocation(
+                              destination.location,
+                              destination.country,
+                            ),
                           ),
                           _Metadata(
                             icon: Icons.history_edu_outlined,
@@ -76,7 +80,7 @@ class DestinationDetailsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 26),
                       Text(
-                        'About this profile',
+                        localizations.aboutThisProfile,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 10),
@@ -89,16 +93,16 @@ class DestinationDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 24),
                       Card(
                         color: Theme.of(context).colorScheme.tertiaryContainer,
-                        child: const Padding(
-                          padding: EdgeInsets.all(18),
+                        child: Padding(
+                          padding: const EdgeInsets.all(18),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.fact_check_outlined),
-                              SizedBox(width: 12),
+                              const Icon(Icons.fact_check_outlined),
+                              const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  'Demonstration profile: no claim-level sources, qualified historical review, or licensed imagery for this real site are included in the Course MVP.',
+                                  localizations.demonstrationProfileDisclosure,
                                 ),
                               ),
                             ],
@@ -107,7 +111,7 @@ class DestinationDetailsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 26),
                       Text(
-                        'Available experiences',
+                        localizations.availableExperiences,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 12),
@@ -133,7 +137,7 @@ class DestinationDetailsScreen extends StatelessWidget {
                           key: const Key('take-me-back-cta'),
                           onPressed: () => _startPreview(context),
                           icon: const Icon(Icons.history_rounded),
-                          label: const Text('Take Me Back'),
+                          label: Text(localizations.takeMeBack),
                         ),
                       ),
                     ],

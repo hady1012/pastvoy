@@ -7,11 +7,11 @@ Scope: safe foundation and future design; no translated historical pack or alter
 
 PastVoy now declares `en`, `he`, `ar`, `fr`, `es`, `de`, `it`, and `pt` through Flutter `gen_l10n`. The app follows the device language when no preference exists and persists an explicit language code locally with `SharedPreferencesAsync`. Hebrew and Arabic use Flutter's RTL direction. Unsupported stored values return to device fallback.
 
-The selector is accessible from Home and Take Me Back, has semantic selected states and 48dp rows, and shows native language names. Non-English use displays a permanent coverage notice. Only the selector and coverage text are draft-localized; the app and historical content remain predominantly English. The drafts are **unreviewed placeholders**.
+The selector is accessible from Home and Take Me Back, has semantic selected states and 48dp rows, and shows native language names. Non-English use displays a permanent coverage notice. M14 extracted the complete active English interface into 132 generated messages. Only the original four foundation messages have draft non-English values; the other 128 messages use explicit generated English fallback. Historical content remains separate. The drafts are **unreviewed placeholders**.
 
 ## Remaining localization work
 
-- Migrate hardcoded UI, semantics, errors, counts, loading text, and announcements to ARBs.
+- Obtain professional translation and review for the 128 English-fallback messages in each non-English locale.
 - Add reviewed localized search aliases and structured historical date formatting.
 - Add per-locale content coverage to manifests and validate fallback disclosure.
 - Add platform locale declarations for iOS during the Mac/Xcode handoff.

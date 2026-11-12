@@ -117,8 +117,9 @@ void main() {
       find.bySemanticsLabel('PastVoy, Explore the Past. Experience History.'),
       findsOneWidget,
     );
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(
-      tester.widget<MaterialApp>(find.byType(MaterialApp)).title,
+      app.onGenerateTitle!(tester.element(find.byType(HomeScreen))),
       'PastVoy',
     );
     expect(find.text('Featured destinations'), findsOneWidget);

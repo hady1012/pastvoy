@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../data/offline_historical_guide_repository.dart';
 import '../domain/historical_guide.dart';
 
@@ -68,11 +69,24 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
       setState(() => _answer = answer);
     } on HistoricalGuideInputException catch (error) {
       if (!mounted || requestGeneration != _requestGeneration) return;
-      setState(() => _error = error.message);
+      final localizations = AppLocalizations.of(context);
+      setState(
+        () => _error = switch (error.code) {
+          HistoricalGuideInputError.empty =>
+            localizations.guideEmptyQuestionError,
+          HistoricalGuideInputError.tooLong =>
+            localizations.guideQuestionTooLongError(
+              error.maxLength ??
+                  OfflineHistoricalGuideRepository.maxQuestionLength,
+            ),
+          HistoricalGuideInputError.unsupportedCharacters =>
+            localizations.guideUnsupportedCharactersError,
+        },
+      );
     } catch (_) {
       if (!mounted || requestGeneration != _requestGeneration) return;
       setState(() {
-        _error = 'The offline guide could not answer right now. No historical claim was generated.';
+        _error = AppLocalizations.of(context).guideGenericFailure;
       });
     } finally {
       if (mounted && requestGeneration == _requestGeneration) {
@@ -83,6 +97,7 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Card(
       key: const Key('ask-tourguy-panel'),
       child: Padding(
@@ -96,7 +111,7 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'Ask PastVoy',
+                  localizations.askPastVoy,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 Container(
@@ -108,29 +123,30 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
                     color: Theme.of(context).colorScheme.secondaryContainer,
                     borderRadius: BorderRadius.circular(99),
                   ),
-                  child: const Text(
-                    'OFFLINE DEMO · NOT LIVE AI',
-                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900),
+                  child: Text(
+                    localizations.offlineDemoNotLiveAi,
+                    style: const TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Explore source-linked explanations for this synthetic fixture. Questions stay on this device and are matched to predefined educational answers.',
-            ),
+            Text(localizations.askPastVoyDisclosure),
             const SizedBox(height: 12),
             if (!_expanded)
               FilledButton.icon(
                 key: const Key('ask-tourguy-entry'),
                 onPressed: () => setState(() => _expanded = true),
                 icon: const Icon(Icons.question_answer_outlined),
-                label: const Text('Open Ask PastVoy'),
+                label: Text(localizations.openAskPastVoy),
               )
             else ...[
               Semantics(
                 textField: true,
-                label: 'Question for the offline PastVoy demonstration',
+                label: localizations.guideQuestionSemantics,
                 child: TextField(
                   key: const Key('ask-tourguy-input'),
                   controller: _controller,
@@ -140,16 +156,16 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
                   maxLines: 3,
                   textInputAction: TextInputAction.send,
                   onSubmitted: _loading ? null : (_) => _ask(),
-                  decoration: const InputDecoration(
-                    labelText: 'Ask about this experience',
-                    hintText: 'Which details are historically verified?',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: localizations.guideQuestionLabel,
+                    hintText: localizations.guideQuestionHint,
+                    border: const OutlineInputBorder(),
                   ),
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Suggested questions',
+                localizations.suggestedQuestions,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 6),
@@ -173,14 +189,14 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
                   key: const Key('ask-tourguy-submit'),
                   onPressed: _loading ? null : _ask,
                   icon: const Icon(Icons.search_rounded),
-                  label: const Text('Find offline answer'),
+                  label: Text(localizations.findOfflineAnswer),
                 ),
               ),
               const SizedBox(height: 12),
               if (_loading)
                 Semantics(
                   liveRegion: true,
-                  label: 'Finding a source-linked offline answer',
+                  label: localizations.findingOfflineAnswerSemantics,
                   child: const LinearProgressIndicator(
                     key: Key('ask-tourguy-loading'),
                   ),
@@ -203,13 +219,16 @@ class _GuideEmptyState extends StatelessWidget {
   const _GuideEmptyState();
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: 'No guide answer selected yet',
-    child: const Text(
-      'Choose a suggested question or enter your own. Unsupported questions receive a safe explanation instead of a guess.',
-      key: Key('ask-tourguy-empty'),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+    return Semantics(
+      label: localizations.noGuideAnswerSelectedSemantics,
+      child: Text(
+        localizations.guideEmptyState,
+        key: const Key('ask-tourguy-empty'),
+      ),
+    );
+  }
 }
 
 class _GuideError extends StatelessWidget {
@@ -233,7 +252,10 @@ class _GuideError extends StatelessWidget {
         children: [
           Text(message),
           const SizedBox(height: 6),
-          TextButton(onPressed: onRetry, child: const Text('Try again')),
+          TextButton(
+            onPressed: onRetry,
+            child: Text(AppLocalizations.of(context).tryAgain),
+          ),
         ],
       ),
     ),
@@ -246,50 +268,56 @@ class _GuideAnswer extends StatelessWidget {
   final HistoricalGuideAnswer answer;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    liveRegion: true,
-    container: true,
-    label: answer.isSupported
-        ? 'Offline guide answer'
-        : 'Unsupported question response',
-    child: Container(
-      key: const Key('ask-tourguy-answer'),
-      padding: const EdgeInsetsDirectional.all(16),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Offline answer',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 6),
-          Text(answer.text),
-          const SizedBox(height: 12),
-          Text(
-            'Historical uncertainty',
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          Text(answer.uncertaintyNotice),
-          if (answer.sources.isNotEmpty) ...[
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      label: answer.isSupported
+          ? localizations.offlineGuideAnswerSemantics
+          : localizations.unsupportedQuestionResponseSemantics,
+      child: Container(
+        key: const Key('ask-tourguy-answer'),
+        padding: const EdgeInsetsDirectional.all(16),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              localizations.offlineAnswer,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 6),
+            Text(answer.text),
             const SizedBox(height: 12),
-            Text('Sources', style: Theme.of(context).textTheme.titleSmall),
-            for (final source in answer.sources)
-              ListTile(
-                dense: true,
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.description_outlined),
-                title: Text(source.title),
-                subtitle: Text(
-                  '${source.locator} · Engineering metadata, not historical evidence',
-                ),
+            Text(
+              localizations.historicalUncertainty,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            Text(answer.uncertaintyNotice),
+            if (answer.sources.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                localizations.sources,
+                style: Theme.of(context).textTheme.titleSmall,
               ),
+              for (final source in answer.sources)
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.description_outlined),
+                  title: Text(source.title),
+                  subtitle: Text(
+                    localizations.sourceMetadataDisclosure(source.locator),
+                  ),
+                ),
+            ],
           ],
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

@@ -103,11 +103,14 @@ abstract interface class GuideSourceAttribution {
   );
 }
 
-class HistoricalGuideInputException implements Exception {
-  const HistoricalGuideInputException(this.message);
+enum HistoricalGuideInputError { empty, tooLong, unsupportedCharacters }
 
-  final String message;
+class HistoricalGuideInputException implements Exception {
+  const HistoricalGuideInputException(this.code, {this.maxLength});
+
+  final HistoricalGuideInputError code;
+  final int? maxLength;
 
   @override
-  String toString() => message;
+  String toString() => 'HistoricalGuideInputException: $code';
 }

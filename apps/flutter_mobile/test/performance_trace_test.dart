@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_mobile/core/performance/performance_trace.dart';
 import 'package:flutter_mobile/features/experience/presentation/widgets/panorama_viewer.dart';
+import 'package:flutter_mobile/l10n/app_localizations.dart';
 import 'package:flutter_mobile/features/timeline/domain/timeline_selection_controller.dart';
 
 void main() {
@@ -50,6 +51,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: PanoramaViewer(
             image: image,

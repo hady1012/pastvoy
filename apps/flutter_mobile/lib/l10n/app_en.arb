@@ -1,7 +1,214 @@
 {
   "@@locale": "en",
+  "appTitle": "PastVoy",
+  "@appTitle": {"description": "Product display name."},
   "languageSelectorTooltip": "Choose language",
   "languageSelectorTitle": "Language",
   "systemLanguage": "Use device language",
-  "translationCoverageNotice": "Language foundation preview: most interface and historical content remains in English. Translations require human review."
+  "translationCoverageNotice": "Language foundation preview: most interface and historical content remains in English. Translations require human review.",
+  "aboutOfflineAccessTooltip": "About offline access",
+  "brandSemantics": "PastVoy, Explore the Past. Experience History.",
+  "featuredDestinations": "Featured destinations",
+  "viewAll": "View all",
+  "discoverHistoricalDestinations": "Discover historical destinations",
+  "homeEyebrow": "EXPLORE AT YOUR PACE · NO SIGN-IN",
+  "homeTagline": "Explore the Past. Experience History.",
+  "homeDescription": "Discover places, understand their context, and preview how PastVoy can bring reviewed stories to life.",
+  "searchHistoricalDestinationsSemantics": "Search historical destinations",
+  "homeSearchPrompt": "Where do you want to explore?",
+  "offlineByDesign": "Offline by design",
+  "offlineCurrentCapabilities": "Destination profiles, interactive synthetic panoramas, narration, captions, transcripts, and provenance details are bundled in this Course MVP. No login, GPS, cloud account, or network request is required.",
+  "offlineFutureCapabilities": "Maps, downloaded content packs, live AI guidance, and historically reviewed reconstructions are future work and are not available in this build.",
+  "discoverTitle": "Discover",
+  "discoverHeading": "Find your next story",
+  "discoverDisclosure": "Browse local demonstration profiles. Historical narratives are not yet approved for release.",
+  "searchDestinationsLabel": "Search destinations",
+  "searchDestinationsHint": "Name or location",
+  "clearSearchTooltip": "Clear search",
+  "categoryLabel": "Category",
+  "categoryAncientCities": "Ancient cities",
+  "categoryArchitecture": "Architecture",
+  "categoryArchaeology": "Archaeology",
+  "allLabel": "All",
+  "countryLabel": "Country",
+  "allCountries": "All countries",
+  "destinationResultCount": "{count, plural, =0{0 destinations} =1{1 destination} other{{count} destinations}}",
+  "@destinationResultCount": {
+    "description": "Number of destination search results.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "noDestinationsFound": "No destinations found",
+  "emptyDestinationGuidance": "Try a different search or reset the filters.",
+  "resetFilters": "Reset filters",
+  "explore": "Explore",
+  "demoContentBadge": "DEMO CONTENT",
+  "demoContentSemantics": "Demonstration content, not historically approved",
+  "illustratedPlaceholder": "ILLUSTRATED PLACEHOLDER",
+  "illustratedPlaceholderSemantics": "Illustrated placeholder for {destinationName}",
+  "@illustratedPlaceholderSemantics": {
+    "description": "Accessible label for non-historical destination artwork.",
+    "placeholders": {"destinationName": {"type": "String"}}
+  },
+  "destinationLocation": "{location}, {country}",
+  "@destinationLocation": {
+    "description": "Destination city or area followed by country.",
+    "placeholders": {
+      "location": {"type": "String"},
+      "country": {"type": "String"}
+    }
+  },
+  "aboutThisProfile": "About this profile",
+  "demonstrationProfileDisclosure": "Demonstration profile: no claim-level sources, qualified historical review, or licensed imagery for this real site are included in the Course MVP.",
+  "availableExperiences": "Available experiences",
+  "takeMeBack": "Take Me Back",
+  "validatingOfflineContentPack": "Validating offline content pack…",
+  "staticFallback": "Static fallback",
+  "contentPackFailure": "The verified synthetic content pack could not be loaded. No unvalidated panorama or narration data will be displayed.",
+  "retryValidation": "Retry validation",
+  "syntheticInteractiveFixture": "SYNTHETIC FIXTURE · INTERACTIVE 360°",
+  "openedFromDestinationDisclosure": "Opened from {destinationName}, but this engineering fixture does not depict {destinationName} or any real place.",
+  "@openedFromDestinationDisclosure": {
+    "description": "Disclosure separating a real destination profile from the synthetic fixture.",
+    "placeholders": {"destinationName": {"type": "String"}}
+  },
+  "requestedPeriodLoadFailure": "The requested period could not load.",
+  "narrationPausedForPeriodLoad": "Narration paused while the next fictional period loads.",
+  "narrationUnavailableForPeriod": "Narration is not available for this fictional period. The visual and disclosure remain available offline.",
+  "backToSiteDetails": "Back to site details",
+  "selectFictionalPeriod": "Select a fictional period",
+  "fictionalPeriodDisclosure": "Synthetic UI test values only. They are not archaeological dates or reconstructions.",
+  "loadingSelectedPeriodSemantics": "Loading selected fictional period panorama",
+  "loadingSelectedPanorama": "Loading selected panorama…",
+  "selectedState": "Selected",
+  "loadingState": "Loading",
+  "notSelectedState": "Not selected",
+  "periodSemantics": "{periodName}, {dateLabel}, {namedEra}",
+  "@periodSemantics": {
+    "description": "Accessible historical-period selector label.",
+    "placeholders": {
+      "periodName": {"type": "String"},
+      "dateLabel": {"type": "String"},
+      "namedEra": {"type": "String"}
+    }
+  },
+  "periodSelectedAnnouncement": "{periodName} selected. Panorama ready.",
+  "@periodSelectedAnnouncement": {
+    "placeholders": {"periodName": {"type": "String"}}
+  },
+  "periodLoadFailedAnnouncement": "Could not load {periodName}. Previous panorama retained.",
+  "@periodLoadFailedAnnouncement": {
+    "placeholders": {"periodName": {"type": "String"}}
+  },
+  "loadingValidatedFictionalPanorama": "Loading validated fictional panorama…",
+  "previousPanoramaRetained": "{message} Previous panorama retained.",
+  "@previousPanoramaRetained": {
+    "placeholders": {"message": {"type": "String"}}
+  },
+  "retry": "Retry",
+  "verifiedEvidence": "Verified evidence",
+  "expertReviewedInterpretation": "Expert-reviewed interpretation",
+  "unreviewedSyntheticDemonstration": "Unreviewed synthetic demonstration",
+  "aiGeneratedSyntheticFixture": "AI-generated synthetic fixture",
+  "periodReviewSummary": "{confidence} · {reviewStatus}",
+  "@periodReviewSummary": {
+    "placeholders": {
+      "confidence": {"type": "String"},
+      "reviewStatus": {"type": "String"}
+    }
+  },
+  "validatedProvenance": "Validated provenance",
+  "validatedAssetCount": "{count, plural, =1{1 bundled asset passed byte-length and SHA-256 checks.} other{{count} bundled assets passed byte-length and SHA-256 checks.}}",
+  "@validatedAssetCount": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "packReviewSummary": "Pack: {packId} · Review status: {reviewStatus}",
+  "@packReviewSummary": {
+    "placeholders": {
+      "packId": {"type": "String"},
+      "reviewStatus": {"type": "String"}
+    }
+  },
+  "evidenceConfidenceLabel": "Evidence confidence: {confidence}",
+  "@evidenceConfidenceLabel": {
+    "placeholders": {"confidence": {"type": "String"}}
+  },
+  "licenseLabel": "License: {licenseName}",
+  "@licenseLabel": {
+    "placeholders": {"licenseName": {"type": "String"}}
+  },
+  "attributionLabel": "Attribution: {attribution}",
+  "@attributionLabel": {
+    "placeholders": {"attribution": {"type": "String"}}
+  },
+  "offlineExperienceDisclosure": "Available offline: panorama, fallback, narration, captions, transcript, and provenance metadata are bundled and integrity-checked before use.",
+  "staticPanoramaSemantics": "Static synthetic panorama fallback",
+  "interactivePanoramaSemantics": "Interactive synthetic 360 degree panorama. Drag to rotate and pinch to zoom.",
+  "zoomOutTooltip": "Zoom out",
+  "resetView": "Reset view",
+  "zoomInTooltip": "Zoom in",
+  "interactiveView": "Interactive view",
+  "staticFallbackActive": "Static fallback is active. The full synthetic fixture remains visible without motion controls.",
+  "panoramaGestureInstructions": "Drag to look around · Pinch or use zoom controls · {zoom}×",
+  "@panoramaGestureInstructions": {
+    "placeholders": {"zoom": {"type": "String"}}
+  },
+  "interactiveImageUnavailable": "Interactive image unavailable",
+  "interactiveImageUnavailableGuidance": "Use the accessible transcript and provenance details below.",
+  "loadingBundledSyntheticFixture": "Loading the bundled synthetic fixture…",
+  "loadingVerifiedOfflinePanorama": "Loading verified offline panorama…",
+  "narrationComplete": "Narration complete.",
+  "noCaptionAtPosition": "No caption at this position.",
+  "hideTranscript": "Hide transcript",
+  "fullTranscript": "Full transcript",
+  "syntheticNarrationAndCaptions": "Synthetic narration and captions",
+  "syntheticNarrationDisclosure": "Bundled offline engineering audio. It describes no real place, historical period, or reconstruction.",
+  "loadingVerifiedNarration": "Loading verified local narration…",
+  "narrationUnavailable": "Narration is unavailable.",
+  "narrationPositionSemantics": "Narration position",
+  "narrationPositionValue": "{position} of {duration}",
+  "@narrationPositionValue": {
+    "placeholders": {
+      "position": {"type": "String"},
+      "duration": {"type": "String"}
+    }
+  },
+  "currentCaptionSemantics": "Current caption: {caption}",
+  "@currentCaptionSemantics": {
+    "placeholders": {"caption": {"type": "String"}}
+  },
+  "pauseNarration": "Pause narration",
+  "replayNarration": "Replay narration",
+  "resumeNarration": "Resume narration",
+  "playNarration": "Play narration",
+  "backFiveSeconds": "Back 5 seconds",
+  "forwardFiveSeconds": "Forward 5 seconds",
+  "askPastVoy": "Ask PastVoy",
+  "offlineDemoNotLiveAi": "OFFLINE DEMO · NOT LIVE AI",
+  "askPastVoyDisclosure": "Explore source-linked explanations for this synthetic fixture. Questions stay on this device and are matched to predefined educational answers.",
+  "openAskPastVoy": "Open Ask PastVoy",
+  "guideQuestionSemantics": "Question for the offline PastVoy demonstration",
+  "guideQuestionLabel": "Ask about this experience",
+  "guideQuestionHint": "Which details are historically verified?",
+  "suggestedQuestions": "Suggested questions",
+  "findOfflineAnswer": "Find offline answer",
+  "findingOfflineAnswerSemantics": "Finding a source-linked offline answer",
+  "noGuideAnswerSelectedSemantics": "No guide answer selected yet",
+  "guideEmptyState": "Choose a suggested question or enter your own. Unsupported questions receive a safe explanation instead of a guess.",
+  "tryAgain": "Try again",
+  "offlineGuideAnswerSemantics": "Offline guide answer",
+  "unsupportedQuestionResponseSemantics": "Unsupported question response",
+  "offlineAnswer": "Offline answer",
+  "historicalUncertainty": "Historical uncertainty",
+  "sources": "Sources",
+  "sourceMetadataDisclosure": "{locator} · Engineering metadata, not historical evidence",
+  "@sourceMetadataDisclosure": {
+    "placeholders": {"locator": {"type": "String"}}
+  },
+  "guideGenericFailure": "The offline guide could not answer right now. No historical claim was generated.",
+  "guideEmptyQuestionError": "Enter a question first.",
+  "guideQuestionTooLongError": "Keep the question under {maxLength} characters.",
+  "@guideQuestionTooLongError": {
+    "placeholders": {"maxLength": {"type": "int"}}
+  },
+  "guideUnsupportedCharactersError": "The question contains unsupported characters."
 }

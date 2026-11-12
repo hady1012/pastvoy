@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/destination.dart';
 
 class DestinationArtwork extends StatelessWidget {
@@ -14,9 +15,10 @@ class DestinationArtwork extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Semantics(
       image: true,
-      label: 'Illustrated placeholder for ${destination.name}',
+      label: localizations.illustratedPlaceholderSemantics(destination.name),
       excludeSemantics: true,
       child: Container(
         height: height,
@@ -42,10 +44,12 @@ class DestinationArtwork extends StatelessWidget {
             Center(
               child: Icon(destination.icon, size: 64, color: Colors.white),
             ),
-            const PositionedDirectional(
+            PositionedDirectional(
               start: 14,
               bottom: 12,
-              child: _PlaceholderLabel(),
+              child: _PlaceholderLabel(
+                label: localizations.illustratedPlaceholder,
+              ),
             ),
           ],
         ),
@@ -55,7 +59,9 @@ class DestinationArtwork extends StatelessWidget {
 }
 
 class _PlaceholderLabel extends StatelessWidget {
-  const _PlaceholderLabel();
+  const _PlaceholderLabel({required this.label});
+
+  final String label;
 
   @override
   Widget build(BuildContext context) {
@@ -64,11 +70,11 @@ class _PlaceholderLabel extends StatelessWidget {
         color: Colors.black.withAlpha(120),
         borderRadius: BorderRadius.circular(99),
       ),
-      child: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         child: Text(
-          'ILLUSTRATED PLACEHOLDER',
-          style: TextStyle(
+          label,
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 10,
             fontWeight: FontWeight.w800,

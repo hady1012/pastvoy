@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart';
 import '../../data/just_audio_narration_controller.dart';
 import '../../domain/caption_cue.dart';
 import '../../domain/narration_playback.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class NarrationPanel extends StatefulWidget {
   const NarrationPanel({
@@ -34,14 +35,15 @@ class _NarrationPanelState extends State<NarrationPanel>
   bool _showTranscript = false;
 
   String get _caption {
+    final localizations = AppLocalizations.of(context);
     if (_snapshot.processingState == NarrationProcessingState.completed) {
-      return 'Narration complete.';
+      return localizations.narrationComplete;
     }
     return widget.captions
             .where((cue) => cue.contains(_snapshot.position))
             .map((cue) => cue.text)
             .firstOrNull ??
-        'No caption at this position.';
+        localizations.noCaptionAtPosition;
   }
 
   @override
@@ -85,6 +87,7 @@ class _NarrationPanelState extends State<NarrationPanel>
   }
 
   Widget _buildTranscriptButton() {
+    final localizations = AppLocalizations.of(context);
     return Semantics(
       key: const Key('transcript-toggle-semantics'),
       sortKey: const OrdinalSortKey(4.0, name: 'narration-actions'),
@@ -92,13 +95,18 @@ class _NarrationPanelState extends State<NarrationPanel>
         key: const Key('transcript-toggle'),
         onPressed: () => setState(() => _showTranscript = !_showTranscript),
         icon: const Icon(Icons.subject_rounded),
-        label: Text(_showTranscript ? 'Hide transcript' : 'Full transcript'),
+        label: Text(
+          _showTranscript
+              ? localizations.hideTranscript
+              : localizations.fullTranscript,
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     final durationMs = _snapshot.duration.inMilliseconds;
     final positionMs = _snapshot.position.inMilliseconds.clamp(0, durationMs);
     final loading =
@@ -123,26 +131,24 @@ class _NarrationPanelState extends State<NarrationPanel>
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Synthetic narration and captions',
+                    localizations.syntheticNarrationAndCaptions,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Bundled offline engineering audio. It describes no real place, historical period, or reconstruction.',
-            ),
+            Text(localizations.syntheticNarrationDisclosure),
             const SizedBox(height: 14),
             if (loading) ...[
               const LinearProgressIndicator(),
               const SizedBox(height: 10),
-              const Text('Loading verified local narration…'),
+              Text(localizations.loadingVerifiedNarration),
             ] else if (failed) ...[
               Semantics(
                 liveRegion: true,
                 child: Text(
-                  _snapshot.errorMessage ?? 'Narration is unavailable.',
+                  localizations.narrationUnavailable,
                   key: const Key('narration-error'),
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.error,
@@ -152,9 +158,11 @@ class _NarrationPanelState extends State<NarrationPanel>
               ),
             ] else ...[
               Semantics(
-                label: 'Narration position',
-                value:
-                    '${_formatDuration(_snapshot.position)} of ${_formatDuration(_snapshot.duration)}',
+                label: localizations.narrationPositionSemantics,
+                value: localizations.narrationPositionValue(
+                  _formatDuration(_snapshot.position),
+                  _formatDuration(_snapshot.duration),
+                ),
                 child: Slider(
                   key: const Key('narration-seek'),
                   value: positionMs.toDouble(),
@@ -174,7 +182,7 @@ class _NarrationPanelState extends State<NarrationPanel>
               const SizedBox(height: 10),
               Semantics(
                 liveRegion: true,
-                label: 'Current caption: $_caption',
+                label: localizations.currentCaptionSemantics(_caption),
                 child: Container(
                   key: const Key('current-caption'),
                   width: double.infinity,
@@ -216,12 +224,12 @@ class _NarrationPanelState extends State<NarrationPanel>
                       ),
                       label: Text(
                         _snapshot.isPlaying
-                            ? 'Pause narration'
+                            ? localizations.pauseNarration
                             : completed
-                            ? 'Replay narration'
+                            ? localizations.replayNarration
                             : _snapshot.position > Duration.zero
-                            ? 'Resume narration'
-                            : 'Play narration',
+                            ? localizations.resumeNarration
+                            : localizations.playNarration,
                       ),
                     ),
                   ),
@@ -232,7 +240,7 @@ class _NarrationPanelState extends State<NarrationPanel>
                       name: 'narration-actions',
                     ),
                     child: IconButton.outlined(
-                      tooltip: 'Back 5 seconds',
+                      tooltip: localizations.backFiveSeconds,
                       onPressed: () => _seekBy(const Duration(seconds: -5)),
                       icon: const Icon(Icons.replay_5_rounded),
                     ),
@@ -244,7 +252,7 @@ class _NarrationPanelState extends State<NarrationPanel>
                       name: 'narration-actions',
                     ),
                     child: IconButton.outlined(
-                      tooltip: 'Forward 5 seconds',
+                      tooltip: localizations.forwardFiveSeconds,
                       onPressed: () => _seekBy(const Duration(seconds: 5)),
                       icon: const Icon(Icons.forward_5_rounded),
                     ),
@@ -260,7 +268,7 @@ class _NarrationPanelState extends State<NarrationPanel>
             if (_showTranscript) ...[
               const Divider(height: 28),
               Text(
-                'Full transcript',
+                localizations.fullTranscript,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 8),

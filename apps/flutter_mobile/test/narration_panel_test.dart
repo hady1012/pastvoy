@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_mobile/features/experience/domain/caption_cue.dart';
 import 'package:flutter_mobile/features/experience/domain/narration_playback.dart';
 import 'package:flutter_mobile/features/experience/presentation/widgets/narration_panel.dart';
+import 'package:flutter_mobile/l10n/app_localizations.dart';
 
 void main() {
   const captions = [
@@ -41,6 +42,8 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: MediaQuery(
           data: MediaQueryData(textScaler: textScaler),
           child: Directionality(
@@ -122,7 +125,7 @@ void main() {
     await pumpPanel(tester, failInitialization: true);
 
     expect(find.byKey(const Key('narration-error')), findsOneWidget);
-    expect(find.text('Synthetic audio failed to load.'), findsOneWidget);
+    expect(find.text('Narration is unavailable.'), findsOneWidget);
     expect(find.byKey(const Key('transcript-toggle')), findsOneWidget);
   });
 

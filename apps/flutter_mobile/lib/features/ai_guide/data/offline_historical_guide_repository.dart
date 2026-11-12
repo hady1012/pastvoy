@@ -48,17 +48,20 @@ class OfflineHistoricalGuideRepository implements HistoricalGuideRepository {
   static String _normalizeAndValidate(String value) {
     final normalized = value.trim().replaceAll(RegExp(r'\s+'), ' ');
     if (normalized.isEmpty) {
-      throw const HistoricalGuideInputException('Enter a question first.');
+      throw const HistoricalGuideInputException(
+        HistoricalGuideInputError.empty,
+      );
     }
     if (normalized.length > maxQuestionLength) {
       throw const HistoricalGuideInputException(
-        'Keep the question under 240 characters.',
+        HistoricalGuideInputError.tooLong,
+        maxLength: maxQuestionLength,
       );
     }
     if (RegExp(r'[\u0000-\u0008\u000B\u000C\u000E-\u001F]')
         .hasMatch(normalized)) {
       throw const HistoricalGuideInputException(
-        'The question contains unsupported characters.',
+        HistoricalGuideInputError.unsupportedCharacters,
       );
     }
     return normalized.toLowerCase();

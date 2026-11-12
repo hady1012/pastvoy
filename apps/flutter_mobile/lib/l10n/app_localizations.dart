@@ -110,6 +110,12 @@ abstract class AppLocalizations {
     Locale('pt'),
   ];
 
+  /// Product display name.
+  ///
+  /// In en, this message translates to:
+  /// **'PastVoy'**
+  String get appTitle;
+
   /// No description provided for @languageSelectorTooltip.
   ///
   /// In en, this message translates to:
@@ -133,6 +139,768 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language foundation preview: most interface and historical content remains in English. Translations require human review.'**
   String get translationCoverageNotice;
+
+  /// No description provided for @aboutOfflineAccessTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'About offline access'**
+  String get aboutOfflineAccessTooltip;
+
+  /// No description provided for @brandSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'PastVoy, Explore the Past. Experience History.'**
+  String get brandSemantics;
+
+  /// No description provided for @featuredDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured destinations'**
+  String get featuredDestinations;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @discoverHistoricalDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover historical destinations'**
+  String get discoverHistoricalDestinations;
+
+  /// No description provided for @homeEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'EXPLORE AT YOUR PACE · NO SIGN-IN'**
+  String get homeEyebrow;
+
+  /// No description provided for @homeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the Past. Experience History.'**
+  String get homeTagline;
+
+  /// No description provided for @homeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover places, understand their context, and preview how PastVoy can bring reviewed stories to life.'**
+  String get homeDescription;
+
+  /// No description provided for @searchHistoricalDestinationsSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Search historical destinations'**
+  String get searchHistoricalDestinationsSemantics;
+
+  /// No description provided for @homeSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you want to explore?'**
+  String get homeSearchPrompt;
+
+  /// No description provided for @offlineByDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline by design'**
+  String get offlineByDesign;
+
+  /// No description provided for @offlineCurrentCapabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination profiles, interactive synthetic panoramas, narration, captions, transcripts, and provenance details are bundled in this Course MVP. No login, GPS, cloud account, or network request is required.'**
+  String get offlineCurrentCapabilities;
+
+  /// No description provided for @offlineFutureCapabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps, downloaded content packs, live AI guidance, and historically reviewed reconstructions are future work and are not available in this build.'**
+  String get offlineFutureCapabilities;
+
+  /// No description provided for @discoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get discoverTitle;
+
+  /// No description provided for @discoverHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your next story'**
+  String get discoverHeading;
+
+  /// No description provided for @discoverDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse local demonstration profiles. Historical narratives are not yet approved for release.'**
+  String get discoverDisclosure;
+
+  /// No description provided for @searchDestinationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search destinations'**
+  String get searchDestinationsLabel;
+
+  /// No description provided for @searchDestinationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or location'**
+  String get searchDestinationsHint;
+
+  /// No description provided for @clearSearchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearchTooltip;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// No description provided for @categoryAncientCities.
+  ///
+  /// In en, this message translates to:
+  /// **'Ancient cities'**
+  String get categoryAncientCities;
+
+  /// No description provided for @categoryArchitecture.
+  ///
+  /// In en, this message translates to:
+  /// **'Architecture'**
+  String get categoryArchitecture;
+
+  /// No description provided for @categoryArchaeology.
+  ///
+  /// In en, this message translates to:
+  /// **'Archaeology'**
+  String get categoryArchaeology;
+
+  /// No description provided for @allLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allLabel;
+
+  /// No description provided for @countryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get countryLabel;
+
+  /// No description provided for @allCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'All countries'**
+  String get allCountries;
+
+  /// Number of destination search results.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 destinations} =1{1 destination} other{{count} destinations}}'**
+  String destinationResultCount(int count);
+
+  /// No description provided for @noDestinationsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No destinations found'**
+  String get noDestinationsFound;
+
+  /// No description provided for @emptyDestinationGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search or reset the filters.'**
+  String get emptyDestinationGuidance;
+
+  /// No description provided for @resetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get resetFilters;
+
+  /// No description provided for @explore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get explore;
+
+  /// No description provided for @demoContentBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'DEMO CONTENT'**
+  String get demoContentBadge;
+
+  /// No description provided for @demoContentSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Demonstration content, not historically approved'**
+  String get demoContentSemantics;
+
+  /// No description provided for @illustratedPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'ILLUSTRATED PLACEHOLDER'**
+  String get illustratedPlaceholder;
+
+  /// Accessible label for non-historical destination artwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrated placeholder for {destinationName}'**
+  String illustratedPlaceholderSemantics(String destinationName);
+
+  /// Destination city or area followed by country.
+  ///
+  /// In en, this message translates to:
+  /// **'{location}, {country}'**
+  String destinationLocation(String location, String country);
+
+  /// No description provided for @aboutThisProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'About this profile'**
+  String get aboutThisProfile;
+
+  /// No description provided for @demonstrationProfileDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Demonstration profile: no claim-level sources, qualified historical review, or licensed imagery for this real site are included in the Course MVP.'**
+  String get demonstrationProfileDisclosure;
+
+  /// No description provided for @availableExperiences.
+  ///
+  /// In en, this message translates to:
+  /// **'Available experiences'**
+  String get availableExperiences;
+
+  /// No description provided for @takeMeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Me Back'**
+  String get takeMeBack;
+
+  /// No description provided for @validatingOfflineContentPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Validating offline content pack…'**
+  String get validatingOfflineContentPack;
+
+  /// No description provided for @staticFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Static fallback'**
+  String get staticFallback;
+
+  /// No description provided for @contentPackFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The verified synthetic content pack could not be loaded. No unvalidated panorama or narration data will be displayed.'**
+  String get contentPackFailure;
+
+  /// No description provided for @retryValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry validation'**
+  String get retryValidation;
+
+  /// No description provided for @syntheticInteractiveFixture.
+  ///
+  /// In en, this message translates to:
+  /// **'SYNTHETIC FIXTURE · INTERACTIVE 360°'**
+  String get syntheticInteractiveFixture;
+
+  /// Disclosure separating a real destination profile from the synthetic fixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened from {destinationName}, but this engineering fixture does not depict {destinationName} or any real place.'**
+  String openedFromDestinationDisclosure(String destinationName);
+
+  /// No description provided for @requestedPeriodLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested period could not load.'**
+  String get requestedPeriodLoadFailure;
+
+  /// No description provided for @narrationPausedForPeriodLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration paused while the next fictional period loads.'**
+  String get narrationPausedForPeriodLoad;
+
+  /// No description provided for @narrationUnavailableForPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration is not available for this fictional period. The visual and disclosure remain available offline.'**
+  String get narrationUnavailableForPeriod;
+
+  /// No description provided for @backToSiteDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to site details'**
+  String get backToSiteDetails;
+
+  /// No description provided for @selectFictionalPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a fictional period'**
+  String get selectFictionalPeriod;
+
+  /// No description provided for @fictionalPeriodDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Synthetic UI test values only. They are not archaeological dates or reconstructions.'**
+  String get fictionalPeriodDisclosure;
+
+  /// No description provided for @loadingSelectedPeriodSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading selected fictional period panorama'**
+  String get loadingSelectedPeriodSemantics;
+
+  /// No description provided for @loadingSelectedPanorama.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading selected panorama…'**
+  String get loadingSelectedPanorama;
+
+  /// No description provided for @selectedState.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selectedState;
+
+  /// No description provided for @loadingState.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingState;
+
+  /// No description provided for @notSelectedState.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get notSelectedState;
+
+  /// Accessible historical-period selector label.
+  ///
+  /// In en, this message translates to:
+  /// **'{periodName}, {dateLabel}, {namedEra}'**
+  String periodSemantics(String periodName, String dateLabel, String namedEra);
+
+  /// No description provided for @periodSelectedAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'{periodName} selected. Panorama ready.'**
+  String periodSelectedAnnouncement(String periodName);
+
+  /// No description provided for @periodLoadFailedAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load {periodName}. Previous panorama retained.'**
+  String periodLoadFailedAnnouncement(String periodName);
+
+  /// No description provided for @loadingValidatedFictionalPanorama.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading validated fictional panorama…'**
+  String get loadingValidatedFictionalPanorama;
+
+  /// No description provided for @previousPanoramaRetained.
+  ///
+  /// In en, this message translates to:
+  /// **'{message} Previous panorama retained.'**
+  String previousPanoramaRetained(String message);
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @verifiedEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified evidence'**
+  String get verifiedEvidence;
+
+  /// No description provided for @expertReviewedInterpretation.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert-reviewed interpretation'**
+  String get expertReviewedInterpretation;
+
+  /// No description provided for @unreviewedSyntheticDemonstration.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreviewed synthetic demonstration'**
+  String get unreviewedSyntheticDemonstration;
+
+  /// No description provided for @aiGeneratedSyntheticFixture.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-generated synthetic fixture'**
+  String get aiGeneratedSyntheticFixture;
+
+  /// No description provided for @periodReviewSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{confidence} · {reviewStatus}'**
+  String periodReviewSummary(String confidence, String reviewStatus);
+
+  /// No description provided for @validatedProvenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Validated provenance'**
+  String get validatedProvenance;
+
+  /// No description provided for @validatedAssetCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 bundled asset passed byte-length and SHA-256 checks.} other{{count} bundled assets passed byte-length and SHA-256 checks.}}'**
+  String validatedAssetCount(int count);
+
+  /// No description provided for @packReviewSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack: {packId} · Review status: {reviewStatus}'**
+  String packReviewSummary(String packId, String reviewStatus);
+
+  /// No description provided for @evidenceConfidenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence confidence: {confidence}'**
+  String evidenceConfidenceLabel(String confidence);
+
+  /// No description provided for @licenseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'License: {licenseName}'**
+  String licenseLabel(String licenseName);
+
+  /// No description provided for @attributionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attribution: {attribution}'**
+  String attributionLabel(String attribution);
+
+  /// No description provided for @offlineExperienceDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Available offline: panorama, fallback, narration, captions, transcript, and provenance metadata are bundled and integrity-checked before use.'**
+  String get offlineExperienceDisclosure;
+
+  /// No description provided for @staticPanoramaSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Static synthetic panorama fallback'**
+  String get staticPanoramaSemantics;
+
+  /// No description provided for @interactivePanoramaSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive synthetic 360 degree panorama. Drag to rotate and pinch to zoom.'**
+  String get interactivePanoramaSemantics;
+
+  /// No description provided for @zoomOutTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get zoomOutTooltip;
+
+  /// No description provided for @resetView.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset view'**
+  String get resetView;
+
+  /// No description provided for @zoomInTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get zoomInTooltip;
+
+  /// No description provided for @interactiveView.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive view'**
+  String get interactiveView;
+
+  /// No description provided for @staticFallbackActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Static fallback is active. The full synthetic fixture remains visible without motion controls.'**
+  String get staticFallbackActive;
+
+  /// No description provided for @panoramaGestureInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to look around · Pinch or use zoom controls · {zoom}×'**
+  String panoramaGestureInstructions(String zoom);
+
+  /// No description provided for @interactiveImageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive image unavailable'**
+  String get interactiveImageUnavailable;
+
+  /// No description provided for @interactiveImageUnavailableGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the accessible transcript and provenance details below.'**
+  String get interactiveImageUnavailableGuidance;
+
+  /// No description provided for @loadingBundledSyntheticFixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the bundled synthetic fixture…'**
+  String get loadingBundledSyntheticFixture;
+
+  /// No description provided for @loadingVerifiedOfflinePanorama.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading verified offline panorama…'**
+  String get loadingVerifiedOfflinePanorama;
+
+  /// No description provided for @narrationComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration complete.'**
+  String get narrationComplete;
+
+  /// No description provided for @noCaptionAtPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'No caption at this position.'**
+  String get noCaptionAtPosition;
+
+  /// No description provided for @hideTranscript.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide transcript'**
+  String get hideTranscript;
+
+  /// No description provided for @fullTranscript.
+  ///
+  /// In en, this message translates to:
+  /// **'Full transcript'**
+  String get fullTranscript;
+
+  /// No description provided for @syntheticNarrationAndCaptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Synthetic narration and captions'**
+  String get syntheticNarrationAndCaptions;
+
+  /// No description provided for @syntheticNarrationDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Bundled offline engineering audio. It describes no real place, historical period, or reconstruction.'**
+  String get syntheticNarrationDisclosure;
+
+  /// No description provided for @loadingVerifiedNarration.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading verified local narration…'**
+  String get loadingVerifiedNarration;
+
+  /// No description provided for @narrationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration is unavailable.'**
+  String get narrationUnavailable;
+
+  /// No description provided for @narrationPositionSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration position'**
+  String get narrationPositionSemantics;
+
+  /// No description provided for @narrationPositionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {duration}'**
+  String narrationPositionValue(String position, String duration);
+
+  /// No description provided for @currentCaptionSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Current caption: {caption}'**
+  String currentCaptionSemantics(String caption);
+
+  /// No description provided for @pauseNarration.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause narration'**
+  String get pauseNarration;
+
+  /// No description provided for @replayNarration.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay narration'**
+  String get replayNarration;
+
+  /// No description provided for @resumeNarration.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume narration'**
+  String get resumeNarration;
+
+  /// No description provided for @playNarration.
+  ///
+  /// In en, this message translates to:
+  /// **'Play narration'**
+  String get playNarration;
+
+  /// No description provided for @backFiveSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Back 5 seconds'**
+  String get backFiveSeconds;
+
+  /// No description provided for @forwardFiveSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 5 seconds'**
+  String get forwardFiveSeconds;
+
+  /// No description provided for @askPastVoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask PastVoy'**
+  String get askPastVoy;
+
+  /// No description provided for @offlineDemoNotLiveAi.
+  ///
+  /// In en, this message translates to:
+  /// **'OFFLINE DEMO · NOT LIVE AI'**
+  String get offlineDemoNotLiveAi;
+
+  /// No description provided for @askPastVoyDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore source-linked explanations for this synthetic fixture. Questions stay on this device and are matched to predefined educational answers.'**
+  String get askPastVoyDisclosure;
+
+  /// No description provided for @openAskPastVoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Ask PastVoy'**
+  String get openAskPastVoy;
+
+  /// No description provided for @guideQuestionSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Question for the offline PastVoy demonstration'**
+  String get guideQuestionSemantics;
+
+  /// No description provided for @guideQuestionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this experience'**
+  String get guideQuestionLabel;
+
+  /// No description provided for @guideQuestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Which details are historically verified?'**
+  String get guideQuestionHint;
+
+  /// No description provided for @suggestedQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested questions'**
+  String get suggestedQuestions;
+
+  /// No description provided for @findOfflineAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Find offline answer'**
+  String get findOfflineAnswer;
+
+  /// No description provided for @findingOfflineAnswerSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a source-linked offline answer'**
+  String get findingOfflineAnswerSemantics;
+
+  /// No description provided for @noGuideAnswerSelectedSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'No guide answer selected yet'**
+  String get noGuideAnswerSelectedSemantics;
+
+  /// No description provided for @guideEmptyState.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a suggested question or enter your own. Unsupported questions receive a safe explanation instead of a guess.'**
+  String get guideEmptyState;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @offlineGuideAnswerSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline guide answer'**
+  String get offlineGuideAnswerSemantics;
+
+  /// No description provided for @unsupportedQuestionResponseSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported question response'**
+  String get unsupportedQuestionResponseSemantics;
+
+  /// No description provided for @offlineAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline answer'**
+  String get offlineAnswer;
+
+  /// No description provided for @historicalUncertainty.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical uncertainty'**
+  String get historicalUncertainty;
+
+  /// No description provided for @sources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get sources;
+
+  /// No description provided for @sourceMetadataDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'{locator} · Engineering metadata, not historical evidence'**
+  String sourceMetadataDisclosure(String locator);
+
+  /// No description provided for @guideGenericFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The offline guide could not answer right now. No historical claim was generated.'**
+  String get guideGenericFailure;
+
+  /// No description provided for @guideEmptyQuestionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a question first.'**
+  String get guideEmptyQuestionError;
+
+  /// No description provided for @guideQuestionTooLongError.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the question under {maxLength} characters.'**
+  String guideQuestionTooLongError(int maxLength);
+
+  /// No description provided for @guideUnsupportedCharactersError.
+  ///
+  /// In en, this message translates to:
+  /// **'The question contains unsupported characters.'**
+  String get guideUnsupportedCharactersError;
 }
 
 class _AppLocalizationsDelegate

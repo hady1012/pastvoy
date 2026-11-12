@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../data/local_destination_repository.dart';
 import '../domain/destination.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
@@ -58,12 +59,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     final results = _results;
     final textScale = MediaQuery.textScalerOf(context).scale(1);
     final destinationCardExtent =
         360.0 + ((textScale - 1).clamp(0.0, 1.0) * 120);
     return Scaffold(
-      appBar: AppBar(title: const Text('Discover')),
+      appBar: AppBar(title: Text(localizations.discoverTitle)),
       body: CustomScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
@@ -74,13 +76,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Find your next story',
+                    localizations.discoverHeading,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Browse local demonstration profiles. Historical narratives are not yet approved for release.',
-                  ),
+                  Text(localizations.discoverDisclosure),
                   const SizedBox(height: 18),
                   TextField(
                     key: const Key('destination-search'),
@@ -88,13 +88,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     onChanged: (_) => setState(() {}),
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
-                      labelText: 'Search destinations',
-                      hintText: 'Name or location',
+                      labelText: localizations.searchDestinationsLabel,
+                      hintText: localizations.searchDestinationsHint,
                       prefixIcon: const Icon(Icons.search_rounded),
                       suffixIcon: _searchController.text.isEmpty
                           ? null
                           : IconButton(
-                              tooltip: 'Clear search',
+                              tooltip: localizations.clearSearchTooltip,
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() {});
@@ -105,7 +105,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Category',
+                    localizations.categoryLabel,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),
@@ -114,13 +114,20 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     runSpacing: 8,
                     children: [
                       FilterChip(
-                        label: const Text('All'),
+                        label: Text(localizations.allLabel),
                         selected: _category == null,
                         onSelected: (_) => setState(() => _category = null),
                       ),
                       for (final category in DestinationCategory.values)
                         FilterChip(
-                          label: Text(category.label),
+                          label: Text(switch (category) {
+                            DestinationCategory.ancientCities =>
+                              localizations.categoryAncientCities,
+                            DestinationCategory.architecture =>
+                              localizations.categoryArchitecture,
+                            DestinationCategory.archaeology =>
+                              localizations.categoryArchaeology,
+                          }),
                           selected: _category == category,
                           onSelected: (_) =>
                               setState(() => _category = category),
@@ -131,14 +138,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   DropdownButtonFormField<String?>(
                     initialValue: _country,
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Country',
-                      prefixIcon: Icon(Icons.public_rounded),
+                    decoration: InputDecoration(
+                      labelText: localizations.countryLabel,
+                      prefixIcon: const Icon(Icons.public_rounded),
                     ),
                     items: [
-                      const DropdownMenuItem<String?>(
+                      DropdownMenuItem<String?>(
                         value: null,
-                        child: Text('All countries'),
+                        child: Text(localizations.allCountries),
                       ),
                       ...widget.repository.countries.map(
                         (country) => DropdownMenuItem<String?>(
@@ -151,7 +158,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    '${results.length} ${results.length == 1 ? 'destination' : 'destinations'}',
+                    localizations.destinationResultCount(results.length),
                     key: const Key('result-count'),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
@@ -199,6 +206,7 @@ class _EmptyResults extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -212,18 +220,18 @@ class _EmptyResults extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'No destinations found',
+              localizations.noDestinationsFound,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Try a different search or reset the filters.',
+            Text(
+              localizations.emptyDestinationGuidance,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 18),
             OutlinedButton(
               onPressed: onReset,
-              child: const Text('Reset filters'),
+              child: Text(localizations.resetFilters),
             ),
           ],
         ),

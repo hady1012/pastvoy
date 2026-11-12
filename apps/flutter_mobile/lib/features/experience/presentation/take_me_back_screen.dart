@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart';
 
 import '../../../core/localization/language_selector.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../ai_guide/data/offline_historical_guide_repository.dart';
 import '../../ai_guide/domain/historical_guide.dart';
 import '../../ai_guide/presentation/ask_tourguy_panel.dart';
@@ -53,9 +54,10 @@ class _TakeMeBackScreenState extends State<TakeMeBackScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Take Me Back'),
+        title: Text(localizations.takeMeBack),
         actions: const [LanguageSelectorButton(), SizedBox(width: 8)],
       ),
       body: SafeArea(
@@ -102,15 +104,16 @@ class _PackLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Card(
+    final localizations = AppLocalizations.of(context);
+    return Card(
       child: Padding(
-        padding: EdgeInsets.all(28),
+        padding: const EdgeInsets.all(28),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircularProgressIndicator(),
-            SizedBox(height: 16),
-            Text('Validating offline content pack…'),
+            const CircularProgressIndicator(),
+            const SizedBox(height: 16),
+            Text(localizations.validatingOfflineContentPack),
           ],
         ),
       ),
@@ -125,6 +128,7 @@ class _PackFailure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -134,19 +138,16 @@ class _PackFailure extends StatelessWidget {
             const Icon(Icons.broken_image_outlined, size: 48),
             const SizedBox(height: 12),
             Text(
-              'Static fallback',
+              localizations.staticFallback,
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 10),
-            const Text(
-              'The verified synthetic content pack could not be loaded. No unvalidated panorama or narration data will be displayed.',
-              textAlign: TextAlign.center,
-            ),
+            Text(localizations.contentPackFailure, textAlign: TextAlign.center),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Retry validation'),
+              label: Text(localizations.retryValidation),
             ),
           ],
         ),
@@ -202,11 +203,13 @@ class _ExperienceContentState extends State<_ExperienceContent> {
     setState(() {});
     final selected = _timelineController.state.selectedPeriodId == periodId;
     final period = _site.periods.firstWhere((value) => value.id == periodId);
+    final localizations = AppLocalizations.of(context);
+    final periodName = period.name.resolve('en');
     SemanticsService.sendAnnouncement(
       View.of(context),
       selected
-          ? '${period.name.resolve('en')} selected. Panorama ready.'
-          : 'Could not load ${period.name.resolve('en')}. Previous panorama retained.',
+          ? localizations.periodSelectedAnnouncement(periodName)
+          : localizations.periodLoadFailedAnnouncement(periodName),
       Directionality.of(context),
     );
   }
@@ -234,6 +237,7 @@ class _ExperienceContentState extends State<_ExperienceContent> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     final pack = widget.pack;
     final manifest = pack.manifest;
     final state = _timelineController.state;
@@ -257,10 +261,10 @@ class _ExperienceContentState extends State<_ExperienceContent> {
             color: Theme.of(context).colorScheme.tertiaryContainer,
             borderRadius: BorderRadius.circular(99),
           ),
-          child: const Text(
-            'SYNTHETIC FIXTURE · INTERACTIVE 360°',
-            key: Key('synthetic-fixture-label'),
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900),
+          child: Text(
+            localizations.syntheticInteractiveFixture,
+            key: const Key('synthetic-fixture-label'),
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900),
           ),
         ),
         const SizedBox(height: 14),
@@ -272,7 +276,9 @@ class _ExperienceContentState extends State<_ExperienceContent> {
         ),
         const SizedBox(height: 10),
         Text(
-          'Opened from ${widget.destination.name}, but this engineering fixture does not depict ${widget.destination.name} or any real place.',
+          localizations.openedFromDestinationDisclosure(
+            widget.destination.name,
+          ),
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 20),
@@ -286,8 +292,7 @@ class _ExperienceContentState extends State<_ExperienceContent> {
         const SizedBox(height: 16),
         if (state.status == TimelineTransitionStatus.failed) ...[
           _TimelineFailure(
-            message:
-                state.errorMessage ?? 'The requested period could not load.',
+            message: localizations.requestedPeriodLoadFailure,
             onRetry: () => _selectPeriod(_requestedPeriodId),
           ),
           const SizedBox(height: 12),
@@ -321,8 +326,8 @@ class _ExperienceContentState extends State<_ExperienceContent> {
         ),
         const SizedBox(height: 22),
         if (isLoading)
-          const _NarrationUnavailable(
-            message: 'Narration paused while the next fictional period loads.',
+          _NarrationUnavailable(
+            message: localizations.narrationPausedForPeriodLoad,
           )
         else if (selectedPeriodId != null &&
             pack.timeline.hasNarration(selectedPeriodId))
@@ -333,8 +338,8 @@ class _ExperienceContentState extends State<_ExperienceContent> {
             tracePeriodId: selectedPeriodId,
           )
         else
-          const _NarrationUnavailable(
-            message: 'Narration is not available for this fictional period. The visual and disclosure remain available offline.',
+          _NarrationUnavailable(
+            message: localizations.narrationUnavailableForPeriod,
           ),
         const SizedBox(height: 18),
         _ProvenancePanel(manifest: manifest),
@@ -346,7 +351,7 @@ class _ExperienceContentState extends State<_ExperienceContent> {
           child: OutlinedButton.icon(
             onPressed: () => Navigator.of(context).pop(),
             icon: const Icon(Icons.arrow_back_rounded),
-            label: const Text('Back to site details'),
+            label: Text(localizations.backToSiteDetails),
           ),
         ),
       ],
@@ -371,6 +376,7 @@ class _TimelineSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Card(
       key: const Key('timeline-selector'),
       child: Padding(
@@ -379,24 +385,22 @@ class _TimelineSelector extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Select a fictional period',
+              localizations.selectFictionalPeriod,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Synthetic UI test values only. They are not archaeological dates or reconstructions.',
-            ),
+            Text(localizations.fictionalPeriodDisclosure),
             if (isLoading) ...[
               const SizedBox(height: 12),
               Semantics(
                 liveRegion: true,
-                label: 'Loading selected fictional period panorama',
-                child: const Column(
+                label: localizations.loadingSelectedPeriodSemantics,
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    LinearProgressIndicator(key: Key('timeline-loading')),
-                    SizedBox(height: 6),
-                    Text('Loading selected panorama…'),
+                    const LinearProgressIndicator(key: Key('timeline-loading')),
+                    const SizedBox(height: 6),
+                    Text(localizations.loadingSelectedPanorama),
                   ],
                 ),
               ),
@@ -410,13 +414,16 @@ class _TimelineSelector extends StatelessWidget {
                   Semantics(
                     button: true,
                     selected: selectedPeriodId == period.id,
-                    label:
-                        '${period.name.resolve('en')}, ${period.dateRange?.label}, ${period.namedEra}',
+                    label: localizations.periodSemantics(
+                      period.name.resolve('en'),
+                      period.dateRange?.label ?? '',
+                      period.namedEra ?? '',
+                    ),
                     value: selectedPeriodId == period.id
-                        ? 'Selected'
+                        ? localizations.selectedState
                         : isLoading && requestedPeriodId == period.id
-                        ? 'Loading'
-                        : 'Not selected',
+                        ? localizations.loadingState
+                        : localizations.notSelectedState,
                     excludeSemantics: true,
                     child: ChoiceChip(
                       key: Key('timeline-period-${period.id}'),
@@ -454,16 +461,17 @@ class _PanoramaInitialLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const AspectRatio(
+    final localizations = AppLocalizations.of(context);
+    return AspectRatio(
       aspectRatio: 16 / 10,
       child: Card(
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircularProgressIndicator(),
-              SizedBox(height: 12),
-              Text('Loading validated fictional panorama…'),
+              const CircularProgressIndicator(),
+              const SizedBox(height: 12),
+              Text(localizations.loadingValidatedFictionalPanorama),
             ],
           ),
         ),
@@ -480,6 +488,7 @@ class _TimelineFailure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Semantics(
       liveRegion: true,
       child: Card(
@@ -490,8 +499,10 @@ class _TimelineFailure extends StatelessWidget {
             children: [
               const Icon(Icons.warning_amber_rounded),
               const SizedBox(width: 12),
-              Expanded(child: Text('$message Previous panorama retained.')),
-              TextButton(onPressed: onRetry, child: const Text('Retry')),
+              Expanded(
+                child: Text(localizations.previousPanoramaRetained(message)),
+              ),
+              TextButton(onPressed: onRetry, child: Text(localizations.retry)),
             ],
           ),
         ),
@@ -508,14 +519,15 @@ class _PeriodDisclosure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     final confidence = switch (experience.review.confidence) {
-      HistoricalConfidence.verifiedEvidence => 'Verified evidence',
+      HistoricalConfidence.verifiedEvidence => localizations.verifiedEvidence,
       HistoricalConfidence.expertReviewedInterpretation =>
-        'Expert-reviewed interpretation',
+        localizations.expertReviewedInterpretation,
       HistoricalConfidence.unreviewedDemonstration =>
-        'Unreviewed synthetic demonstration',
+        localizations.unreviewedSyntheticDemonstration,
       HistoricalConfidence.aiGeneratedSpeculative =>
-        'AI-generated synthetic fixture',
+        localizations.aiGeneratedSyntheticFixture,
     };
     return Semantics(
       liveRegion: true,
@@ -536,7 +548,12 @@ class _PeriodDisclosure extends StatelessWidget {
             ),
             Text(period.namedEra ?? ''),
             const SizedBox(height: 6),
-            Text('$confidence · ${experience.review.status.name}'),
+            Text(
+              localizations.periodReviewSummary(
+                confidence,
+                experience.review.status.name,
+              ),
+            ),
             Text(experience.review.uncertaintyDisclosure),
             if (period.dateRange?.uncertaintyNote != null)
               Text(period.dateRange!.uncertaintyNote!),
@@ -577,6 +594,7 @@ class _ProvenancePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -592,23 +610,28 @@ class _ProvenancePanel extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Validated provenance',
+                    localizations.validatedProvenance,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 12),
-            Text(
-              '${manifest.assets.length} bundled assets passed byte-length and SHA-256 checks.',
-            ),
+            Text(localizations.validatedAssetCount(manifest.assets.length)),
             const SizedBox(height: 8),
             Text(
-              'Pack: ${manifest.packId} · Review status: ${manifest.reviewStatus}',
+              localizations.packReviewSummary(
+                manifest.packId,
+                manifest.reviewStatus,
+              ),
             ),
-            Text('Evidence confidence: ${manifest.evidenceConfidence}'),
-            Text('License: ${manifest.license.name}'),
-            Text('Attribution: ${manifest.license.attribution}'),
+            Text(
+              localizations.evidenceConfidenceLabel(
+                manifest.evidenceConfidence,
+              ),
+            ),
+            Text(localizations.licenseLabel(manifest.license.name)),
+            Text(localizations.attributionLabel(manifest.license.attribution)),
             const SizedBox(height: 8),
             Text(
               manifest.historicalClaim,
@@ -626,21 +649,22 @@ class _OfflinePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.forest,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.offline_bolt_rounded, color: Colors.white),
-          SizedBox(width: 12),
+          const Icon(Icons.offline_bolt_rounded, color: Colors.white),
+          const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'Available offline: panorama, fallback, narration, captions, transcript, and provenance metadata are bundled and integrity-checked before use.',
-              style: TextStyle(color: Colors.white, height: 1.4),
+              localizations.offlineExperienceDisclosure,
+              style: const TextStyle(color: Colors.white, height: 1.4),
             ),
           ),
         ],

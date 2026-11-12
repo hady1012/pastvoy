@@ -9,6 +9,7 @@ import 'package:flutter_mobile/features/experience/presentation/take_me_back_scr
 import 'package:flutter_mobile/features/experience/presentation/widgets/panorama_viewer.dart';
 import 'package:flutter_mobile/features/timeline/domain/historical_timeline_models.dart';
 import 'package:flutter_mobile/features/timeline/domain/timeline_selection_controller.dart';
+import 'package:flutter_mobile/l10n/app_localizations.dart';
 
 class _TestLoader implements PanoramaTransitionLoader {
   _TestLoader({this.failAssetId, this.delays = const {}});
@@ -111,6 +112,8 @@ Future<void> _openTimeline(
   });
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => Directionality(
         textDirection: direction,
         child: MediaQuery(

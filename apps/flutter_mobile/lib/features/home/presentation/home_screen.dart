@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/localization/language_selector.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../discover/data/local_destination_repository.dart';
 import '../../discover/domain/destination.dart';
 import '../../discover/presentation/destination_details_screen.dart';
@@ -38,6 +39,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     final textScale = MediaQuery.textScalerOf(context).scale(1);
     final destinationCardExtent =
         360.0 + ((textScale - 1).clamp(0.0, 1.0) * 120);
@@ -48,7 +50,7 @@ class HomeScreen extends StatelessWidget {
         actions: [
           const LanguageSelectorButton(),
           IconButton(
-            tooltip: 'About offline access',
+            tooltip: localizations.aboutOfflineAccessTooltip,
             onPressed: () => showModalBottomSheet<void>(
               context: context,
               showDragHandle: true,
@@ -75,13 +77,13 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Featured destinations',
+                      localizations.featuredDestinations,
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ),
                   TextButton(
                     onPressed: () => _openDiscover(context),
-                    child: const Text('View all'),
+                    child: Text(localizations.viewAll),
                   ),
                 ],
               ),
@@ -117,7 +119,7 @@ class HomeScreen extends StatelessWidget {
               child: FilledButton.icon(
                 onPressed: () => _openDiscover(context),
                 icon: const Icon(Icons.travel_explore_rounded),
-                label: const Text('Discover historical destinations'),
+                label: Text(localizations.discoverHistoricalDestinations),
               ),
             ),
           ),
@@ -132,8 +134,9 @@ class _Wordmark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Semantics(
-      label: 'PastVoy, Explore the Past. Experience History.',
+      label: localizations.brandSemantics,
       header: true,
       excludeSemantics: true,
       child: Row(
@@ -144,7 +147,10 @@ class _Wordmark extends StatelessWidget {
             color: Theme.of(context).colorScheme.primary,
           ),
           const SizedBox(width: 9),
-          const Text('PastVoy', style: TextStyle(fontWeight: FontWeight.w900)),
+          Text(
+            localizations.appTitle,
+            style: const TextStyle(fontWeight: FontWeight.w900),
+          ),
         ],
       ),
     );
@@ -159,6 +165,7 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
@@ -175,7 +182,7 @@ class _Hero extends StatelessWidget {
               borderRadius: BorderRadius.circular(99),
             ),
             child: Text(
-              'EXPLORE AT YOUR PACE · NO SIGN-IN',
+              localizations.homeEyebrow,
               style: TextStyle(
                 color: colors.onPrimary,
                 fontSize: 11,
@@ -186,20 +193,20 @@ class _Hero extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'Explore the Past. Experience History.',
+            localizations.homeTagline,
             style: Theme.of(context).textTheme.displaySmall
                 ?.copyWith(color: colors.onPrimary),
           ),
           const SizedBox(height: 12),
           Text(
-            'Discover places, understand their context, and preview how PastVoy can bring reviewed stories to life.',
+            localizations.homeDescription,
             style: Theme.of(context).textTheme.bodyLarge
                 ?.copyWith(color: colors.onPrimary.withAlpha(220)),
           ),
           const SizedBox(height: 24),
           Semantics(
             button: true,
-            label: 'Search historical destinations',
+            label: localizations.searchHistoricalDestinationsSemantics,
             excludeSemantics: true,
             child: InkWell(
               onTap: onDiscover,
@@ -211,12 +218,12 @@ class _Hero extends StatelessWidget {
                   color: colors.surface,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.search_rounded),
-                    SizedBox(width: 12),
-                    Expanded(child: Text('Where do you want to explore?')),
-                    Icon(Icons.arrow_forward_rounded),
+                    const Icon(Icons.search_rounded),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(localizations.homeSearchPrompt)),
+                    const Icon(Icons.arrow_forward_rounded),
                   ],
                 ),
               ),
@@ -233,6 +240,7 @@ class _OfflineSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(24, 6, 24, 30),
@@ -241,17 +249,13 @@ class _OfflineSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Offline by design',
+              localizations.offlineByDesign,
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Destination profiles, interactive synthetic panoramas, narration, captions, transcripts, and provenance details are bundled in this Course MVP. No login, GPS, cloud account, or network request is required.',
-            ),
+            Text(localizations.offlineCurrentCapabilities),
             const SizedBox(height: 12),
-            const Text(
-              'Maps, downloaded content packs, live AI guidance, and historically reviewed reconstructions are future work and are not available in this build.',
-            ),
+            Text(localizations.offlineFutureCapabilities),
           ],
         ),
       ),

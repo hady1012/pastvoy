@@ -5,6 +5,7 @@ import 'package:flutter_mobile/core/theme/app_theme.dart';
 import 'package:flutter_mobile/features/ai_guide/data/offline_historical_guide_repository.dart';
 import 'package:flutter_mobile/features/ai_guide/domain/historical_guide.dart';
 import 'package:flutter_mobile/features/ai_guide/presentation/ask_tourguy_panel.dart';
+import 'package:flutter_mobile/l10n/app_localizations.dart';
 
 void main() {
   test('offline guide returns allowlisted sources and uncertainty', () async {
@@ -161,6 +162,8 @@ void main() {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.light(),
         home: Builder(
           builder: (context) => Directionality(
@@ -205,6 +208,8 @@ Future<void> _pumpPanel(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.light(),
       home: Scaffold(
         body: SingleChildScrollView(

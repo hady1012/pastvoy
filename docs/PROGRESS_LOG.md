@@ -1,5 +1,21 @@
 # Progress Log
 
+## 2026-11-12 — M14 complete English UI localization
+
+### Implemented
+
+- Created `codex/m14-english-ui-localization` from clean baseline `1bf9f36e5bdaae4681275fb3510a9369ee8739ce`.
+- Expanded the English ARB from 4 to 132 stable UI messages and regenerated all eight locale classes.
+- Extracted active Home, Discover, Details, Take Me Back, panorama, timeline, narration, transcript, Ask PastVoy, safe error, disclosure, accessibility, announcement, plural, and placeholder text.
+- Kept destination records, historical timeline/content-pack prose, reviewed-content metadata, Ask PastVoy educational content, captions/transcript, and narration outside UI ARBs.
+- Preserved the seven non-English ARBs without machine translation. Their original four draft strings remain; 128 new messages explicitly fall back to English.
+- Added tests for ARB key/placeholder integrity, English fallback, plurals/dynamic values, and absence of hardcoded English phrases in presentation-layer Dart.
+
+### Boundaries
+
+- No content hash, panorama behavior, camera state, audio asset/timing, application identifier, account, payment, monetization, live AI, cloud, or Expo change was made.
+- Professional translation, linguistic/historical/legal review, locale-aware content/date/search behavior, physical-device testing, TalkBack, and VoiceOver remain open.
+
 ## 2026-11-12 — M13 localization foundation and production-readiness architecture
 
 ### Implemented

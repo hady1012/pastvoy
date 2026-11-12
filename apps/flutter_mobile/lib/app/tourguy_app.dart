@@ -45,7 +45,7 @@ class _TourGuyAppState extends State<TourGuyApp> {
         animation: _localeController,
         builder: (context, _) => MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'PastVoy',
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
           theme: AppTheme.light(),
           locale: _localeController.locale,
           supportedLocales: AppLocaleController.supportedLocales,

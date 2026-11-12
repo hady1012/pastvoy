@@ -1,7 +1,21 @@
-# M13 Remaining Localization String Inventory
+# M13/M14 Localization String Inventory
 
 Audit date: 2026-11-12
-Scope: active Flutter UI and bundled user-visible demonstration content. Imports, widget/test keys, trace event names, asset IDs, schema-validation diagnostics that never reach the UI, and internal enum values are excluded. All entries below remain hardcoded English unless marked otherwise.
+Scope: active Flutter UI and bundled user-visible demonstration content. Imports, widget/test keys, trace event names, asset IDs, schema-validation diagnostics that never reach the UI, and internal enum values are excluded.
+
+## M14 completion update
+
+Every interface, accessibility, loading, safe error, control, disclosure, and dynamic-format string inventoried below is now represented by a stable English ARB key. Presentation-layer tests reject new hardcoded English phrases. The tables remain as the traceable extraction checklist; they no longer describe hardcoded presentation strings.
+
+The following intentionally remain outside UI ARBs as content or diagnostics:
+
+- destination names, locations, countries, periods, descriptions, and experience metadata;
+- timeline/site names, named eras, structured BCE/CE ranges, uncertainty statements, review metadata, rights, and attribution;
+- Ask PastVoy's predefined questions, educational answers, source titles, and uncertainty content;
+- caption cues, transcript text, and narration audio;
+- internal parser, integrity, trace, and controller diagnostics that are not shown directly to users.
+
+Seven non-English locales retain their four existing draft foundation translations and use generated English fallback for the 128 newly extracted UI messages. No new translation is represented as reviewed.
 
 ## Home
 
@@ -82,9 +96,8 @@ There is no Settings screen. The language bottom sheet is the only preference UI
 
 ## Next implementation sequence
 
-1. **P0 — English extraction:** move reusable shell, Home, Discover, Details, and common error/accessibility strings to the English ARB without adding translations. Add descriptions/placeholders and key-completeness tests.
-2. **P0 — Experience extraction:** migrate panorama, timeline, narration, transcript, Ask PastVoy, errors, semantics, and announcements. Keep historical/content-pack prose outside UI ARBs.
-3. **P1 — Structured content localization:** add locale coverage metadata, locale-aware content resolution, reviewed date/BCE/CE formatting, and explicit fallback disclosure. Update search aliases/indexing.
-4. **P1 — Professional translation:** translate one screen group at a time into Hebrew/Arabic/French/Spanish/German/Italian/Portuguese, with native linguistic review and historical/legal review where applicable. Until approval, retain the coverage warning.
-5. **P1 — QA:** automated completeness, plural/placeholder, RTL/LTR, 2× text, panorama/narration continuity, locale restart, and fallback tests; then physical TalkBack/VoiceOver and native-language device review.
-6. **P2 — Audio:** add voice/speed UI only after real rights-cleared locale-specific audio, captions, transcript, manifest metadata, and verified fallback behavior exist.
+1. **Completed in M14 — English extraction:** common shell, all active screens, safe errors, accessibility strings, disclosures, plurals, placeholders, and announcements use generated localization.
+2. **P1 — Structured content localization:** add locale coverage metadata, locale-aware content resolution, reviewed date/BCE/CE formatting, and explicit content fallback disclosure. Update search aliases/indexing.
+3. **P1 — Professional translation:** translate one screen group at a time into Hebrew/Arabic/French/Spanish/German/Italian/Portuguese, with native linguistic review and historical/legal review where applicable. Until approval, retain the coverage warning.
+4. **P1 — QA:** add process-restart persistence, automated locale completeness, RTL/LTR, 2× text, panorama/narration continuity, and fallback tests; then physical TalkBack/VoiceOver and native-language device review.
+5. **P2 — Audio:** add voice/speed UI only after real rights-cleared locale-specific audio, captions, transcript, manifest metadata, and verified fallback behavior exist.

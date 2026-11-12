@@ -15,7 +15,7 @@ class LanguageSelectorButton extends StatelessWidget {
     final controller = AppLocaleScope.maybeOf(context);
     return IconButton(
       key: const Key('language-selector'),
-      tooltip: localizations?.languageSelectorTooltip ?? 'Choose language',
+      tooltip: localizations?.languageSelectorTooltip,
       onPressed: controller == null ? null : () => _showSelector(context),
       icon: const Icon(Icons.language_rounded),
     );
@@ -135,9 +135,7 @@ class LanguageCoverageNotice extends StatelessWidget {
     return MaterialBanner(
       key: const Key('translation-coverage-notice'),
       leading: const Icon(Icons.translate_rounded),
-      content: Text(
-        localizations?.translationCoverageNotice ?? 'Language foundation preview: most interface and historical content remains in English. Translations require human review.',
-      ),
+      content: Text(localizations?.translationCoverageNotice ?? ''),
       actions: const [SizedBox.shrink()],
     );
   }

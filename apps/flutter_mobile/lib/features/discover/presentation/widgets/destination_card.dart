@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/destination.dart';
 import 'destination_artwork.dart';
 
@@ -15,6 +16,7 @@ class DestinationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -58,7 +60,7 @@ class DestinationCard extends StatelessWidget {
                         onPressed: onTap,
                         iconAlignment: IconAlignment.end,
                         icon: const Icon(Icons.arrow_forward_rounded),
-                        label: const Text('Explore'),
+                        label: Text(localizations.explore),
                       ),
                     ],
                   ),
@@ -77,8 +79,9 @@ class DemoContentBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Semantics(
-      label: 'Demonstration content, not historically approved',
+      label: localizations.demoContentSemantics,
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
@@ -86,9 +89,9 @@ class DemoContentBadge extends StatelessWidget {
           color: Theme.of(context).colorScheme.tertiaryContainer,
           borderRadius: BorderRadius.circular(99),
         ),
-        child: const Text(
-          'DEMO CONTENT',
-          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800),
+        child: Text(
+          localizations.demoContentBadge,
+          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800),
         ),
       ),
     );
