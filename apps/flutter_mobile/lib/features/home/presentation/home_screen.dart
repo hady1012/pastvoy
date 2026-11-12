@@ -135,24 +135,35 @@ class _Wordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    return Semantics(
-      label: localizations.brandSemantics,
-      header: true,
-      excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.travel_explore_rounded,
-            color: Theme.of(context).colorScheme.primary,
+    final mediaQuery = MediaQuery.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useCompactWordmark =
+            constraints.maxWidth < 220 ||
+            mediaQuery.size.width < 360 ||
+            mediaQuery.textScaler.scale(1) >= 2;
+        return Semantics(
+          label: localizations.brandSemantics,
+          header: true,
+          excludeSemantics: true,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.travel_explore_rounded,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              if (!useCompactWordmark) ...[
+                const SizedBox(width: 9),
+                Text(
+                  localizations.appTitle,
+                  style: const TextStyle(fontWeight: FontWeight.w900),
+                ),
+              ],
+            ],
           ),
-          const SizedBox(width: 9),
-          Text(
-            localizations.appTitle,
-            style: const TextStyle(fontWeight: FontWeight.w900),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

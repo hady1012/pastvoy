@@ -88,6 +88,64 @@ void main() {
   });
 
   test(
+    'Arabic ARB has complete keys, placeholders, and plural forms',
+    () async {
+      final arabicValues = jsonDecode(
+        File('lib/l10n/app_ar.arb').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final englishKeys = english.keys
+          .where((key) => !key.startsWith('@'))
+          .toSet();
+      final arabicKeys = arabicValues.keys
+          .where((key) => !key.startsWith('@'))
+          .toSet();
+      expect(arabicKeys, englishKeys);
+
+      final placeholderPattern = RegExp(r'\{([A-Za-z][A-Za-z0-9]*)');
+      for (final key in englishKeys) {
+        final englishMessage = english[key]! as String;
+        final arabicMessage = arabicValues[key]! as String;
+        final englishPlaceholders = placeholderPattern
+            .allMatches(englishMessage)
+            .map((match) => match.group(1))
+            .toSet();
+        final arabicPlaceholders = placeholderPattern
+            .allMatches(arabicMessage)
+            .map((match) => match.group(1))
+            .toSet();
+        expect(arabicPlaceholders, englishPlaceholders, reason: key);
+      }
+
+      final untranslated = englishKeys
+          .where((key) => key != 'appTitle')
+          .where((key) => arabicValues[key] == english[key])
+          .toList();
+      expect(untranslated, isEmpty);
+
+      final arabic = await AppLocalizations.delegate.load(const Locale('ar'));
+      expect(arabic.homeTagline, 'استكشف الماضي. عِش التاريخ.');
+      expect(arabic.destinationResultCount(0), 'لا توجد وجهات');
+      expect(arabic.destinationResultCount(1), 'وجهة واحدة');
+      expect(arabic.destinationResultCount(2), 'وجهتان');
+      expect(arabic.destinationResultCount(3), contains('3'));
+      expect(arabic.destinationResultCount(11), contains('11'));
+      expect(arabic.destinationResultCount(100), contains('100'));
+      expect(arabic.validatedAssetCount(0), contains('أي أصل'));
+      expect(arabic.validatedAssetCount(2), contains('أصلان'));
+      expect(arabic.validatedAssetCount(5), contains('5'));
+      expect(arabic.validatedAssetCount(11), contains('11'));
+      expect(arabic.validatedAssetCount(100), contains('100'));
+
+      final generatedSource = File('lib/l10n/app_localizations_ar.dart')
+          .readAsStringSync();
+      expect(generatedSource, isNot(contains('\u2068')));
+      expect(generatedSource, isNot(contains('\u2069')));
+      expect(generatedSource, contains(r'\u2068'));
+      expect(generatedSource, contains(r'\u2069'));
+    },
+  );
+
+  test(
     'remaining non-English ARBs retain drafts and use English fallback',
     () async {
       const originalFoundationKeys = {
@@ -96,7 +154,7 @@ void main() {
         'systemLanguage',
         'translationCoverageNotice',
       };
-      for (final code in ['ar', 'fr', 'es', 'de', 'it', 'pt']) {
+      for (final code in ['fr', 'es', 'de', 'it', 'pt']) {
         final values = jsonDecode(
           File('lib/l10n/app_$code.arb').readAsStringSync(),
         ) as Map<String, dynamic>;
@@ -105,9 +163,9 @@ void main() {
             .toSet();
         expect(translatedKeys, originalFoundationKeys, reason: code);
       }
-      final arabic = await AppLocalizations.delegate.load(const Locale('ar'));
-      expect(arabic.homeTagline, english['homeTagline']);
-      expect(arabic.guideGenericFailure, english['guideGenericFailure']);
+      final french = await AppLocalizations.delegate.load(const Locale('fr'));
+      expect(french.homeTagline, english['homeTagline']);
+      expect(french.guideGenericFailure, english['guideGenericFailure']);
     },
   );
 
