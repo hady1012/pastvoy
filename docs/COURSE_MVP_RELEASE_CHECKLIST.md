@@ -2,8 +2,10 @@
 
 Date: 2026-11-10
 Rebrand review: 2026-11-12
-Branch: `codex/pastvoy-rebrand`
+M12 review: 2026-11-12
+Branch: `codex/m12-physical-android`
 M11 baseline: `cc7cf2f0578d83531e76cef2603bcc5011b9912d`
+PastVoy rebrand baseline: `4a707cc82e48dbffe491ba9588a32be7944a6ca7`
 
 ## Course emulator demonstration — GO
 
@@ -20,6 +22,8 @@ M11 baseline: `cc7cf2f0578d83531e76cef2603bcc5011b9912d`
 
 ## Physical Android qualification — BLOCKED
 
+- [x] One authorized M12 ADB inventory performed; only `emulator-5554` was present.
+- [x] Emulator excluded from physical-device qualification and no device operation continued.
 - [ ] Authorized physical phone installation and full journey.
 - [ ] Sustained frame pacing, memory, thermals, lifecycle, audio routes, interruptions, and offline recovery on hardware.
 - [ ] Human TalkBack navigation.
