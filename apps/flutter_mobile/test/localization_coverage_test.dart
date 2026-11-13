@@ -51,7 +51,7 @@ void main() {
         .toSet();
     expect(hebrewKeys, englishKeys);
 
-    final placeholderPattern = RegExp(r'\{([A-Za-z][A-Za-z0-9]*)');
+    final placeholderPattern = RegExp(r'\{([A-Za-z][A-Za-z0-9]*)(?=[},])');
     for (final key in englishKeys) {
       final englishMessage = english[key]! as String;
       final hebrewMessage = hebrewValues[key]! as String;
@@ -101,7 +101,7 @@ void main() {
           .toSet();
       expect(arabicKeys, englishKeys);
 
-      final placeholderPattern = RegExp(r'\{([A-Za-z][A-Za-z0-9]*)');
+      final placeholderPattern = RegExp(r'\{([A-Za-z][A-Za-z0-9]*)(?=[},])');
       for (final key in englishKeys) {
         final englishMessage = english[key]! as String;
         final arabicMessage = arabicValues[key]! as String;
@@ -145,6 +145,58 @@ void main() {
     },
   );
 
+  test('French ARB has complete keys, placeholders, and plurals', () async {
+    final frenchValues = jsonDecode(
+      File('lib/l10n/app_fr.arb').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final englishKeys = english.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
+    final frenchKeys = frenchValues.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
+    expect(frenchKeys, englishKeys);
+
+    final placeholderPattern = RegExp(r'\{([A-Za-z][A-Za-z0-9]*)(?=[},])');
+    for (final key in englishKeys) {
+      final englishMessage = english[key]! as String;
+      final frenchMessage = frenchValues[key]! as String;
+      final englishPlaceholders = placeholderPattern
+          .allMatches(englishMessage)
+          .map((match) => match.group(1))
+          .toSet();
+      final frenchPlaceholders = placeholderPattern
+          .allMatches(frenchMessage)
+          .map((match) => match.group(1))
+          .toSet();
+      expect(frenchPlaceholders, englishPlaceholders, reason: key);
+    }
+
+    const intentionallyIdentical = {
+      'appTitle',
+      'categoryArchitecture',
+      'destinationLocation',
+      'periodSemantics',
+      'periodReviewSummary',
+      'sources',
+    };
+    final untranslated = englishKeys
+        .where((key) => !intentionallyIdentical.contains(key))
+        .where((key) => frenchValues[key] == english[key])
+        .toList();
+    expect(untranslated, isEmpty);
+
+    final french = await AppLocalizations.delegate.load(const Locale('fr'));
+    expect(french.homeTagline, 'Explorez le passé. Vivez l’histoire.');
+    expect(french.destinationResultCount(0), 'Aucune destination');
+    expect(french.destinationResultCount(1), '1 destination');
+    expect(french.destinationResultCount(3), '3 destinations');
+    expect(french.validatedAssetCount(0), startsWith('Aucune ressource'));
+    expect(french.validatedAssetCount(1), startsWith('1 ressource'));
+    expect(french.validatedAssetCount(3), startsWith('3 ressources'));
+    expect(french.narrationPositionValue('0:05', '0:17'), '0:05 sur 0:17');
+  });
+
   test(
     'remaining non-English ARBs retain drafts and use English fallback',
     () async {
@@ -154,7 +206,7 @@ void main() {
         'systemLanguage',
         'translationCoverageNotice',
       };
-      for (final code in ['fr', 'es', 'de', 'it', 'pt']) {
+      for (final code in ['es', 'de', 'it', 'pt']) {
         final values = jsonDecode(
           File('lib/l10n/app_$code.arb').readAsStringSync(),
         ) as Map<String, dynamic>;
@@ -163,9 +215,9 @@ void main() {
             .toSet();
         expect(translatedKeys, originalFoundationKeys, reason: code);
       }
-      final french = await AppLocalizations.delegate.load(const Locale('fr'));
-      expect(french.homeTagline, english['homeTagline']);
-      expect(french.guideGenericFailure, english['guideGenericFailure']);
+      final spanish = await AppLocalizations.delegate.load(const Locale('es'));
+      expect(spanish.homeTagline, english['homeTagline']);
+      expect(spanish.guideGenericFailure, english['guideGenericFailure']);
     },
   );
 

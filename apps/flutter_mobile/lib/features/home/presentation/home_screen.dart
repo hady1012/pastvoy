@@ -81,9 +81,14 @@ class HomeScreen extends StatelessWidget {
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ),
-                  TextButton(
-                    onPressed: () => _openDiscover(context),
-                    child: Text(localizations.viewAll),
+                  Flexible(
+                    child: TextButton(
+                      onPressed: () => _openDiscover(context),
+                      child: Text(
+                        localizations.viewAll,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
                   ),
                 ],
               ),

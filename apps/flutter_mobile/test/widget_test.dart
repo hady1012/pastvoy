@@ -212,6 +212,63 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('French Home and Discover reflow at 2x text on a small screen', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 568));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        locale: const Locale('fr'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocaleController.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: const TextScaler.linear(2)),
+          child: child!,
+        ),
+        home: HomeScreen(repository: LocalDestinationRepository.instance),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      Directionality.of(tester.element(find.byType(HomeScreen))),
+      TextDirection.ltr,
+    );
+    expect(tester.takeException(), isNull);
+    final tagline = find.text('Explorez le passé. Vivez l’histoire.');
+    await tester.scrollUntilVisible(
+      tagline,
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(tagline, findsOneWidget);
+    expect(tester.takeException(), isNull);
+    final searchEntry = find.text('Quel lieu souhaitez-vous explorer ?');
+    await tester.ensureVisible(searchEntry);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(searchEntry);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.bySemanticsLabel(RegExp('Rechercher des destinations')),
+      findsOneWidget,
+    );
+    expect(find.text('4 destinations'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
+  });
+
   testWidgets('destination search filters local results', (tester) async {
     await setPhoneSurface(tester);
     await openDiscover(tester);
@@ -336,7 +393,7 @@ void main() {
     },
   );
 
-  testWidgets('language change preserves panorama camera and narration state', (
+  testWidgets('language changes preserve panorama camera and narration state', (
     tester,
   ) async {
     await setPhoneSurface(tester);
@@ -388,6 +445,29 @@ void main() {
       find.byKey(const Key('translation-coverage-notice')),
       findsOneWidget,
     );
+    expect(tester.takeException(), isNull);
+
+    await controller.selectLocale(const Locale('fr'));
+    await tester.pump();
+
+    final cameraInFrench = tester
+        .widget<PanoramaViewer>(find.byType(PanoramaViewer))
+        .orientation;
+    expect(cameraInFrench.yawDegrees, closeTo(cameraBefore.yawDegrees, 0.001));
+    expect(
+      cameraInFrench.pitchDegrees,
+      closeTo(cameraBefore.pitchDegrees, 0.001),
+    );
+    expect(
+      cameraInFrench.fieldOfViewDegrees,
+      closeTo(cameraBefore.fieldOfViewDegrees, 0.001),
+    );
+    expect(tester.state(find.byType(NarrationPanel)), narrationStateBefore);
+    expect(
+      Directionality.of(tester.element(find.byType(PanoramaViewer))),
+      TextDirection.ltr,
+    );
+    expect(store.languageCode, 'fr');
     expect(tester.takeException(), isNull);
   });
 

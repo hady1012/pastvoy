@@ -23,91 +23,91 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get translationCoverageNotice =>
-      'Aperçu de la base multilingue : la majeure partie de l’interface et du contenu historique reste en anglais. Les traductions doivent être révisées par une personne.';
+      'La traduction française de l’interface est une version provisoire qui nécessite une révision humaine. La majeure partie du contenu historique reste disponible uniquement en anglais.';
 
   @override
-  String get aboutOfflineAccessTooltip => 'About offline access';
+  String get aboutOfflineAccessTooltip => 'À propos de l’accès hors ligne';
 
   @override
-  String get brandSemantics => 'PastVoy, Explore the Past. Experience History.';
+  String get brandSemantics => 'PastVoy, explorez le passé. Vivez l’histoire.';
 
   @override
-  String get featuredDestinations => 'Featured destinations';
+  String get featuredDestinations => 'Destinations à la une';
 
   @override
-  String get viewAll => 'View all';
+  String get viewAll => 'Tout afficher';
 
   @override
   String get discoverHistoricalDestinations =>
-      'Discover historical destinations';
+      'Découvrir des destinations historiques';
 
   @override
-  String get homeEyebrow => 'EXPLORE AT YOUR PACE · NO SIGN-IN';
+  String get homeEyebrow => 'EXPLOREZ À VOTRE RYTHME · SANS COMPTE';
 
   @override
-  String get homeTagline => 'Explore the Past. Experience History.';
+  String get homeTagline => 'Explorez le passé. Vivez l’histoire.';
 
   @override
   String get homeDescription =>
-      'Discover places, understand their context, and preview how PastVoy can bring reviewed stories to life.';
+      'Découvrez des lieux, comprenez leur contexte et voyez comment PastVoy peut donner vie à des récits vérifiés.';
 
   @override
   String get searchHistoricalDestinationsSemantics =>
-      'Search historical destinations';
+      'Rechercher des destinations historiques';
 
   @override
-  String get homeSearchPrompt => 'Where do you want to explore?';
+  String get homeSearchPrompt => 'Quel lieu souhaitez-vous explorer ?';
 
   @override
-  String get offlineByDesign => 'Offline by design';
+  String get offlineByDesign => 'Conçu pour fonctionner hors ligne';
 
   @override
   String get offlineCurrentCapabilities =>
-      'Destination profiles, interactive synthetic panoramas, narration, captions, transcripts, and provenance details are bundled in this Course MVP. No login, GPS, cloud account, or network request is required.';
+      'Les fiches de destination, les panoramas synthétiques interactifs, la narration, les sous-titres, les transcriptions et les informations de provenance sont intégrés à cette version minimale du cours. Aucune connexion à un compte, aucun GPS, aucun compte en ligne ni accès réseau ne sont requis.';
 
   @override
   String get offlineFutureCapabilities =>
-      'Maps, downloaded content packs, live AI guidance, and historically reviewed reconstructions are future work and are not available in this build.';
+      'Les cartes, les contenus téléchargeables, l’accompagnement par IA en direct et les reconstitutions validées par des historiens sont prévus ultérieurement et ne sont pas disponibles dans cette version.';
 
   @override
-  String get discoverTitle => 'Discover';
+  String get discoverTitle => 'Découvrir';
 
   @override
-  String get discoverHeading => 'Find your next story';
+  String get discoverHeading => 'Trouvez votre prochaine histoire';
 
   @override
   String get discoverDisclosure =>
-      'Browse local demonstration profiles. Historical narratives are not yet approved for release.';
+      'Parcourez des fiches de démonstration locales. Les récits historiques ne sont pas encore approuvés pour publication.';
 
   @override
-  String get searchDestinationsLabel => 'Search destinations';
+  String get searchDestinationsLabel => 'Rechercher des destinations';
 
   @override
-  String get searchDestinationsHint => 'Name or location';
+  String get searchDestinationsHint => 'Nom ou lieu';
 
   @override
-  String get clearSearchTooltip => 'Clear search';
+  String get clearSearchTooltip => 'Effacer la recherche';
 
   @override
-  String get categoryLabel => 'Category';
+  String get categoryLabel => 'Catégorie';
 
   @override
-  String get categoryAncientCities => 'Ancient cities';
+  String get categoryAncientCities => 'Cités antiques';
 
   @override
   String get categoryArchitecture => 'Architecture';
 
   @override
-  String get categoryArchaeology => 'Archaeology';
+  String get categoryArchaeology => 'Archéologie';
 
   @override
-  String get allLabel => 'All';
+  String get allLabel => 'Tout';
 
   @override
-  String get countryLabel => 'Country';
+  String get countryLabel => 'Pays';
 
   @override
-  String get allCountries => 'All countries';
+  String get allCountries => 'Tous les pays';
 
   @override
   String destinationResultCount(int count) {
@@ -116,37 +116,37 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count destinations',
       one: '1 destination',
-      zero: '0 destinations',
+      zero: 'Aucune destination',
     );
     return '$_temp0';
   }
 
   @override
-  String get noDestinationsFound => 'No destinations found';
+  String get noDestinationsFound => 'Aucune destination trouvée';
 
   @override
   String get emptyDestinationGuidance =>
-      'Try a different search or reset the filters.';
+      'Essayez une autre recherche ou réinitialisez les filtres.';
 
   @override
-  String get resetFilters => 'Reset filters';
+  String get resetFilters => 'Réinitialiser les filtres';
 
   @override
-  String get explore => 'Explore';
+  String get explore => 'Explorer';
 
   @override
-  String get demoContentBadge => 'DEMO CONTENT';
+  String get demoContentBadge => 'CONTENU DE DÉMONSTRATION';
 
   @override
   String get demoContentSemantics =>
-      'Demonstration content, not historically approved';
+      'Contenu de démonstration non approuvé sur le plan historique';
 
   @override
-  String get illustratedPlaceholder => 'ILLUSTRATED PLACEHOLDER';
+  String get illustratedPlaceholder => 'ILLUSTRATION TEMPORAIRE';
 
   @override
   String illustratedPlaceholderSemantics(String destinationName) {
-    return 'Illustrated placeholder for $destinationName';
+    return 'Illustration temporaire pour $destinationName';
   }
 
   @override
@@ -155,77 +155,78 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get aboutThisProfile => 'About this profile';
+  String get aboutThisProfile => 'À propos de cette fiche';
 
   @override
   String get demonstrationProfileDisclosure =>
-      'Demonstration profile: no claim-level sources, qualified historical review, or licensed imagery for this real site are included in the Course MVP.';
+      'Fiche de démonstration : cette version minimale du cours ne contient ni sources détaillées pour chaque affirmation, ni validation par un spécialiste de l’histoire, ni images sous licence de ce site réel.';
 
   @override
-  String get availableExperiences => 'Available experiences';
+  String get availableExperiences => 'Expériences disponibles';
 
   @override
-  String get takeMeBack => 'Take Me Back';
+  String get takeMeBack => 'Remonter le temps';
 
   @override
-  String get validatingOfflineContentPack => 'Validating offline content pack…';
+  String get validatingOfflineContentPack =>
+      'Validation du contenu hors ligne…';
 
   @override
-  String get staticFallback => 'Static fallback';
+  String get staticFallback => 'Vue statique de secours';
 
   @override
   String get contentPackFailure =>
-      'The verified synthetic content pack could not be loaded. No unvalidated panorama or narration data will be displayed.';
+      'Le contenu synthétique vérifié n’a pas pu être chargé. Aucun panorama ni contenu narratif non validé ne sera affiché.';
 
   @override
-  String get retryValidation => 'Retry validation';
+  String get retryValidation => 'Relancer la validation';
 
   @override
   String get syntheticInteractiveFixture =>
-      'SYNTHETIC FIXTURE · INTERACTIVE 360°';
+      'ÉCHANTILLON SYNTHÉTIQUE · 360° INTERACTIF';
 
   @override
   String openedFromDestinationDisclosure(String destinationName) {
-    return 'Opened from $destinationName, but this engineering fixture does not depict $destinationName or any real place.';
+    return 'Ouvert depuis $destinationName, mais cet échantillon technique ne représente ni $destinationName ni aucun lieu réel.';
   }
 
   @override
   String get requestedPeriodLoadFailure =>
-      'The requested period could not load.';
+      'La période demandée n’a pas pu être chargée.';
 
   @override
   String get narrationPausedForPeriodLoad =>
-      'Narration paused while the next fictional period loads.';
+      'La narration est suspendue pendant le chargement de la prochaine période fictive.';
 
   @override
   String get narrationUnavailableForPeriod =>
-      'Narration is not available for this fictional period. The visual and disclosure remain available offline.';
+      'La narration n’est pas disponible pour cette période fictive. L’image et l’avertissement restent accessibles hors ligne.';
 
   @override
-  String get backToSiteDetails => 'Back to site details';
+  String get backToSiteDetails => 'Retour aux détails du site';
 
   @override
-  String get selectFictionalPeriod => 'Select a fictional period';
+  String get selectFictionalPeriod => 'Sélectionner une période fictive';
 
   @override
   String get fictionalPeriodDisclosure =>
-      'Synthetic UI test values only. They are not archaeological dates or reconstructions.';
+      'Valeurs synthétiques destinées uniquement aux tests de l’interface. Il ne s’agit ni de dates archéologiques ni de reconstitutions.';
 
   @override
   String get loadingSelectedPeriodSemantics =>
-      'Loading selected fictional period panorama';
+      'Chargement du panorama de la période fictive sélectionnée';
 
   @override
-  String get loadingSelectedPanorama => 'Loading selected panorama…';
+  String get loadingSelectedPanorama => 'Chargement du panorama sélectionné…';
 
   @override
-  String get selectedState => 'Selected';
+  String get selectedState => 'Sélectionnée';
 
   @override
-  String get loadingState => 'Loading';
+  String get loadingState => 'Chargement';
 
   @override
-  String get notSelectedState => 'Not selected';
+  String get notSelectedState => 'Non sélectionnée';
 
   @override
   String periodSemantics(String periodName, String dateLabel, String namedEra) {
@@ -234,38 +235,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String periodSelectedAnnouncement(String periodName) {
-    return '$periodName selected. Panorama ready.';
+    return '$periodName sélectionnée. Le panorama est prêt.';
   }
 
   @override
   String periodLoadFailedAnnouncement(String periodName) {
-    return 'Could not load $periodName. Previous panorama retained.';
+    return 'Impossible de charger $periodName. Le panorama précédent est conservé.';
   }
 
   @override
   String get loadingValidatedFictionalPanorama =>
-      'Loading validated fictional panorama…';
+      'Chargement du panorama fictif validé…';
 
   @override
   String previousPanoramaRetained(String message) {
-    return '$message Previous panorama retained.';
+    return '$message Le panorama précédent est conservé.';
   }
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Réessayer';
 
   @override
-  String get verifiedEvidence => 'Verified evidence';
+  String get verifiedEvidence => 'Preuve vérifiée';
 
   @override
-  String get expertReviewedInterpretation => 'Expert-reviewed interpretation';
+  String get expertReviewedInterpretation =>
+      'Interprétation examinée par un spécialiste';
 
   @override
   String get unreviewedSyntheticDemonstration =>
-      'Unreviewed synthetic demonstration';
+      'Démonstration synthétique non examinée';
 
   @override
-  String get aiGeneratedSyntheticFixture => 'AI-generated synthetic fixture';
+  String get aiGeneratedSyntheticFixture =>
+      'Échantillon synthétique généré par IA';
 
   @override
   String periodReviewSummary(String confidence, String reviewStatus) {
@@ -273,220 +276,226 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get validatedProvenance => 'Validated provenance';
+  String get validatedProvenance => 'Provenance validée';
 
   @override
   String validatedAssetCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bundled assets passed byte-length and SHA-256 checks.',
-      one: '1 bundled asset passed byte-length and SHA-256 checks.',
+      other:
+          '$count ressources intégrées ont réussi les contrôles de taille et SHA-256.',
+      one: '1 ressource intégrée a réussi les contrôles de taille et SHA-256.',
+      zero: 'Aucune ressource intégrée n’a réussi les contrôles de taille et SHA-256.',
     );
     return '$_temp0';
   }
 
   @override
   String packReviewSummary(String packId, String reviewStatus) {
-    return 'Pack: $packId · Review status: $reviewStatus';
+    return 'Ensemble : $packId · État de la révision : $reviewStatus';
   }
 
   @override
   String evidenceConfidenceLabel(String confidence) {
-    return 'Evidence confidence: $confidence';
+    return 'Niveau de confiance des preuves : $confidence';
   }
 
   @override
   String licenseLabel(String licenseName) {
-    return 'License: $licenseName';
+    return 'Licence : $licenseName';
   }
 
   @override
   String attributionLabel(String attribution) {
-    return 'Attribution: $attribution';
+    return 'Attribution : $attribution';
   }
 
   @override
   String get offlineExperienceDisclosure =>
-      'Available offline: panorama, fallback, narration, captions, transcript, and provenance metadata are bundled and integrity-checked before use.';
+      'Disponible hors ligne : le panorama, la solution de secours, la narration, les sous-titres, la transcription et les métadonnées de provenance sont intégrés et leur intégrité est contrôlée avant utilisation.';
 
   @override
-  String get staticPanoramaSemantics => 'Static synthetic panorama fallback';
+  String get staticPanoramaSemantics =>
+      'Panorama synthétique statique de secours';
 
   @override
   String get interactivePanoramaSemantics =>
-      'Interactive synthetic 360 degree panorama. Drag to rotate and pinch to zoom.';
+      'Panorama synthétique interactif à 360 degrés. Faites glisser pour tourner et pincez pour zoomer.';
 
   @override
-  String get zoomOutTooltip => 'Zoom out';
+  String get zoomOutTooltip => 'Réduire le zoom';
 
   @override
-  String get resetView => 'Reset view';
+  String get resetView => 'Réinitialiser la vue';
 
   @override
-  String get zoomInTooltip => 'Zoom in';
+  String get zoomInTooltip => 'Zoomer';
 
   @override
-  String get interactiveView => 'Interactive view';
+  String get interactiveView => 'Vue interactive';
 
   @override
   String get staticFallbackActive =>
-      'Static fallback is active. The full synthetic fixture remains visible without motion controls.';
+      'La solution statique est active. L’échantillon synthétique complet reste visible sans commandes de mouvement.';
 
   @override
   String panoramaGestureInstructions(String zoom) {
-    return 'Drag to look around · Pinch or use zoom controls · $zoom×';
+    return 'Faites glisser pour regarder autour de vous · Pincez ou utilisez les commandes de zoom · $zoom×';
   }
 
   @override
-  String get interactiveImageUnavailable => 'Interactive image unavailable';
+  String get interactiveImageUnavailable => 'Image interactive indisponible';
 
   @override
   String get interactiveImageUnavailableGuidance =>
-      'Use the accessible transcript and provenance details below.';
+      'Consultez la transcription accessible et les informations de provenance ci-dessous.';
 
   @override
   String get loadingBundledSyntheticFixture =>
-      'Loading the bundled synthetic fixture…';
+      'Chargement de l’échantillon synthétique intégré…';
 
   @override
   String get loadingVerifiedOfflinePanorama =>
-      'Loading verified offline panorama…';
+      'Chargement du panorama hors ligne vérifié…';
 
   @override
-  String get narrationComplete => 'Narration complete.';
+  String get narrationComplete => 'Narration terminée.';
 
   @override
-  String get noCaptionAtPosition => 'No caption at this position.';
+  String get noCaptionAtPosition => 'Aucun sous-titre à cet instant.';
 
   @override
-  String get hideTranscript => 'Hide transcript';
+  String get hideTranscript => 'Masquer la transcription';
 
   @override
-  String get fullTranscript => 'Full transcript';
+  String get fullTranscript => 'Transcription complète';
 
   @override
   String get syntheticNarrationAndCaptions =>
-      'Synthetic narration and captions';
+      'Narration et sous-titres synthétiques';
 
   @override
   String get syntheticNarrationDisclosure =>
-      'Bundled offline engineering audio. It describes no real place, historical period, or reconstruction.';
+      'Audio technique intégré et disponible hors ligne. Il ne décrit aucun lieu réel, aucune période historique ni aucune reconstitution.';
 
   @override
-  String get loadingVerifiedNarration => 'Loading verified local narration…';
+  String get loadingVerifiedNarration =>
+      'Chargement de la narration locale vérifiée…';
 
   @override
-  String get narrationUnavailable => 'Narration is unavailable.';
+  String get narrationUnavailable => 'La narration est indisponible.';
 
   @override
-  String get narrationPositionSemantics => 'Narration position';
+  String get narrationPositionSemantics => 'Position dans la narration';
 
   @override
   String narrationPositionValue(String position, String duration) {
-    return '$position of $duration';
+    return '$position sur $duration';
   }
 
   @override
   String currentCaptionSemantics(String caption) {
-    return 'Current caption: $caption';
+    return 'Sous-titre actuel : $caption';
   }
 
   @override
-  String get pauseNarration => 'Pause narration';
+  String get pauseNarration => 'Mettre la narration en pause';
 
   @override
-  String get replayNarration => 'Replay narration';
+  String get replayNarration => 'Réécouter la narration';
 
   @override
-  String get resumeNarration => 'Resume narration';
+  String get resumeNarration => 'Reprendre la narration';
 
   @override
-  String get playNarration => 'Play narration';
+  String get playNarration => 'Écouter la narration';
 
   @override
-  String get backFiveSeconds => 'Back 5 seconds';
+  String get backFiveSeconds => 'Reculer de 5 secondes';
 
   @override
-  String get forwardFiveSeconds => 'Forward 5 seconds';
+  String get forwardFiveSeconds => 'Avancer de 5 secondes';
 
   @override
-  String get askPastVoy => 'Ask PastVoy';
+  String get askPastVoy => 'Demander à PastVoy';
 
   @override
-  String get offlineDemoNotLiveAi => 'OFFLINE DEMO · NOT LIVE AI';
+  String get offlineDemoNotLiveAi => 'DÉMO HORS LIGNE · PAS D’IA EN DIRECT';
 
   @override
   String get askPastVoyDisclosure =>
-      'Explore source-linked explanations for this synthetic fixture. Questions stay on this device and are matched to predefined educational answers.';
+      'Consultez des explications liées à leurs sources pour cet échantillon synthétique. Les questions restent sur cet appareil et sont associées à des réponses pédagogiques prédéfinies.';
 
   @override
-  String get openAskPastVoy => 'Open Ask PastVoy';
+  String get openAskPastVoy => 'Poser une question à PastVoy';
 
   @override
   String get guideQuestionSemantics =>
-      'Question for the offline PastVoy demonstration';
+      'Question pour la démonstration hors ligne de PastVoy';
 
   @override
-  String get guideQuestionLabel => 'Ask about this experience';
+  String get guideQuestionLabel => 'Posez une question sur cette expérience';
 
   @override
-  String get guideQuestionHint => 'Which details are historically verified?';
+  String get guideQuestionHint =>
+      'Quels détails sont vérifiés sur le plan historique ?';
 
   @override
-  String get suggestedQuestions => 'Suggested questions';
+  String get suggestedQuestions => 'Questions suggérées';
 
   @override
-  String get findOfflineAnswer => 'Find offline answer';
+  String get findOfflineAnswer => 'Rechercher une réponse hors ligne';
 
   @override
   String get findingOfflineAnswerSemantics =>
-      'Finding a source-linked offline answer';
+      'Recherche d’une réponse hors ligne liée à une source';
 
   @override
-  String get noGuideAnswerSelectedSemantics => 'No guide answer selected yet';
+  String get noGuideAnswerSelectedSemantics =>
+      'Aucune réponse du guide n’est encore sélectionnée';
 
   @override
   String get guideEmptyState =>
-      'Choose a suggested question or enter your own. Unsupported questions receive a safe explanation instead of a guess.';
+      'Choisissez une question suggérée ou saisissez la vôtre. Les questions non prises en charge reçoivent une explication prudente plutôt qu’une supposition.';
 
   @override
-  String get tryAgain => 'Try again';
+  String get tryAgain => 'Réessayer';
 
   @override
-  String get offlineGuideAnswerSemantics => 'Offline guide answer';
+  String get offlineGuideAnswerSemantics => 'Réponse hors ligne du guide';
 
   @override
   String get unsupportedQuestionResponseSemantics =>
-      'Unsupported question response';
+      'Réponse à une question non prise en charge';
 
   @override
-  String get offlineAnswer => 'Offline answer';
+  String get offlineAnswer => 'Réponse hors ligne';
 
   @override
-  String get historicalUncertainty => 'Historical uncertainty';
+  String get historicalUncertainty => 'Incertitude historique';
 
   @override
   String get sources => 'Sources';
 
   @override
   String sourceMetadataDisclosure(String locator) {
-    return '$locator · Engineering metadata, not historical evidence';
+    return '$locator · Métadonnées techniques, pas une preuve historique';
   }
 
   @override
   String get guideGenericFailure =>
-      'The offline guide could not answer right now. No historical claim was generated.';
+      'Le guide hors ligne ne peut pas répondre pour le moment. Aucune affirmation historique n’a été générée.';
 
   @override
-  String get guideEmptyQuestionError => 'Enter a question first.';
+  String get guideEmptyQuestionError => 'Saisissez d’abord une question.';
 
   @override
   String guideQuestionTooLongError(int maxLength) {
-    return 'Keep the question under $maxLength characters.';
+    return 'La question doit contenir moins de $maxLength caractères.';
   }
 
   @override
   String get guideUnsupportedCharactersError =>
-      'The question contains unsupported characters.';
+      'La question contient des caractères non pris en charge.';
 }
