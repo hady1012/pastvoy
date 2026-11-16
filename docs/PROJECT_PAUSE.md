@@ -2,9 +2,12 @@
 
 **Commercial development paused — academic-only development continues.**
 
-Pause date: 2026-11-16  
-Preservation branch: `codex/project-pause-academic-preservation`  
-Repository history: TourGuy → PastVoy  
+Pause date: 2026-11-16
+
+Preservation branch: `codex/project-pause-academic-preservation`
+
+Repository history: TourGuy → PastVoy
+
 Proposed domain: `pastvoy.com`
 
 ## Decision and permitted scope
