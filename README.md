@@ -1,10 +1,24 @@
 # PastVoy
 
+> **Commercial development paused — academic-only development continues.**
+>
+> PastVoy is preserved for courses, assignments, presentations,
+> demonstrations, and required academic submissions. Commercial development,
+> marketing, monetization, and launch work are paused as of 2026-11-16. See
+> [docs/PROJECT_PAUSE.md](docs/PROJECT_PAUSE.md) before resuming work.
+
 **Explore the Past. Experience History.**
 
 PastVoy is a mobile-first historical exploration experience. The first pilot is intentionally narrow: a guest chooses one curated site, opens one historically reviewed 360-degree experience, listens to narration, reads captions, and can inspect sources and reconstruction uncertainty.
 
 ## Current status
+
+The latest preserved academic baseline includes the Flutter Course MVP, the
+offline Ask PastVoy demonstration, and complete 132-key engineering-draft UI
+catalogs for English, Hebrew, Arabic, and French. Spanish, German, Italian, and
+Portuguese retain the localization foundation and English fallback. All
+non-English catalogs require human linguistic review; historical content,
+captions, transcripts, and narration are not fully localized.
 
 **M11 is preserved in local commit `cc7cf2f0578d83531e76cef2603bcc5011b9912d`; the controlled visual rebrand is preserved on `codex/pastvoy-rebrand`.** The active Flutter interface and native display names use PastVoy and the new tagline. The deterministic guide is now presented as Ask PastVoy and remains visibly labelled offline and not live AI. Technical identifiers stay unchanged to protect upgrades and native builds. Physical Android, native iOS, human assistive-technology testing, authentic historical content/rights, official AI grading compliance, live-AI readiness, verified domain control, and public production release remain **BLOCKED / NOT EXECUTED / UNVERIFIED** as applicable.
 
