@@ -7,6 +7,8 @@ import '../../discover/domain/destination.dart';
 import '../../discover/presentation/destination_details_screen.dart';
 import '../../discover/presentation/discover_screen.dart';
 import '../../discover/presentation/widgets/destination_card.dart';
+import '../../discover/presentation/saved_destinations_controller.dart';
+import '../../discover/presentation/saved_destinations_screen.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -37,18 +39,37 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  Widget _featuredCard(BuildContext context, Destination destination) =>
+      DestinationCard(
+        destination: destination,
+        onTap: () => _openDetails(context, destination),
+      );
+
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final textScale = MediaQuery.textScalerOf(context).scale(1);
-    final destinationCardExtent =
-        360.0 + ((textScale - 1).clamp(0.0, 1.0) * 120);
+    final saved = SavedDestinationsScope.maybeOf(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         title: const _Wordmark(),
         actions: [
           const LanguageSelectorButton(),
+          if (saved != null)
+            IconButton(
+              key: const Key('open-saved-destinations'),
+              tooltip: localizations.savedDestinations,
+              icon: const Icon(Icons.bookmarks_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SavedDestinationsScreen(
+                    repository: repository,
+                    controller: saved,
+                    validatedPack: validatedPack,
+                  ),
+                ),
+              ),
+            ),
           IconButton(
             tooltip: localizations.aboutOfflineAccessTooltip,
             onPressed: () => showModalBottomSheet<void>(
@@ -99,21 +120,28 @@ class HomeScreen extends StatelessWidget {
             sliver: SliverLayoutBuilder(
               builder: (context, constraints) {
                 final columns = constraints.crossAxisExtent >= 760 ? 3 : 1;
-                return SliverGrid.builder(
-                  itemCount: repository.featured.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: columns,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    mainAxisExtent: destinationCardExtent,
+                final featured = repository.featured;
+                return SliverList.builder(
+                  itemCount: (featured.length + columns - 1) ~/ columns,
+                  itemBuilder: (context, row) => Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (var column = 0; column < columns; column++) ...[
+                          if (column > 0) const SizedBox(width: 16),
+                          Expanded(
+                            child: row * columns + column < featured.length
+                                ? _featuredCard(
+                                    context,
+                                    featured[row * columns + column],
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
-                  itemBuilder: (context, index) {
-                    final destination = repository.featured[index];
-                    return DestinationCard(
-                      destination: destination,
-                      onTap: () => _openDetails(context, destination),
-                    );
-                  },
                 );
               },
             ),

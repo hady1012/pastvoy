@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app/tourguy_app.dart';
 import 'core/localization/app_locale_controller.dart';
 import 'core/performance/performance_trace.dart';
+import 'features/discover/data/saved_destinations_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,5 +14,10 @@ Future<void> main() async {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     startup.finish(fields: const {'milestone': 'first_application_frame'});
   });
-  runApp(TourGuyApp(localeController: localeController));
+  runApp(
+    TourGuyApp(
+      localeController: localeController,
+      savedDestinationsStore: PreferencesSavedDestinationsStore(),
+    ),
+  );
 }

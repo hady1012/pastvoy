@@ -489,4 +489,29 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'The question contains unsupported characters.';
+
+  @override
+  String get savedDestinations => 'Saved destinations';
+
+  @override
+  String get saveDestination => 'Save destination';
+
+  @override
+  String get removeSavedDestination => 'Remove saved destination';
+
+  @override
+  String get savedDestinationsEmpty =>
+      'No saved destinations yet. Open a destination to save it.';
+
+  @override
+  String get savedDestinationsOffline =>
+      'Already available local content can be opened offline.';
+
+  @override
+  String get savedDestinationsUnavailable =>
+      'Saved destinations could not be loaded.';
+
+  @override
+  String get savedDestinationWriteFailed =>
+      'The change could not be saved. Please try again.';
 }

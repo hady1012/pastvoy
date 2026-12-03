@@ -498,4 +498,29 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'La question contient des caractères non pris en charge.';
+
+  @override
+  String get savedDestinations => 'Destinations enregistrées';
+
+  @override
+  String get saveDestination => 'Enregistrer la destination';
+
+  @override
+  String get removeSavedDestination => 'Retirer la destination enregistrée';
+
+  @override
+  String get savedDestinationsEmpty =>
+      'Aucune destination enregistrée. Ouvrez une destination pour l’enregistrer.';
+
+  @override
+  String get savedDestinationsOffline =>
+      'Le contenu déjà disponible sur l’appareil est accessible hors ligne.';
+
+  @override
+  String get savedDestinationsUnavailable =>
+      'Impossible de charger les destinations enregistrées.';
+
+  @override
+  String get savedDestinationWriteFailed =>
+      'La modification n’a pas été enregistrée. Réessayez.';
 }

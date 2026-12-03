@@ -131,5 +131,12 @@
   "guideGenericFailure": "המדריך ללא חיבור לאינטרנט אינו יכול להשיב כעת. לא נוצרה טענה היסטורית.",
   "guideEmptyQuestionError": "יש להזין תחילה שאלה.",
   "guideQuestionTooLongError": "יש להגביל את השאלה ל־{maxLength} תווים.",
-  "guideUnsupportedCharactersError": "השאלה מכילה תווים שאינם נתמכים."
+  "guideUnsupportedCharactersError": "השאלה מכילה תווים שאינם נתמכים.",
+  "savedDestinations": "יעדים שמורים",
+  "saveDestination": "שמירת יעד",
+  "removeSavedDestination": "הסרת יעד שמור",
+  "savedDestinationsEmpty": "אין עדיין יעדים שמורים. פתחו יעד כדי לשמור אותו.",
+  "savedDestinationsOffline": "אפשר לפתוח תוכן שכבר זמין במכשיר גם ללא אינטרנט.",
+  "savedDestinationsUnavailable": "לא ניתן לטעון את היעדים השמורים.",
+  "savedDestinationWriteFailed": "השינוי לא נשמר. אפשר לנסות שוב."
 }

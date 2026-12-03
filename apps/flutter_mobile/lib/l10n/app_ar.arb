@@ -131,5 +131,12 @@
   "guideGenericFailure": "تعذر على المرشد غير المتصل الإجابة الآن. لم يُنشأ أي ادعاء تاريخي.",
   "guideEmptyQuestionError": "أدخل سؤالًا أولًا.",
   "guideQuestionTooLongError": "اجعل السؤال أقل من ⁨{maxLength}⁩ حرفًا.",
-  "guideUnsupportedCharactersError": "يحتوي السؤال على محارف غير مدعومة."
+  "guideUnsupportedCharactersError": "يحتوي السؤال على محارف غير مدعومة.",
+  "savedDestinations": "الوجهات المحفوظة",
+  "saveDestination": "حفظ الوجهة",
+  "removeSavedDestination": "إزالة الوجهة المحفوظة",
+  "savedDestinationsEmpty": "لا توجد وجهات محفوظة بعد. افتح وجهة لحفظها.",
+  "savedDestinationsOffline": "يمكن فتح المحتوى المحلي المتاح دون اتصال بالإنترنت.",
+  "savedDestinationsUnavailable": "تعذّر تحميل الوجهات المحفوظة.",
+  "savedDestinationWriteFailed": "تعذّر حفظ التغيير. حاول مرة أخرى."
 }

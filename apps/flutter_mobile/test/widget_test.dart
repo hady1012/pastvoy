@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,10 +10,15 @@ import 'package:flutter_mobile/core/localization/app_locale_controller.dart';
 import 'package:flutter_mobile/core/theme/app_theme.dart';
 import 'package:flutter_mobile/features/discover/data/local_destination_repository.dart';
 import 'package:flutter_mobile/features/experience/data/bundled_content_pack_repository.dart';
+import 'package:flutter_mobile/features/experience/presentation/experience_dependencies.dart';
+import 'package:flutter_mobile/features/timeline/domain/historical_timeline_models.dart';
+import 'package:flutter_mobile/features/timeline/domain/timeline_selection_controller.dart';
 import 'package:flutter_mobile/features/experience/presentation/widgets/narration_panel.dart';
 import 'package:flutter_mobile/features/experience/presentation/widgets/panorama_viewer.dart';
 import 'package:flutter_mobile/features/home/presentation/home_screen.dart';
 import 'package:flutter_mobile/l10n/app_localizations.dart';
+
+import 'support/fake_narration_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -84,27 +92,6 @@ void main() {
         break;
       }
     }
-  }
-
-  Future<void> pumpUntilVisible(
-    WidgetTester tester,
-    Finder finder, {
-    int attempts = 100,
-  }) async {
-    for (var attempt = 0; attempt < attempts; attempt++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
-      await tester.pump();
-      if (finder.evaluate().isNotEmpty) return;
-    }
-    final visibleText = tester
-        .widgetList<Text>(find.byType(Text))
-        .map((widget) => widget.data)
-        .whereType<String>()
-        .take(20)
-        .join(' | ');
-    fail('Timed out waiting for $finder. Current text: $visibleText');
   }
 
   testWidgets('home screen renders the M2 landing experience', (tester) async {
@@ -347,7 +334,18 @@ void main() {
     'complete Course MVP journey switches period and opens transcript',
     (tester) async {
       await setPhoneSurface(tester);
-      await openDiscover(tester, app: TourGuyApp(validatedPack: validatedPack));
+      final loader = _JourneyPanoramaLoader();
+      await tester.runAsync(loader.prepare);
+      addTearDown(loader.disposeUnused);
+      final narration = FakeNarrationController();
+      await openDiscover(
+        tester,
+        app: ExperienceDependencies(
+          panoramaLoader: loader,
+          createNarration: () => narration,
+          child: TourGuyApp(validatedPack: validatedPack),
+        ),
+      );
       await tester.enterText(
         find.byKey(const Key('destination-search')),
         'Petra',
@@ -361,7 +359,19 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(cta);
       await tester.pump();
-      await pumpUntilVisible(tester, find.byKey(const Key('panorama-viewer')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('panorama-viewer')), findsOneWidget);
+      expect(narration.initializedAssets, hasLength(1));
+      final caption = find.byKey(const Key('current-caption'));
+      expect(caption, findsOneWidget);
+      expect(
+        find.descendant(
+          of: caption,
+          matching: find.text('This is a synthetic engineering demonstration.'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('narration-error')), findsNothing);
 
       final guideEntry = find.byKey(const Key('ask-tourguy-entry'));
       await tester.ensureVisible(guideEntry);
@@ -381,10 +391,14 @@ void main() {
       final dusk = find.byKey(const Key('timeline-period-fictional-dusk-grid'));
       await tester.ensureVisible(dusk);
       await tester.tap(dusk);
-      await pumpUntilVisible(
-        tester,
-        find.byKey(const Key('narration-unavailable')),
-      );
+      await tester.pump();
+      expect(loader.duskRequested, isTrue);
+      expect(tester.widget<ChoiceChip>(dusk).selected, isFalse);
+      expect(find.byKey(const Key('narration-unavailable')), findsOneWidget);
+      loader.finishDusk();
+      await tester.pumpAndSettle();
+      expect(tester.widget<ChoiceChip>(dusk).selected, isTrue);
+      expect(find.byKey(const Key('narration-unavailable')), findsOneWidget);
       expect(
         find.textContaining('AI-generated abstract engineering fixture'),
         findsOneWidget,
@@ -489,4 +503,46 @@ void main() {
       stale.dispose();
     },
   );
+}
+
+class _JourneyPanoramaLoader implements PanoramaTransitionLoader {
+  final _images = <String, ui.Image>{};
+  final _pendingDusk = Completer<void>();
+  bool duskRequested = false;
+
+  Future<void> prepare() async {
+    for (final id in ['panorama-4k', 'panorama-period-b']) {
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawColor(Colors.teal, BlendMode.src);
+      final picture = recorder.endRecording();
+      _images[id] = await picture.toImage(64, 32);
+      picture.dispose();
+    }
+  }
+
+  void finishDusk() => _pendingDusk.complete();
+
+  void disposeUnused() {
+    for (final image in _images.values) {
+      image.dispose();
+    }
+  }
+
+  @override
+  Future<LoadedPanorama> load(
+    PanoramaAsset asset,
+    PanoramaLoadRequest request,
+  ) async {
+    if (asset.id == 'panorama-period-b') {
+      duskRequested = true;
+      await _pendingDusk.future;
+    }
+    if (request.isCancelled) throw StateError('Cancelled test panorama load.');
+    return LoadedPanorama(assetId: asset.id, handle: _images.remove(asset.id)!);
+  }
+
+  @override
+  Future<void> release(LoadedPanorama panorama) async {
+    (panorama.handle as ui.Image).dispose();
+  }
 }

@@ -482,4 +482,27 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'השאלה מכילה תווים שאינם נתמכים.';
+
+  @override
+  String get savedDestinations => 'יעדים שמורים';
+
+  @override
+  String get saveDestination => 'שמירת יעד';
+
+  @override
+  String get removeSavedDestination => 'הסרת יעד שמור';
+
+  @override
+  String get savedDestinationsEmpty =>
+      'אין עדיין יעדים שמורים. פתחו יעד כדי לשמור אותו.';
+
+  @override
+  String get savedDestinationsOffline =>
+      'אפשר לפתוח תוכן שכבר זמין במכשיר גם ללא אינטרנט.';
+
+  @override
+  String get savedDestinationsUnavailable => 'לא ניתן לטעון את היעדים השמורים.';
+
+  @override
+  String get savedDestinationWriteFailed => 'השינוי לא נשמר. אפשר לנסות שוב.';
 }

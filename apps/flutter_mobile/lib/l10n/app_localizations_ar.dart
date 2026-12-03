@@ -496,4 +496,27 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'يحتوي السؤال على محارف غير مدعومة.';
+
+  @override
+  String get savedDestinations => 'الوجهات المحفوظة';
+
+  @override
+  String get saveDestination => 'حفظ الوجهة';
+
+  @override
+  String get removeSavedDestination => 'إزالة الوجهة المحفوظة';
+
+  @override
+  String get savedDestinationsEmpty =>
+      'لا توجد وجهات محفوظة بعد. افتح وجهة لحفظها.';
+
+  @override
+  String get savedDestinationsOffline =>
+      'يمكن فتح المحتوى المحلي المتاح دون اتصال بالإنترنت.';
+
+  @override
+  String get savedDestinationsUnavailable => 'تعذّر تحميل الوجهات المحفوظة.';
+
+  @override
+  String get savedDestinationWriteFailed => 'تعذّر حفظ التغيير. حاول مرة أخرى.';
 }

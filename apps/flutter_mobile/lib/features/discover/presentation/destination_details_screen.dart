@@ -4,6 +4,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../experience/presentation/take_me_back_screen.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
 import '../domain/destination.dart';
+import 'saved_destinations_controller.dart';
 import 'widgets/destination_artwork.dart';
 import 'widgets/destination_card.dart';
 
@@ -31,6 +32,8 @@ class DestinationDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
+    final saved = SavedDestinationsScope.maybeOf(context);
+    final isSaved = saved?.contains(destination.id) ?? false;
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -38,6 +41,35 @@ class DestinationDetailsScreen extends StatelessWidget {
             title: Text(destination.name),
             pinned: true,
             expandedHeight: 300,
+            actions: [
+              if (saved != null)
+                IconButton(
+                  key: const Key('toggle-saved-destination'),
+                  tooltip: isSaved
+                      ? localizations.removeSavedDestination
+                      : localizations.saveDestination,
+                  isSelected: isSaved,
+                  icon: const Icon(Icons.bookmark_outline),
+                  selectedIcon: const Icon(Icons.bookmark),
+                  onPressed: saved.canChange
+                      ? () async {
+                          if (!await saved.setSaved(
+                                destination.id,
+                                saved: !isSaved,
+                              ) &&
+                              context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  localizations.savedDestinationWriteFailed,
+                                ),
+                              ),
+                            );
+                          }
+                        }
+                      : null,
+                ),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               background: DestinationArtwork(
                 destination: destination,

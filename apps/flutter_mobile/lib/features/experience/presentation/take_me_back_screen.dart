@@ -16,6 +16,7 @@ import '../../timeline/domain/historical_timeline_models.dart';
 import '../../timeline/domain/timeline_selection_controller.dart';
 import '../data/bundled_content_pack_repository.dart';
 import '../domain/content_manifest.dart';
+import 'experience_dependencies.dart';
 import 'widgets/narration_panel.dart';
 import 'widgets/panorama_viewer.dart';
 
@@ -82,7 +83,10 @@ class _TakeMeBackScreenState extends State<TakeMeBackScreen> {
                           _ => _ExperienceContent(
                             destination: widget.destination,
                             pack: snapshot.requireData,
-                            panoramaLoader: widget.panoramaLoader,
+                            panoramaLoader:
+                                widget.panoramaLoader ??
+                                ExperienceDependencies.maybeOf(context)
+                                    ?.panoramaLoader,
                             guideRepository: widget.guideRepository,
                           ),
                         },
@@ -336,6 +340,8 @@ class _ExperienceContentState extends State<_ExperienceContent> {
             assetPath: selectedExperience!.narrationTracks.first.path,
             captions: pack.captions,
             tracePeriodId: selectedPeriodId,
+            createPlaybackController: ExperienceDependencies.maybeOf(context)
+                ?.createNarration,
           )
         else
           _NarrationUnavailable(

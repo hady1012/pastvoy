@@ -210,5 +210,12 @@
   "@guideQuestionTooLongError": {
     "placeholders": {"maxLength": {"type": "int"}}
   },
-  "guideUnsupportedCharactersError": "The question contains unsupported characters."
+  "guideUnsupportedCharactersError": "The question contains unsupported characters.",
+  "savedDestinations": "Saved destinations",
+  "saveDestination": "Save destination",
+  "removeSavedDestination": "Remove saved destination",
+  "savedDestinationsEmpty": "No saved destinations yet. Open a destination to save it.",
+  "savedDestinationsOffline": "Already available local content can be opened offline.",
+  "savedDestinationsUnavailable": "Saved destinations could not be loaded.",
+  "savedDestinationWriteFailed": "The change could not be saved. Please try again."
 }

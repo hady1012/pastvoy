@@ -131,5 +131,12 @@
   "guideGenericFailure": "Le guide hors ligne ne peut pas répondre pour le moment. Aucune affirmation historique n’a été générée.",
   "guideEmptyQuestionError": "Saisissez d’abord une question.",
   "guideQuestionTooLongError": "La question doit contenir moins de {maxLength} caractères.",
-  "guideUnsupportedCharactersError": "La question contient des caractères non pris en charge."
+  "guideUnsupportedCharactersError": "La question contient des caractères non pris en charge.",
+  "savedDestinations": "Destinations enregistrées",
+  "saveDestination": "Enregistrer la destination",
+  "removeSavedDestination": "Retirer la destination enregistrée",
+  "savedDestinationsEmpty": "Aucune destination enregistrée. Ouvrez une destination pour l’enregistrer.",
+  "savedDestinationsOffline": "Le contenu déjà disponible sur l’appareil est accessible hors ligne.",
+  "savedDestinationsUnavailable": "Impossible de charger les destinations enregistrées.",
+  "savedDestinationWriteFailed": "La modification n’a pas été enregistrée. Réessayez."
 }

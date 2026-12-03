@@ -901,6 +901,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The question contains unsupported characters.'**
   String get guideUnsupportedCharactersError;
+
+  /// No description provided for @savedDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved destinations'**
+  String get savedDestinations;
+
+  /// No description provided for @saveDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Save destination'**
+  String get saveDestination;
+
+  /// No description provided for @removeSavedDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove saved destination'**
+  String get removeSavedDestination;
+
+  /// No description provided for @savedDestinationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved destinations yet. Open a destination to save it.'**
+  String get savedDestinationsEmpty;
+
+  /// No description provided for @savedDestinationsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Already available local content can be opened offline.'**
+  String get savedDestinationsOffline;
+
+  /// No description provided for @savedDestinationsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved destinations could not be loaded.'**
+  String get savedDestinationsUnavailable;
+
+  /// No description provided for @savedDestinationWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The change could not be saved. Please try again.'**
+  String get savedDestinationWriteFailed;
 }
 
 class _AppLocalizationsDelegate
