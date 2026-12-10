@@ -138,5 +138,20 @@
   "savedDestinationsEmpty": "لا توجد وجهات محفوظة بعد. افتح وجهة لحفظها.",
   "savedDestinationsOffline": "يمكن فتح المحتوى المحلي المتاح دون اتصال بالإنترنت.",
   "savedDestinationsUnavailable": "تعذّر تحميل الوجهات المحفوظة.",
-  "savedDestinationWriteFailed": "تعذّر حفظ التغيير. حاول مرة أخرى."
+  "savedDestinationWriteFailed": "تعذّر حفظ التغيير. حاول مرة أخرى.",
+  "settingsTitle": "الإعدادات",
+  "settingsTooltip": "فتح الإعدادات",
+  "settingsGeneralSection": "عام",
+  "settingsLanguage": "لغة التطبيق",
+  "settingsDisplaySection": "العرض وإمكانية الوصول",
+  "settingsTextSize": "حجم النص",
+  "textSizeStandard": "عادي",
+  "textSizeLarge": "كبير",
+  "textSizeExtraLarge": "كبير جدًا",
+  "settingsTextSizePreview": "معاينة: استكشف الماضي بالحجم المريح لك.",
+  "settingsReduceMotion": "تقليل الحركة",
+  "settingsReduceMotionSubtitle": "إيقاف حركات الانتقال بين الصفحات واللوحات",
+  "settingsAboutSection": "حول التطبيق",
+  "settingsAboutBody": "نسخة MVP للمساق، الإصدار 1.0.0. طوّرها هادي عماشة وريم عباس ضمن مساق تطوير تطبيقات الهواتف الذكية.",
+  "settingsSaveFailed": "تعذّر حفظ هذا الإعداد. حاول مرة أخرى."
 }

@@ -505,4 +505,52 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get savedDestinationWriteFailed => 'השינוי לא נשמר. אפשר לנסות שוב.';
+
+  @override
+  String get settingsTitle => 'הגדרות';
+
+  @override
+  String get settingsTooltip => 'פתיחת ההגדרות';
+
+  @override
+  String get settingsGeneralSection => 'כללי';
+
+  @override
+  String get settingsLanguage => 'שפת האפליקציה';
+
+  @override
+  String get settingsDisplaySection => 'תצוגה ונגישות';
+
+  @override
+  String get settingsTextSize => 'גודל טקסט';
+
+  @override
+  String get textSizeStandard => 'רגיל';
+
+  @override
+  String get textSizeLarge => 'גדול';
+
+  @override
+  String get textSizeExtraLarge => 'גדול מאוד';
+
+  @override
+  String get settingsTextSizePreview =>
+      'תצוגה מקדימה: חקרו את העבר בגודל שנוח לכם.';
+
+  @override
+  String get settingsReduceMotion => 'הפחתת תנועה';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'כיבוי אנימציות של מעברי מסכים וחלוניות';
+
+  @override
+  String get settingsAboutSection => 'אודות';
+
+  @override
+  String get settingsAboutBody =>
+      'גרסת MVP לקורס, גרסה 1.0.0. פותחה על ידי האדי עמאשה ורים עבאס במסגרת הקורס פיתוח אפליקציות מובייל חכמות.';
+
+  @override
+  String get settingsSaveFailed => 'לא ניתן היה לשמור את ההגדרה. נסו שוב.';
 }

@@ -943,6 +943,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The change could not be saved. Please try again.'**
   String get savedDestinationWriteFailed;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get settingsTooltip;
+
+  /// No description provided for @settingsGeneralSection.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsGeneralSection;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsDisplaySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Display and accessibility'**
+  String get settingsDisplaySection;
+
+  /// No description provided for @settingsTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsTextSize;
+
+  /// No description provided for @textSizeStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get textSizeStandard;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeExtraLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large'**
+  String get textSizeExtraLarge;
+
+  /// No description provided for @settingsTextSizePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: Explore the past at a size that is comfortable for you.'**
+  String get settingsTextSizePreview;
+
+  /// No description provided for @settingsReduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get settingsReduceMotion;
+
+  /// No description provided for @settingsReduceMotionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off page and panel animations'**
+  String get settingsReduceMotionSubtitle;
+
+  /// No description provided for @settingsAboutSection.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutSection;
+
+  /// No description provided for @settingsAboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Course MVP, version 1.0.0. Built by Hady Amasha and Reem Abbas for the Smart Mobile App Development course.'**
+  String get settingsAboutBody;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This setting could not be saved. Please try again.'**
+  String get settingsSaveFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -514,4 +514,53 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get savedDestinationWriteFailed =>
       'The change could not be saved. Please try again.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsTooltip => 'Open settings';
+
+  @override
+  String get settingsGeneralSection => 'General';
+
+  @override
+  String get settingsLanguage => 'App language';
+
+  @override
+  String get settingsDisplaySection => 'Display and accessibility';
+
+  @override
+  String get settingsTextSize => 'Text size';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeExtraLarge => 'Extra large';
+
+  @override
+  String get settingsTextSizePreview =>
+      'Preview: Explore the past at a size that is comfortable for you.';
+
+  @override
+  String get settingsReduceMotion => 'Reduce motion';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'Turn off page and panel animations';
+
+  @override
+  String get settingsAboutSection => 'About';
+
+  @override
+  String get settingsAboutBody =>
+      'Course MVP, version 1.0.0. Built by Hady Amasha and Reem Abbas for the Smart Mobile App Development course.';
+
+  @override
+  String get settingsSaveFailed =>
+      'This setting could not be saved. Please try again.';
 }

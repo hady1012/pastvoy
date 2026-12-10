@@ -519,4 +519,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get savedDestinationWriteFailed => 'تعذّر حفظ التغيير. حاول مرة أخرى.';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsTooltip => 'فتح الإعدادات';
+
+  @override
+  String get settingsGeneralSection => 'عام';
+
+  @override
+  String get settingsLanguage => 'لغة التطبيق';
+
+  @override
+  String get settingsDisplaySection => 'العرض وإمكانية الوصول';
+
+  @override
+  String get settingsTextSize => 'حجم النص';
+
+  @override
+  String get textSizeStandard => 'عادي';
+
+  @override
+  String get textSizeLarge => 'كبير';
+
+  @override
+  String get textSizeExtraLarge => 'كبير جدًا';
+
+  @override
+  String get settingsTextSizePreview =>
+      'معاينة: استكشف الماضي بالحجم المريح لك.';
+
+  @override
+  String get settingsReduceMotion => 'تقليل الحركة';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'إيقاف حركات الانتقال بين الصفحات واللوحات';
+
+  @override
+  String get settingsAboutSection => 'حول التطبيق';
+
+  @override
+  String get settingsAboutBody =>
+      'نسخة MVP للمساق، الإصدار 1.0.0. طوّرها هادي عماشة وريم عباس ضمن مساق تطوير تطبيقات الهواتف الذكية.';
+
+  @override
+  String get settingsSaveFailed => 'تعذّر حفظ هذا الإعداد. حاول مرة أخرى.';
 }

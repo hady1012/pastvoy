@@ -138,5 +138,20 @@
   "savedDestinationsEmpty": "Aucune destination enregistrée. Ouvrez une destination pour l’enregistrer.",
   "savedDestinationsOffline": "Le contenu déjà disponible sur l’appareil est accessible hors ligne.",
   "savedDestinationsUnavailable": "Impossible de charger les destinations enregistrées.",
-  "savedDestinationWriteFailed": "La modification n’a pas été enregistrée. Réessayez."
+  "savedDestinationWriteFailed": "La modification n’a pas été enregistrée. Réessayez.",
+  "settingsTitle": "Paramètres",
+  "settingsTooltip": "Ouvrir les paramètres",
+  "settingsGeneralSection": "Général",
+  "settingsLanguage": "Langue de l’application",
+  "settingsDisplaySection": "Affichage et accessibilité",
+  "settingsTextSize": "Taille du texte",
+  "textSizeStandard": "Normal",
+  "textSizeLarge": "Grand",
+  "textSizeExtraLarge": "Très grand",
+  "settingsTextSizePreview": "Aperçu : explorez le passé dans une taille qui vous convient.",
+  "settingsReduceMotion": "Réduire les animations",
+  "settingsReduceMotionSubtitle": "Désactiver les animations des pages et des panneaux",
+  "settingsAboutSection": "À propos",
+  "settingsAboutBody": "MVP du cours, version 1.0.0. Réalisé par Hady Amasha et Reem Abbas pour le cours de développement d’applications mobiles intelligentes.",
+  "settingsSaveFailed": "Ce paramètre n’a pas pu être enregistré. Veuillez réessayer."
 }

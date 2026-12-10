@@ -523,4 +523,53 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get savedDestinationWriteFailed =>
       'La modification n’a pas été enregistrée. Réessayez.';
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get settingsTooltip => 'Ouvrir les paramètres';
+
+  @override
+  String get settingsGeneralSection => 'Général';
+
+  @override
+  String get settingsLanguage => 'Langue de l’application';
+
+  @override
+  String get settingsDisplaySection => 'Affichage et accessibilité';
+
+  @override
+  String get settingsTextSize => 'Taille du texte';
+
+  @override
+  String get textSizeStandard => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Grand';
+
+  @override
+  String get textSizeExtraLarge => 'Très grand';
+
+  @override
+  String get settingsTextSizePreview =>
+      'Aperçu : explorez le passé dans une taille qui vous convient.';
+
+  @override
+  String get settingsReduceMotion => 'Réduire les animations';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'Désactiver les animations des pages et des panneaux';
+
+  @override
+  String get settingsAboutSection => 'À propos';
+
+  @override
+  String get settingsAboutBody =>
+      'MVP du cours, version 1.0.0. Réalisé par Hady Amasha et Reem Abbas pour le cours de développement d’applications mobiles intelligentes.';
+
+  @override
+  String get settingsSaveFailed =>
+      'Ce paramètre n’a pas pu être enregistré. Veuillez réessayer.';
 }
