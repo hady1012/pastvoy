@@ -704,4 +704,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get visitNotesPrivacy =>
       'تبقى الملاحظات على هذا الجهاز فقط ولا يتم رفعها أبدًا.';
+
+  @override
+  String get recentlyViewedTitle => 'شوهدت مؤخرًا';
+
+  @override
+  String get recentlyViewedClear => 'مسح السجل';
+
+  @override
+  String get recentlyViewedEmpty => 'ستظهر هنا الوجهات التي تفتحها.';
 }

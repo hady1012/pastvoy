@@ -711,4 +711,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get visitNotesPrivacy =>
       'Les notes restent uniquement sur cet appareil et ne sont jamais envoyées.';
+
+  @override
+  String get recentlyViewedTitle => 'Consultés récemment';
+
+  @override
+  String get recentlyViewedClear => 'Effacer l’historique';
+
+  @override
+  String get recentlyViewedEmpty =>
+      'Les destinations que vous ouvrez apparaîtront ici.';
 }

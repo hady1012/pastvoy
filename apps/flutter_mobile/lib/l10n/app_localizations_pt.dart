@@ -702,4 +702,13 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get visitNotesPrivacy =>
       'Notes stay on this device only and are never uploaded.';
+
+  @override
+  String get recentlyViewedTitle => 'Recently viewed';
+
+  @override
+  String get recentlyViewedClear => 'Clear history';
+
+  @override
+  String get recentlyViewedEmpty => 'Destinations you open will appear here.';
 }

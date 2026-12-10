@@ -192,5 +192,8 @@
   "visitNotesDeleted": "ההערה נמחקה",
   "visitNotesSaveFailed": "לא ניתן היה לשמור את ההערה. נסו שוב.",
   "visitNotesListEmpty": "עדיין אין הערות ביקור. פתחו יעד והוסיפו את ההערה הראשונה שלכם.",
-  "visitNotesPrivacy": "ההערות נשמרות במכשיר זה בלבד ולעולם אינן מועלות."
+  "visitNotesPrivacy": "ההערות נשמרות במכשיר זה בלבד ולעולם אינן מועלות.",
+  "recentlyViewedTitle": "נצפו לאחרונה",
+  "recentlyViewedClear": "ניקוי היסטוריה",
+  "recentlyViewedEmpty": "יעדים שתפתחו יופיעו כאן."
 }

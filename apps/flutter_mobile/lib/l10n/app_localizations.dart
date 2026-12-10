@@ -1267,6 +1267,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes stay on this device only and are never uploaded.'**
   String get visitNotesPrivacy;
+
+  /// No description provided for @recentlyViewedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get recentlyViewedTitle;
+
+  /// No description provided for @recentlyViewedClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get recentlyViewedClear;
+
+  /// No description provided for @recentlyViewedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Destinations you open will appear here.'**
+  String get recentlyViewedEmpty;
 }
 
 class _AppLocalizationsDelegate

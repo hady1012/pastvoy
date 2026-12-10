@@ -690,4 +690,13 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get visitNotesPrivacy =>
       'ההערות נשמרות במכשיר זה בלבד ולעולם אינן מועלות.';
+
+  @override
+  String get recentlyViewedTitle => 'נצפו לאחרונה';
+
+  @override
+  String get recentlyViewedClear => 'ניקוי היסטוריה';
+
+  @override
+  String get recentlyViewedEmpty => 'יעדים שתפתחו יופיעו כאן.';
 }
