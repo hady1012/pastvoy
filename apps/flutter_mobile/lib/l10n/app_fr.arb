@@ -167,5 +167,16 @@
   "quizBestScore": "Votre record : {score} sur {total}",
   "quizTryAgain": "Réessayer",
   "quizBackToDestination": "Retour à la destination",
-  "quizDisclosure": "Les questions sont en anglais et reposent sur des faits généraux largement documentés. C’est une aide à l’apprentissage, pas une affirmation historique validée."
+  "quizDisclosure": "Les questions sont en anglais et reposent sur des faits généraux largement documentés. C’est une aide à l’apprentissage, pas une affirmation historique validée.",
+  "onboardingSkip": "Passer",
+  "onboardingNext": "Suivant",
+  "onboardingGetStarted": "Commencer",
+  "onboardingDiscoverTitle": "Découvrez des lieux historiques",
+  "onboardingDiscoverBody": "Parcourez des destinations sélectionnées, cherchez par nom et filtrez par catégorie ou par pays. Aucun compte n’est nécessaire.",
+  "onboardingTakeMeBackTitle": "Remontez le temps",
+  "onboardingTakeMeBackBody": "Entrez dans une scène interactive à 360°, écoutez la narration et suivez les sous-titres et la transcription.",
+  "onboardingRememberTitle": "Apprendre, enregistrer, se souvenir",
+  "onboardingRememberBody": "Enregistrez des lieux, testez-vous avec un quiz et gardez des notes de visite personnelles. Tout fonctionne hors ligne.",
+  "onboardingPageIndicator": "Page {current} sur {total}",
+  "settingsShowIntro": "Revoir l’introduction"
 }

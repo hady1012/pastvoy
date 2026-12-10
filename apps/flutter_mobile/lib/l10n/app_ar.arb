@@ -167,5 +167,16 @@
   "quizBestScore": "أفضل نتيجة لك: {score} من {total}",
   "quizTryAgain": "حاول مرة أخرى",
   "quizBackToDestination": "العودة إلى الوجهة",
-  "quizDisclosure": "الأسئلة باللغة الإنجليزية وتعتمد على حقائق عامة موثقة على نطاق واسع. إنها وسيلة تعليمية وليست ادعاءً تاريخيًا خضع للمراجعة."
+  "quizDisclosure": "الأسئلة باللغة الإنجليزية وتعتمد على حقائق عامة موثقة على نطاق واسع. إنها وسيلة تعليمية وليست ادعاءً تاريخيًا خضع للمراجعة.",
+  "onboardingSkip": "تخطٍّ",
+  "onboardingNext": "التالي",
+  "onboardingGetStarted": "لنبدأ",
+  "onboardingDiscoverTitle": "اكتشف الأماكن التاريخية",
+  "onboardingDiscoverBody": "تصفّح وجهات مختارة، وابحث بالاسم، وصفِّ النتائج حسب الفئة أو الدولة. لا حاجة إلى حساب.",
+  "onboardingTakeMeBackTitle": "أعدني إلى الماضي",
+  "onboardingTakeMeBackBody": "ادخل إلى مشهد تفاعلي بزاوية 360°، واستمع إلى السرد وتابع الترجمة النصية والنص الكامل.",
+  "onboardingRememberTitle": "تعلّم واحفظ وتذكّر",
+  "onboardingRememberBody": "احفظ الأماكن، واختبر نفسك في اختبار قصير، ودوّن ملاحظات زيارتك الشخصية. كل شيء يعمل دون اتصال.",
+  "onboardingPageIndicator": "الصفحة {current} من {total}",
+  "settingsShowIntro": "عرض المقدمة مرة أخرى"
 }
