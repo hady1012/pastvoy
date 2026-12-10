@@ -489,4 +489,226 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'The question contains unsupported characters.';
+
+  @override
+  String get savedDestinations => 'Saved destinations';
+
+  @override
+  String get saveDestination => 'Save destination';
+
+  @override
+  String get removeSavedDestination => 'Remove saved destination';
+
+  @override
+  String get savedDestinationsEmpty =>
+      'No saved destinations yet. Open a destination to save it.';
+
+  @override
+  String get savedDestinationsOffline =>
+      'Already available local content can be opened offline.';
+
+  @override
+  String get savedDestinationsUnavailable =>
+      'Saved destinations could not be loaded.';
+
+  @override
+  String get savedDestinationWriteFailed =>
+      'The change could not be saved. Please try again.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsTooltip => 'Open settings';
+
+  @override
+  String get settingsGeneralSection => 'General';
+
+  @override
+  String get settingsLanguage => 'App language';
+
+  @override
+  String get settingsDisplaySection => 'Display and accessibility';
+
+  @override
+  String get settingsTextSize => 'Text size';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeExtraLarge => 'Extra large';
+
+  @override
+  String get settingsTextSizePreview =>
+      'Preview: Explore the past at a size that is comfortable for you.';
+
+  @override
+  String get settingsReduceMotion => 'Reduce motion';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'Turn off page and panel animations';
+
+  @override
+  String get settingsAboutSection => 'About';
+
+  @override
+  String get settingsAboutBody =>
+      'Course MVP, version 1.0.0. Built by Hady Amasha and Reem Abbas for the Smart Mobile App Development course.';
+
+  @override
+  String get settingsSaveFailed =>
+      'This setting could not be saved. Please try again.';
+
+  @override
+  String get quizStart => 'Test your knowledge';
+
+  @override
+  String quizTitle(String destination) {
+    return '$destination quiz';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String get quizCorrect => 'Correct!';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'Not quite. The correct answer is: $answer';
+  }
+
+  @override
+  String get quizNext => 'Next question';
+
+  @override
+  String get quizSeeResults => 'See results';
+
+  @override
+  String get quizResultTitle => 'Quiz complete';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'You scored $score out of $total';
+  }
+
+  @override
+  String get quizNewBest => 'New personal best!';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'Your best: $score out of $total';
+  }
+
+  @override
+  String get quizTryAgain => 'Try again';
+
+  @override
+  String get quizBackToDestination => 'Back to destination';
+
+  @override
+  String get quizDisclosure =>
+      'Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingGetStarted => 'Get started';
+
+  @override
+  String get onboardingDiscoverTitle => 'Discover historical places';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'Browse curated destinations, search by name and filter by category or country. No account is needed.';
+
+  @override
+  String get onboardingTakeMeBackTitle => 'Take Me Back';
+
+  @override
+  String get onboardingTakeMeBackBody =>
+      'Step into an interactive 360° scene, listen to narration and follow captions and a transcript.';
+
+  @override
+  String get onboardingRememberTitle => 'Learn, save and remember';
+
+  @override
+  String get onboardingRememberBody =>
+      'Save places, test yourself with a quiz and keep personal visit notes. Everything works offline.';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get settingsShowIntro => 'Show introduction again';
+
+  @override
+  String get yourJourneyTitle => 'Your journey';
+
+  @override
+  String get visitNotesTitle => 'My visit notes';
+
+  @override
+  String visitNotesOpen(int count) {
+    return 'My visit notes ($count)';
+  }
+
+  @override
+  String get visitNotesEmptyForPlace =>
+      'You have not written anything about this place yet.';
+
+  @override
+  String get visitNotesAdd => 'Add note';
+
+  @override
+  String get visitNotesEdit => 'Edit note';
+
+  @override
+  String get visitNotesHint => 'What did you see, feel or learn here?';
+
+  @override
+  String get visitNotesSave => 'Save';
+
+  @override
+  String get visitNotesDelete => 'Delete note';
+
+  @override
+  String get visitNotesSaved => 'Note saved';
+
+  @override
+  String get visitNotesDeleted => 'Note deleted';
+
+  @override
+  String get visitNotesSaveFailed =>
+      'The note could not be saved. Please try again.';
+
+  @override
+  String get visitNotesListEmpty =>
+      'No visit notes yet. Open a destination and add your first note.';
+
+  @override
+  String get visitNotesPrivacy =>
+      'Notes stay on this device only and are never uploaded.';
+
+  @override
+  String get recentlyViewedTitle => 'Recently viewed';
+
+  @override
+  String get recentlyViewedClear => 'Clear history';
+
+  @override
+  String get recentlyViewedEmpty => 'Destinations you open will appear here.';
 }

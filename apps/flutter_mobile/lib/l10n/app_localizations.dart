@@ -901,6 +901,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The question contains unsupported characters.'**
   String get guideUnsupportedCharactersError;
+
+  /// No description provided for @savedDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved destinations'**
+  String get savedDestinations;
+
+  /// No description provided for @saveDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Save destination'**
+  String get saveDestination;
+
+  /// No description provided for @removeSavedDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove saved destination'**
+  String get removeSavedDestination;
+
+  /// No description provided for @savedDestinationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved destinations yet. Open a destination to save it.'**
+  String get savedDestinationsEmpty;
+
+  /// No description provided for @savedDestinationsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Already available local content can be opened offline.'**
+  String get savedDestinationsOffline;
+
+  /// No description provided for @savedDestinationsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved destinations could not be loaded.'**
+  String get savedDestinationsUnavailable;
+
+  /// No description provided for @savedDestinationWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The change could not be saved. Please try again.'**
+  String get savedDestinationWriteFailed;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get settingsTooltip;
+
+  /// No description provided for @settingsGeneralSection.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsGeneralSection;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsDisplaySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Display and accessibility'**
+  String get settingsDisplaySection;
+
+  /// No description provided for @settingsTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsTextSize;
+
+  /// No description provided for @textSizeStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get textSizeStandard;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeExtraLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large'**
+  String get textSizeExtraLarge;
+
+  /// No description provided for @settingsTextSizePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: Explore the past at a size that is comfortable for you.'**
+  String get settingsTextSizePreview;
+
+  /// No description provided for @settingsReduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get settingsReduceMotion;
+
+  /// No description provided for @settingsReduceMotionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off page and panel animations'**
+  String get settingsReduceMotionSubtitle;
+
+  /// No description provided for @settingsAboutSection.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutSection;
+
+  /// No description provided for @settingsAboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Course MVP, version 1.0.0. Built by Hady Amasha and Reem Abbas for the Smart Mobile App Development course.'**
+  String get settingsAboutBody;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This setting could not be saved. Please try again.'**
+  String get settingsSaveFailed;
+
+  /// No description provided for @quizStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Test your knowledge'**
+  String get quizStart;
+
+  /// Quiz screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'{destination} quiz'**
+  String quizTitle(String destination);
+
+  /// Quiz progress label.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String quizQuestionProgress(int current, int total);
+
+  /// No description provided for @quizCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get quizCorrect;
+
+  /// Feedback after a wrong quiz answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. The correct answer is: {answer}'**
+  String quizIncorrect(String answer);
+
+  /// No description provided for @quizNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get quizNext;
+
+  /// No description provided for @quizSeeResults.
+  ///
+  /// In en, this message translates to:
+  /// **'See results'**
+  String get quizSeeResults;
+
+  /// No description provided for @quizResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz complete'**
+  String get quizResultTitle;
+
+  /// Final quiz score.
+  ///
+  /// In en, this message translates to:
+  /// **'You scored {score} out of {total}'**
+  String quizScore(int score, int total);
+
+  /// No description provided for @quizNewBest.
+  ///
+  /// In en, this message translates to:
+  /// **'New personal best!'**
+  String get quizNewBest;
+
+  /// Best stored quiz score.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best: {score} out of {total}'**
+  String quizBestScore(int score, int total);
+
+  /// No description provided for @quizTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get quizTryAgain;
+
+  /// No description provided for @quizBackToDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to destination'**
+  String get quizBackToDestination;
+
+  /// No description provided for @quizDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim.'**
+  String get quizDisclosure;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover historical places'**
+  String get onboardingDiscoverTitle;
+
+  /// No description provided for @onboardingDiscoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse curated destinations, search by name and filter by category or country. No account is needed.'**
+  String get onboardingDiscoverBody;
+
+  /// No description provided for @onboardingTakeMeBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Me Back'**
+  String get onboardingTakeMeBackTitle;
+
+  /// No description provided for @onboardingTakeMeBackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Step into an interactive 360° scene, listen to narration and follow captions and a transcript.'**
+  String get onboardingTakeMeBackBody;
+
+  /// No description provided for @onboardingRememberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn, save and remember'**
+  String get onboardingRememberTitle;
+
+  /// No description provided for @onboardingRememberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save places, test yourself with a quiz and keep personal visit notes. Everything works offline.'**
+  String get onboardingRememberBody;
+
+  /// Onboarding page indicator for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String onboardingPageIndicator(int current, int total);
+
+  /// No description provided for @settingsShowIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Show introduction again'**
+  String get settingsShowIntro;
+
+  /// No description provided for @yourJourneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get yourJourneyTitle;
+
+  /// No description provided for @visitNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My visit notes'**
+  String get visitNotesTitle;
+
+  /// Button that opens the list of visit notes.
+  ///
+  /// In en, this message translates to:
+  /// **'My visit notes ({count})'**
+  String visitNotesOpen(int count);
+
+  /// No description provided for @visitNotesEmptyForPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not written anything about this place yet.'**
+  String get visitNotesEmptyForPlace;
+
+  /// No description provided for @visitNotesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get visitNotesAdd;
+
+  /// No description provided for @visitNotesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get visitNotesEdit;
+
+  /// No description provided for @visitNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you see, feel or learn here?'**
+  String get visitNotesHint;
+
+  /// No description provided for @visitNotesSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get visitNotesSave;
+
+  /// No description provided for @visitNotesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get visitNotesDelete;
+
+  /// No description provided for @visitNotesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved'**
+  String get visitNotesSaved;
+
+  /// No description provided for @visitNotesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Note deleted'**
+  String get visitNotesDeleted;
+
+  /// No description provided for @visitNotesSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The note could not be saved. Please try again.'**
+  String get visitNotesSaveFailed;
+
+  /// No description provided for @visitNotesListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No visit notes yet. Open a destination and add your first note.'**
+  String get visitNotesListEmpty;
+
+  /// No description provided for @visitNotesPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes stay on this device only and are never uploaded.'**
+  String get visitNotesPrivacy;
+
+  /// No description provided for @recentlyViewedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get recentlyViewedTitle;
+
+  /// No description provided for @recentlyViewedClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get recentlyViewedClear;
+
+  /// No description provided for @recentlyViewedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Destinations you open will appear here.'**
+  String get recentlyViewedEmpty;
 }
 
 class _AppLocalizationsDelegate

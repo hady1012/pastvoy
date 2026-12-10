@@ -482,4 +482,221 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'השאלה מכילה תווים שאינם נתמכים.';
+
+  @override
+  String get savedDestinations => 'יעדים שמורים';
+
+  @override
+  String get saveDestination => 'שמירת יעד';
+
+  @override
+  String get removeSavedDestination => 'הסרת יעד שמור';
+
+  @override
+  String get savedDestinationsEmpty =>
+      'אין עדיין יעדים שמורים. פתחו יעד כדי לשמור אותו.';
+
+  @override
+  String get savedDestinationsOffline =>
+      'אפשר לפתוח תוכן שכבר זמין במכשיר גם ללא אינטרנט.';
+
+  @override
+  String get savedDestinationsUnavailable => 'לא ניתן לטעון את היעדים השמורים.';
+
+  @override
+  String get savedDestinationWriteFailed => 'השינוי לא נשמר. אפשר לנסות שוב.';
+
+  @override
+  String get settingsTitle => 'הגדרות';
+
+  @override
+  String get settingsTooltip => 'פתיחת ההגדרות';
+
+  @override
+  String get settingsGeneralSection => 'כללי';
+
+  @override
+  String get settingsLanguage => 'שפת האפליקציה';
+
+  @override
+  String get settingsDisplaySection => 'תצוגה ונגישות';
+
+  @override
+  String get settingsTextSize => 'גודל טקסט';
+
+  @override
+  String get textSizeStandard => 'רגיל';
+
+  @override
+  String get textSizeLarge => 'גדול';
+
+  @override
+  String get textSizeExtraLarge => 'גדול מאוד';
+
+  @override
+  String get settingsTextSizePreview =>
+      'תצוגה מקדימה: חקרו את העבר בגודל שנוח לכם.';
+
+  @override
+  String get settingsReduceMotion => 'הפחתת תנועה';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'כיבוי אנימציות של מעברי מסכים וחלוניות';
+
+  @override
+  String get settingsAboutSection => 'אודות';
+
+  @override
+  String get settingsAboutBody =>
+      'גרסת MVP לקורס, גרסה 1.0.0. פותחה על ידי האדי עמאשה ורים עבאס במסגרת הקורס פיתוח אפליקציות מובייל חכמות.';
+
+  @override
+  String get settingsSaveFailed => 'לא ניתן היה לשמור את ההגדרה. נסו שוב.';
+
+  @override
+  String get quizStart => 'בדקו את הידע שלכם';
+
+  @override
+  String quizTitle(String destination) {
+    return 'חידון $destination';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'שאלה $current מתוך $total';
+  }
+
+  @override
+  String get quizCorrect => 'נכון!';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'לא בדיוק. התשובה הנכונה היא: $answer';
+  }
+
+  @override
+  String get quizNext => 'לשאלה הבאה';
+
+  @override
+  String get quizSeeResults => 'לתוצאות';
+
+  @override
+  String get quizResultTitle => 'החידון הסתיים';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'השגתם $score מתוך $total';
+  }
+
+  @override
+  String get quizNewBest => 'שיא אישי חדש!';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'השיא שלכם: $score מתוך $total';
+  }
+
+  @override
+  String get quizTryAgain => 'לנסות שוב';
+
+  @override
+  String get quizBackToDestination => 'חזרה ליעד';
+
+  @override
+  String get quizDisclosure =>
+      'השאלות מוצגות באנגלית ומבוססות על עובדות כלליות ומתועדות היטב. הן כלי לימוד ואינן טענה היסטורית שעברה סקירה.';
+
+  @override
+  String get onboardingSkip => 'דילוג';
+
+  @override
+  String get onboardingNext => 'הבא';
+
+  @override
+  String get onboardingGetStarted => 'בואו נתחיל';
+
+  @override
+  String get onboardingDiscoverTitle => 'גלו אתרים היסטוריים';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'עיינו ביעדים שנבחרו בקפידה, חפשו לפי שם וסננו לפי קטגוריה או מדינה. אין צורך בחשבון.';
+
+  @override
+  String get onboardingTakeMeBackTitle => 'קחו אותי אחורה';
+
+  @override
+  String get onboardingTakeMeBackBody =>
+      'היכנסו לסצנה אינטראקטיבית של 360°, האזינו לקריינות ועקבו אחרי כתוביות ותמליל.';
+
+  @override
+  String get onboardingRememberTitle => 'ללמוד, לשמור ולזכור';
+
+  @override
+  String get onboardingRememberBody =>
+      'שמרו מקומות, בחנו את עצמכם בחידון ונהלו הערות ביקור אישיות. הכול עובד ללא חיבור לאינטרנט.';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'עמוד $current מתוך $total';
+  }
+
+  @override
+  String get settingsShowIntro => 'הצגת המבוא מחדש';
+
+  @override
+  String get yourJourneyTitle => 'המסע שלכם';
+
+  @override
+  String get visitNotesTitle => 'הערות הביקור שלי';
+
+  @override
+  String visitNotesOpen(int count) {
+    return 'הערות הביקור שלי ($count)';
+  }
+
+  @override
+  String get visitNotesEmptyForPlace => 'עדיין לא כתבתם דבר על המקום הזה.';
+
+  @override
+  String get visitNotesAdd => 'הוספת הערה';
+
+  @override
+  String get visitNotesEdit => 'עריכת הערה';
+
+  @override
+  String get visitNotesHint => 'מה ראיתם, הרגשתם או למדתם כאן?';
+
+  @override
+  String get visitNotesSave => 'שמירה';
+
+  @override
+  String get visitNotesDelete => 'מחיקת ההערה';
+
+  @override
+  String get visitNotesSaved => 'ההערה נשמרה';
+
+  @override
+  String get visitNotesDeleted => 'ההערה נמחקה';
+
+  @override
+  String get visitNotesSaveFailed => 'לא ניתן היה לשמור את ההערה. נסו שוב.';
+
+  @override
+  String get visitNotesListEmpty =>
+      'עדיין אין הערות ביקור. פתחו יעד והוסיפו את ההערה הראשונה שלכם.';
+
+  @override
+  String get visitNotesPrivacy =>
+      'ההערות נשמרות במכשיר זה בלבד ולעולם אינן מועלות.';
+
+  @override
+  String get recentlyViewedTitle => 'נצפו לאחרונה';
+
+  @override
+  String get recentlyViewedClear => 'ניקוי היסטוריה';
+
+  @override
+  String get recentlyViewedEmpty => 'יעדים שתפתחו יופיעו כאן.';
 }

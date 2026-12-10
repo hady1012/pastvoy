@@ -496,4 +496,221 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'يحتوي السؤال على محارف غير مدعومة.';
+
+  @override
+  String get savedDestinations => 'الوجهات المحفوظة';
+
+  @override
+  String get saveDestination => 'حفظ الوجهة';
+
+  @override
+  String get removeSavedDestination => 'إزالة الوجهة المحفوظة';
+
+  @override
+  String get savedDestinationsEmpty =>
+      'لا توجد وجهات محفوظة بعد. افتح وجهة لحفظها.';
+
+  @override
+  String get savedDestinationsOffline =>
+      'يمكن فتح المحتوى المحلي المتاح دون اتصال بالإنترنت.';
+
+  @override
+  String get savedDestinationsUnavailable => 'تعذّر تحميل الوجهات المحفوظة.';
+
+  @override
+  String get savedDestinationWriteFailed => 'تعذّر حفظ التغيير. حاول مرة أخرى.';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsTooltip => 'فتح الإعدادات';
+
+  @override
+  String get settingsGeneralSection => 'عام';
+
+  @override
+  String get settingsLanguage => 'لغة التطبيق';
+
+  @override
+  String get settingsDisplaySection => 'العرض وإمكانية الوصول';
+
+  @override
+  String get settingsTextSize => 'حجم النص';
+
+  @override
+  String get textSizeStandard => 'عادي';
+
+  @override
+  String get textSizeLarge => 'كبير';
+
+  @override
+  String get textSizeExtraLarge => 'كبير جدًا';
+
+  @override
+  String get settingsTextSizePreview =>
+      'معاينة: استكشف الماضي بالحجم المريح لك.';
+
+  @override
+  String get settingsReduceMotion => 'تقليل الحركة';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'إيقاف حركات الانتقال بين الصفحات واللوحات';
+
+  @override
+  String get settingsAboutSection => 'حول التطبيق';
+
+  @override
+  String get settingsAboutBody =>
+      'نسخة MVP للمساق، الإصدار 1.0.0. طوّرها هادي عماشة وريم عباس ضمن مساق تطوير تطبيقات الهواتف الذكية.';
+
+  @override
+  String get settingsSaveFailed => 'تعذّر حفظ هذا الإعداد. حاول مرة أخرى.';
+
+  @override
+  String get quizStart => 'اختبر معلوماتك';
+
+  @override
+  String quizTitle(String destination) {
+    return 'اختبار $destination';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'السؤال $current من $total';
+  }
+
+  @override
+  String get quizCorrect => 'إجابة صحيحة!';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'ليس تمامًا. الإجابة الصحيحة هي: $answer';
+  }
+
+  @override
+  String get quizNext => 'السؤال التالي';
+
+  @override
+  String get quizSeeResults => 'عرض النتيجة';
+
+  @override
+  String get quizResultTitle => 'انتهى الاختبار';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'حصلت على $score من $total';
+  }
+
+  @override
+  String get quizNewBest => 'رقم قياسي شخصي جديد!';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'أفضل نتيجة لك: $score من $total';
+  }
+
+  @override
+  String get quizTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get quizBackToDestination => 'العودة إلى الوجهة';
+
+  @override
+  String get quizDisclosure =>
+      'الأسئلة باللغة الإنجليزية وتعتمد على حقائق عامة موثقة على نطاق واسع. إنها وسيلة تعليمية وليست ادعاءً تاريخيًا خضع للمراجعة.';
+
+  @override
+  String get onboardingSkip => 'تخطٍّ';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingGetStarted => 'لنبدأ';
+
+  @override
+  String get onboardingDiscoverTitle => 'اكتشف الأماكن التاريخية';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'تصفّح وجهات مختارة، وابحث بالاسم، وصفِّ النتائج حسب الفئة أو الدولة. لا حاجة إلى حساب.';
+
+  @override
+  String get onboardingTakeMeBackTitle => 'أعدني إلى الماضي';
+
+  @override
+  String get onboardingTakeMeBackBody =>
+      'ادخل إلى مشهد تفاعلي بزاوية 360°، واستمع إلى السرد وتابع الترجمة النصية والنص الكامل.';
+
+  @override
+  String get onboardingRememberTitle => 'تعلّم واحفظ وتذكّر';
+
+  @override
+  String get onboardingRememberBody =>
+      'احفظ الأماكن، واختبر نفسك في اختبار قصير، ودوّن ملاحظات زيارتك الشخصية. كل شيء يعمل دون اتصال.';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'الصفحة $current من $total';
+  }
+
+  @override
+  String get settingsShowIntro => 'عرض المقدمة مرة أخرى';
+
+  @override
+  String get yourJourneyTitle => 'رحلتك';
+
+  @override
+  String get visitNotesTitle => 'ملاحظات زيارتي';
+
+  @override
+  String visitNotesOpen(int count) {
+    return 'ملاحظات زيارتي ($count)';
+  }
+
+  @override
+  String get visitNotesEmptyForPlace => 'لم تكتب شيئًا عن هذا المكان بعد.';
+
+  @override
+  String get visitNotesAdd => 'إضافة ملاحظة';
+
+  @override
+  String get visitNotesEdit => 'تعديل الملاحظة';
+
+  @override
+  String get visitNotesHint => 'ماذا رأيت أو شعرت أو تعلّمت هنا؟';
+
+  @override
+  String get visitNotesSave => 'حفظ';
+
+  @override
+  String get visitNotesDelete => 'حذف الملاحظة';
+
+  @override
+  String get visitNotesSaved => 'تم حفظ الملاحظة';
+
+  @override
+  String get visitNotesDeleted => 'تم حذف الملاحظة';
+
+  @override
+  String get visitNotesSaveFailed => 'تعذّر حفظ الملاحظة. حاول مرة أخرى.';
+
+  @override
+  String get visitNotesListEmpty =>
+      'لا توجد ملاحظات زيارة بعد. افتح وجهة وأضف ملاحظتك الأولى.';
+
+  @override
+  String get visitNotesPrivacy =>
+      'تبقى الملاحظات على هذا الجهاز فقط ولا يتم رفعها أبدًا.';
+
+  @override
+  String get recentlyViewedTitle => 'شوهدت مؤخرًا';
+
+  @override
+  String get recentlyViewedClear => 'مسح السجل';
+
+  @override
+  String get recentlyViewedEmpty => 'ستظهر هنا الوجهات التي تفتحها.';
 }

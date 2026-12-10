@@ -498,4 +498,227 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'La question contient des caractères non pris en charge.';
+
+  @override
+  String get savedDestinations => 'Destinations enregistrées';
+
+  @override
+  String get saveDestination => 'Enregistrer la destination';
+
+  @override
+  String get removeSavedDestination => 'Retirer la destination enregistrée';
+
+  @override
+  String get savedDestinationsEmpty =>
+      'Aucune destination enregistrée. Ouvrez une destination pour l’enregistrer.';
+
+  @override
+  String get savedDestinationsOffline =>
+      'Le contenu déjà disponible sur l’appareil est accessible hors ligne.';
+
+  @override
+  String get savedDestinationsUnavailable =>
+      'Impossible de charger les destinations enregistrées.';
+
+  @override
+  String get savedDestinationWriteFailed =>
+      'La modification n’a pas été enregistrée. Réessayez.';
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get settingsTooltip => 'Ouvrir les paramètres';
+
+  @override
+  String get settingsGeneralSection => 'Général';
+
+  @override
+  String get settingsLanguage => 'Langue de l’application';
+
+  @override
+  String get settingsDisplaySection => 'Affichage et accessibilité';
+
+  @override
+  String get settingsTextSize => 'Taille du texte';
+
+  @override
+  String get textSizeStandard => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Grand';
+
+  @override
+  String get textSizeExtraLarge => 'Très grand';
+
+  @override
+  String get settingsTextSizePreview =>
+      'Aperçu : explorez le passé dans une taille qui vous convient.';
+
+  @override
+  String get settingsReduceMotion => 'Réduire les animations';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'Désactiver les animations des pages et des panneaux';
+
+  @override
+  String get settingsAboutSection => 'À propos';
+
+  @override
+  String get settingsAboutBody =>
+      'MVP du cours, version 1.0.0. Réalisé par Hady Amasha et Reem Abbas pour le cours de développement d’applications mobiles intelligentes.';
+
+  @override
+  String get settingsSaveFailed =>
+      'Ce paramètre n’a pas pu être enregistré. Veuillez réessayer.';
+
+  @override
+  String get quizStart => 'Testez vos connaissances';
+
+  @override
+  String quizTitle(String destination) {
+    return 'Quiz : $destination';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Question $current sur $total';
+  }
+
+  @override
+  String get quizCorrect => 'Bonne réponse !';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'Pas tout à fait. La bonne réponse est : $answer';
+  }
+
+  @override
+  String get quizNext => 'Question suivante';
+
+  @override
+  String get quizSeeResults => 'Voir le résultat';
+
+  @override
+  String get quizResultTitle => 'Quiz terminé';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'Votre score : $score sur $total';
+  }
+
+  @override
+  String get quizNewBest => 'Nouveau record personnel !';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'Votre record : $score sur $total';
+  }
+
+  @override
+  String get quizTryAgain => 'Réessayer';
+
+  @override
+  String get quizBackToDestination => 'Retour à la destination';
+
+  @override
+  String get quizDisclosure =>
+      'Les questions sont en anglais et reposent sur des faits généraux largement documentés. C’est une aide à l’apprentissage, pas une affirmation historique validée.';
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingGetStarted => 'Commencer';
+
+  @override
+  String get onboardingDiscoverTitle => 'Découvrez des lieux historiques';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'Parcourez des destinations sélectionnées, cherchez par nom et filtrez par catégorie ou par pays. Aucun compte n’est nécessaire.';
+
+  @override
+  String get onboardingTakeMeBackTitle => 'Remontez le temps';
+
+  @override
+  String get onboardingTakeMeBackBody =>
+      'Entrez dans une scène interactive à 360°, écoutez la narration et suivez les sous-titres et la transcription.';
+
+  @override
+  String get onboardingRememberTitle => 'Apprendre, enregistrer, se souvenir';
+
+  @override
+  String get onboardingRememberBody =>
+      'Enregistrez des lieux, testez-vous avec un quiz et gardez des notes de visite personnelles. Tout fonctionne hors ligne.';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'Page $current sur $total';
+  }
+
+  @override
+  String get settingsShowIntro => 'Revoir l’introduction';
+
+  @override
+  String get yourJourneyTitle => 'Votre parcours';
+
+  @override
+  String get visitNotesTitle => 'Mes notes de visite';
+
+  @override
+  String visitNotesOpen(int count) {
+    return 'Mes notes de visite ($count)';
+  }
+
+  @override
+  String get visitNotesEmptyForPlace =>
+      'Vous n’avez encore rien écrit sur ce lieu.';
+
+  @override
+  String get visitNotesAdd => 'Ajouter une note';
+
+  @override
+  String get visitNotesEdit => 'Modifier la note';
+
+  @override
+  String get visitNotesHint => 'Qu’avez-vous vu, ressenti ou appris ici ?';
+
+  @override
+  String get visitNotesSave => 'Enregistrer';
+
+  @override
+  String get visitNotesDelete => 'Supprimer la note';
+
+  @override
+  String get visitNotesSaved => 'Note enregistrée';
+
+  @override
+  String get visitNotesDeleted => 'Note supprimée';
+
+  @override
+  String get visitNotesSaveFailed =>
+      'La note n’a pas pu être enregistrée. Veuillez réessayer.';
+
+  @override
+  String get visitNotesListEmpty =>
+      'Aucune note de visite pour l’instant. Ouvrez une destination et ajoutez votre première note.';
+
+  @override
+  String get visitNotesPrivacy =>
+      'Les notes restent uniquement sur cet appareil et ne sont jamais envoyées.';
+
+  @override
+  String get recentlyViewedTitle => 'Consultés récemment';
+
+  @override
+  String get recentlyViewedClear => 'Effacer l’historique';
+
+  @override
+  String get recentlyViewedEmpty =>
+      'Les destinations que vous ouvrez apparaîtront ici.';
 }
