@@ -644,4 +644,50 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get settingsShowIntro => 'הצגת המבוא מחדש';
+
+  @override
+  String get yourJourneyTitle => 'המסע שלכם';
+
+  @override
+  String get visitNotesTitle => 'הערות הביקור שלי';
+
+  @override
+  String visitNotesOpen(int count) {
+    return 'הערות הביקור שלי ($count)';
+  }
+
+  @override
+  String get visitNotesEmptyForPlace => 'עדיין לא כתבתם דבר על המקום הזה.';
+
+  @override
+  String get visitNotesAdd => 'הוספת הערה';
+
+  @override
+  String get visitNotesEdit => 'עריכת הערה';
+
+  @override
+  String get visitNotesHint => 'מה ראיתם, הרגשתם או למדתם כאן?';
+
+  @override
+  String get visitNotesSave => 'שמירה';
+
+  @override
+  String get visitNotesDelete => 'מחיקת ההערה';
+
+  @override
+  String get visitNotesSaved => 'ההערה נשמרה';
+
+  @override
+  String get visitNotesDeleted => 'ההערה נמחקה';
+
+  @override
+  String get visitNotesSaveFailed => 'לא ניתן היה לשמור את ההערה. נסו שוב.';
+
+  @override
+  String get visitNotesListEmpty =>
+      'עדיין אין הערות ביקור. פתחו יעד והוסיפו את ההערה הראשונה שלכם.';
+
+  @override
+  String get visitNotesPrivacy =>
+      'ההערות נשמרות במכשיר זה בלבד ולעולם אינן מועלות.';
 }

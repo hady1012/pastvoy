@@ -654,4 +654,52 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsShowIntro => 'Show introduction again';
+
+  @override
+  String get yourJourneyTitle => 'Your journey';
+
+  @override
+  String get visitNotesTitle => 'My visit notes';
+
+  @override
+  String visitNotesOpen(int count) {
+    return 'My visit notes ($count)';
+  }
+
+  @override
+  String get visitNotesEmptyForPlace =>
+      'You have not written anything about this place yet.';
+
+  @override
+  String get visitNotesAdd => 'Add note';
+
+  @override
+  String get visitNotesEdit => 'Edit note';
+
+  @override
+  String get visitNotesHint => 'What did you see, feel or learn here?';
+
+  @override
+  String get visitNotesSave => 'Save';
+
+  @override
+  String get visitNotesDelete => 'Delete note';
+
+  @override
+  String get visitNotesSaved => 'Note saved';
+
+  @override
+  String get visitNotesDeleted => 'Note deleted';
+
+  @override
+  String get visitNotesSaveFailed =>
+      'The note could not be saved. Please try again.';
+
+  @override
+  String get visitNotesListEmpty =>
+      'No visit notes yet. Open a destination and add your first note.';
+
+  @override
+  String get visitNotesPrivacy =>
+      'Notes stay on this device only and are never uploaded.';
 }

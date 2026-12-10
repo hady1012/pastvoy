@@ -1183,6 +1183,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show introduction again'**
   String get settingsShowIntro;
+
+  /// No description provided for @yourJourneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get yourJourneyTitle;
+
+  /// No description provided for @visitNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My visit notes'**
+  String get visitNotesTitle;
+
+  /// Button that opens the list of visit notes.
+  ///
+  /// In en, this message translates to:
+  /// **'My visit notes ({count})'**
+  String visitNotesOpen(int count);
+
+  /// No description provided for @visitNotesEmptyForPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not written anything about this place yet.'**
+  String get visitNotesEmptyForPlace;
+
+  /// No description provided for @visitNotesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get visitNotesAdd;
+
+  /// No description provided for @visitNotesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get visitNotesEdit;
+
+  /// No description provided for @visitNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you see, feel or learn here?'**
+  String get visitNotesHint;
+
+  /// No description provided for @visitNotesSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get visitNotesSave;
+
+  /// No description provided for @visitNotesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get visitNotesDelete;
+
+  /// No description provided for @visitNotesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved'**
+  String get visitNotesSaved;
+
+  /// No description provided for @visitNotesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Note deleted'**
+  String get visitNotesDeleted;
+
+  /// No description provided for @visitNotesSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The note could not be saved. Please try again.'**
+  String get visitNotesSaveFailed;
+
+  /// No description provided for @visitNotesListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No visit notes yet. Open a destination and add your first note.'**
+  String get visitNotesListEmpty;
+
+  /// No description provided for @visitNotesPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes stay on this device only and are never uploaded.'**
+  String get visitNotesPrivacy;
 }
 
 class _AppLocalizationsDelegate

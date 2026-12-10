@@ -663,4 +663,52 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsShowIntro => 'Revoir l’introduction';
+
+  @override
+  String get yourJourneyTitle => 'Votre parcours';
+
+  @override
+  String get visitNotesTitle => 'Mes notes de visite';
+
+  @override
+  String visitNotesOpen(int count) {
+    return 'Mes notes de visite ($count)';
+  }
+
+  @override
+  String get visitNotesEmptyForPlace =>
+      'Vous n’avez encore rien écrit sur ce lieu.';
+
+  @override
+  String get visitNotesAdd => 'Ajouter une note';
+
+  @override
+  String get visitNotesEdit => 'Modifier la note';
+
+  @override
+  String get visitNotesHint => 'Qu’avez-vous vu, ressenti ou appris ici ?';
+
+  @override
+  String get visitNotesSave => 'Enregistrer';
+
+  @override
+  String get visitNotesDelete => 'Supprimer la note';
+
+  @override
+  String get visitNotesSaved => 'Note enregistrée';
+
+  @override
+  String get visitNotesDeleted => 'Note supprimée';
+
+  @override
+  String get visitNotesSaveFailed =>
+      'La note n’a pas pu être enregistrée. Veuillez réessayer.';
+
+  @override
+  String get visitNotesListEmpty =>
+      'Aucune note de visite pour l’instant. Ouvrez une destination et ajoutez votre première note.';
+
+  @override
+  String get visitNotesPrivacy =>
+      'Les notes restent uniquement sur cet appareil et ne sont jamais envoyées.';
 }

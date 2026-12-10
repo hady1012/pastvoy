@@ -15,6 +15,7 @@ import '../features/onboarding/presentation/onboarding_controller.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/quiz/presentation/quiz_progress_controller.dart';
 import '../features/settings/presentation/settings_controller.dart';
+import '../features/visit_notes/presentation/visit_notes_controller.dart';
 import '../l10n/app_localizations.dart';
 
 class TourGuyApp extends StatefulWidget {
@@ -50,6 +51,7 @@ class _TourGuyAppState extends State<TourGuyApp> {
   SettingsController? _settings;
   QuizProgressController? _quizProgress;
   OnboardingController? _onboarding;
+  VisitNotesController? _visitNotes;
 
   @override
   void initState() {
@@ -66,6 +68,8 @@ class _TourGuyAppState extends State<TourGuyApp> {
       unawaited(_settings!.load());
       _quizProgress = QuizProgressController(preferences);
       unawaited(_quizProgress!.load());
+      _visitNotes = VisitNotesController(preferences);
+      unawaited(_visitNotes!.load());
       if (widget.enableOnboarding) {
         _onboarding = OnboardingController(preferences);
         unawaited(_onboarding!.load());
@@ -83,6 +87,7 @@ class _TourGuyAppState extends State<TourGuyApp> {
     _settings?.dispose();
     _quizProgress?.dispose();
     _onboarding?.dispose();
+    _visitNotes?.dispose();
     if (_ownsController) _localeController.dispose();
     super.dispose();
   }
@@ -144,6 +149,10 @@ class _TourGuyAppState extends State<TourGuyApp> {
     final quizProgress = _quizProgress;
     if (quizProgress != null) {
       scoped = QuizProgressScope(controller: quizProgress, child: scoped);
+    }
+    final visitNotes = _visitNotes;
+    if (visitNotes != null) {
+      scoped = VisitNotesScope(controller: visitNotes, child: scoped);
     }
     return scoped;
   }

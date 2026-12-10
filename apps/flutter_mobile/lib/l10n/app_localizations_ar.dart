@@ -658,4 +658,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsShowIntro => 'عرض المقدمة مرة أخرى';
+
+  @override
+  String get yourJourneyTitle => 'رحلتك';
+
+  @override
+  String get visitNotesTitle => 'ملاحظات زيارتي';
+
+  @override
+  String visitNotesOpen(int count) {
+    return 'ملاحظات زيارتي ($count)';
+  }
+
+  @override
+  String get visitNotesEmptyForPlace => 'لم تكتب شيئًا عن هذا المكان بعد.';
+
+  @override
+  String get visitNotesAdd => 'إضافة ملاحظة';
+
+  @override
+  String get visitNotesEdit => 'تعديل الملاحظة';
+
+  @override
+  String get visitNotesHint => 'ماذا رأيت أو شعرت أو تعلّمت هنا؟';
+
+  @override
+  String get visitNotesSave => 'حفظ';
+
+  @override
+  String get visitNotesDelete => 'حذف الملاحظة';
+
+  @override
+  String get visitNotesSaved => 'تم حفظ الملاحظة';
+
+  @override
+  String get visitNotesDeleted => 'تم حذف الملاحظة';
+
+  @override
+  String get visitNotesSaveFailed => 'تعذّر حفظ الملاحظة. حاول مرة أخرى.';
+
+  @override
+  String get visitNotesListEmpty =>
+      'لا توجد ملاحظات زيارة بعد. افتح وجهة وأضف ملاحظتك الأولى.';
+
+  @override
+  String get visitNotesPrivacy =>
+      'تبقى الملاحظات على هذا الجهاز فقط ولا يتم رفعها أبدًا.';
 }

@@ -178,5 +178,19 @@
   "onboardingRememberTitle": "تعلّم واحفظ وتذكّر",
   "onboardingRememberBody": "احفظ الأماكن، واختبر نفسك في اختبار قصير، ودوّن ملاحظات زيارتك الشخصية. كل شيء يعمل دون اتصال.",
   "onboardingPageIndicator": "الصفحة {current} من {total}",
-  "settingsShowIntro": "عرض المقدمة مرة أخرى"
+  "settingsShowIntro": "عرض المقدمة مرة أخرى",
+  "yourJourneyTitle": "رحلتك",
+  "visitNotesTitle": "ملاحظات زيارتي",
+  "visitNotesOpen": "ملاحظات زيارتي ({count})",
+  "visitNotesEmptyForPlace": "لم تكتب شيئًا عن هذا المكان بعد.",
+  "visitNotesAdd": "إضافة ملاحظة",
+  "visitNotesEdit": "تعديل الملاحظة",
+  "visitNotesHint": "ماذا رأيت أو شعرت أو تعلّمت هنا؟",
+  "visitNotesSave": "حفظ",
+  "visitNotesDelete": "حذف الملاحظة",
+  "visitNotesSaved": "تم حفظ الملاحظة",
+  "visitNotesDeleted": "تم حذف الملاحظة",
+  "visitNotesSaveFailed": "تعذّر حفظ الملاحظة. حاول مرة أخرى.",
+  "visitNotesListEmpty": "لا توجد ملاحظات زيارة بعد. افتح وجهة وأضف ملاحظتك الأولى.",
+  "visitNotesPrivacy": "تبقى الملاحظات على هذا الجهاز فقط ولا يتم رفعها أبدًا."
 }
