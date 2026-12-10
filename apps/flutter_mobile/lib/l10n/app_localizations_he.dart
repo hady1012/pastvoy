@@ -606,4 +606,42 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get quizDisclosure =>
       'השאלות מוצגות באנגלית ומבוססות על עובדות כלליות ומתועדות היטב. הן כלי לימוד ואינן טענה היסטורית שעברה סקירה.';
+
+  @override
+  String get onboardingSkip => 'דילוג';
+
+  @override
+  String get onboardingNext => 'הבא';
+
+  @override
+  String get onboardingGetStarted => 'בואו נתחיל';
+
+  @override
+  String get onboardingDiscoverTitle => 'גלו אתרים היסטוריים';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'עיינו ביעדים שנבחרו בקפידה, חפשו לפי שם וסננו לפי קטגוריה או מדינה. אין צורך בחשבון.';
+
+  @override
+  String get onboardingTakeMeBackTitle => 'קחו אותי אחורה';
+
+  @override
+  String get onboardingTakeMeBackBody =>
+      'היכנסו לסצנה אינטראקטיבית של 360°, האזינו לקריינות ועקבו אחרי כתוביות ותמליל.';
+
+  @override
+  String get onboardingRememberTitle => 'ללמוד, לשמור ולזכור';
+
+  @override
+  String get onboardingRememberBody =>
+      'שמרו מקומות, בחנו את עצמכם בחידון ונהלו הערות ביקור אישיות. הכול עובד ללא חיבור לאינטרנט.';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'עמוד $current מתוך $total';
+  }
+
+  @override
+  String get settingsShowIntro => 'הצגת המבוא מחדש';
 }

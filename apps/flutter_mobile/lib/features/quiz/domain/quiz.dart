@@ -1,12 +1,14 @@
 /// One multiple-choice question about a destination.
+///
+/// Bundled questions are validated by `test/quiz_test.dart` (at least two
+/// unique options and a valid [correctIndex]).
 class QuizQuestion {
   const QuizQuestion({
     required this.prompt,
     required this.options,
     required this.correctIndex,
     required this.explanation,
-  }) : assert(options.length >= 2),
-       assert(correctIndex >= 0 && correctIndex < options.length);
+  });
 
   final String prompt;
   final List<String> options;

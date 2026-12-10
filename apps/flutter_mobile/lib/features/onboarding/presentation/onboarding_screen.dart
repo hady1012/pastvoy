@@ -115,7 +115,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   key: const Key('onboarding-next'),
                   onPressed: _next,
                   child: Text(
-                    isLast ? strings.onboardingGetStarted : strings.onboardingNext,
+                    isLast
+                        ? strings.onboardingGetStarted
+                        : strings.onboardingNext,
                   ),
                 ),
               ),
