@@ -66,7 +66,8 @@ void main() {
   });
 
   test('every destination has a valid bundled quiz', () {
-    for (final destination in LocalDestinationRepository.instance.destinations) {
+    for (final destination
+        in LocalDestinationRepository.instance.destinations) {
       final questions = LocalQuizRepository.instance.questionsFor(
         destination.id,
       );

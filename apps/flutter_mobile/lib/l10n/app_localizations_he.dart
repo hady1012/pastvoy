@@ -505,4 +505,105 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get savedDestinationWriteFailed => 'השינוי לא נשמר. אפשר לנסות שוב.';
+
+  @override
+  String get settingsTitle => 'הגדרות';
+
+  @override
+  String get settingsTooltip => 'פתיחת ההגדרות';
+
+  @override
+  String get settingsGeneralSection => 'כללי';
+
+  @override
+  String get settingsLanguage => 'שפת האפליקציה';
+
+  @override
+  String get settingsDisplaySection => 'תצוגה ונגישות';
+
+  @override
+  String get settingsTextSize => 'גודל טקסט';
+
+  @override
+  String get textSizeStandard => 'רגיל';
+
+  @override
+  String get textSizeLarge => 'גדול';
+
+  @override
+  String get textSizeExtraLarge => 'גדול מאוד';
+
+  @override
+  String get settingsTextSizePreview =>
+      'תצוגה מקדימה: חקרו את העבר בגודל שנוח לכם.';
+
+  @override
+  String get settingsReduceMotion => 'הפחתת תנועה';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'כיבוי אנימציות של מעברי מסכים וחלוניות';
+
+  @override
+  String get settingsAboutSection => 'אודות';
+
+  @override
+  String get settingsAboutBody =>
+      'גרסת MVP לקורס, גרסה 1.0.0. פותחה על ידי האדי עמאשה ורים עבאס במסגרת הקורס פיתוח אפליקציות מובייל חכמות.';
+
+  @override
+  String get settingsSaveFailed => 'לא ניתן היה לשמור את ההגדרה. נסו שוב.';
+
+  @override
+  String get quizStart => 'בדקו את הידע שלכם';
+
+  @override
+  String quizTitle(String destination) {
+    return 'חידון $destination';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'שאלה $current מתוך $total';
+  }
+
+  @override
+  String get quizCorrect => 'נכון!';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'לא בדיוק. התשובה הנכונה היא: $answer';
+  }
+
+  @override
+  String get quizNext => 'לשאלה הבאה';
+
+  @override
+  String get quizSeeResults => 'לתוצאות';
+
+  @override
+  String get quizResultTitle => 'החידון הסתיים';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'השגתם $score מתוך $total';
+  }
+
+  @override
+  String get quizNewBest => 'שיא אישי חדש!';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'השיא שלכם: $score מתוך $total';
+  }
+
+  @override
+  String get quizTryAgain => 'לנסות שוב';
+
+  @override
+  String get quizBackToDestination => 'חזרה ליעד';
+
+  @override
+  String get quizDisclosure =>
+      'השאלות מוצגות באנגלית ומבוססות על עובדות כלליות ומתועדות היטב. הן כלי לימוד ואינן טענה היסטורית שעברה סקירה.';
 }

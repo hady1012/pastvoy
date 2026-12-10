@@ -523,4 +523,106 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get savedDestinationWriteFailed =>
       'La modification n’a pas été enregistrée. Réessayez.';
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get settingsTooltip => 'Ouvrir les paramètres';
+
+  @override
+  String get settingsGeneralSection => 'Général';
+
+  @override
+  String get settingsLanguage => 'Langue de l’application';
+
+  @override
+  String get settingsDisplaySection => 'Affichage et accessibilité';
+
+  @override
+  String get settingsTextSize => 'Taille du texte';
+
+  @override
+  String get textSizeStandard => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Grand';
+
+  @override
+  String get textSizeExtraLarge => 'Très grand';
+
+  @override
+  String get settingsTextSizePreview =>
+      'Aperçu : explorez le passé dans une taille qui vous convient.';
+
+  @override
+  String get settingsReduceMotion => 'Réduire les animations';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'Désactiver les animations des pages et des panneaux';
+
+  @override
+  String get settingsAboutSection => 'À propos';
+
+  @override
+  String get settingsAboutBody =>
+      'MVP du cours, version 1.0.0. Réalisé par Hady Amasha et Reem Abbas pour le cours de développement d’applications mobiles intelligentes.';
+
+  @override
+  String get settingsSaveFailed =>
+      'Ce paramètre n’a pas pu être enregistré. Veuillez réessayer.';
+
+  @override
+  String get quizStart => 'Testez vos connaissances';
+
+  @override
+  String quizTitle(String destination) {
+    return 'Quiz : $destination';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Question $current sur $total';
+  }
+
+  @override
+  String get quizCorrect => 'Bonne réponse !';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'Pas tout à fait. La bonne réponse est : $answer';
+  }
+
+  @override
+  String get quizNext => 'Question suivante';
+
+  @override
+  String get quizSeeResults => 'Voir le résultat';
+
+  @override
+  String get quizResultTitle => 'Quiz terminé';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'Votre score : $score sur $total';
+  }
+
+  @override
+  String get quizNewBest => 'Nouveau record personnel !';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'Votre record : $score sur $total';
+  }
+
+  @override
+  String get quizTryAgain => 'Réessayer';
+
+  @override
+  String get quizBackToDestination => 'Retour à la destination';
+
+  @override
+  String get quizDisclosure =>
+      'Les questions sont en anglais et reposent sur des faits généraux largement documentés. C’est une aide à l’apprentissage, pas une affirmation historique validée.';
 }

@@ -59,12 +59,7 @@ class SettingsScreen extends StatelessWidget {
                   const Divider(),
                   _SectionHeader(strings.settingsDisplaySection),
                   Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      16,
-                      8,
-                      16,
-                      4,
-                    ),
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 4),
                     child: Text(
                       strings.settingsTextSize,
                       style: theme.textTheme.titleMedium,
@@ -158,9 +153,8 @@ class _SectionHeader extends StatelessWidget {
       header: true,
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-        ),
+        style: Theme.of(context).textTheme.labelLarge
+            ?.copyWith(color: Theme.of(context).colorScheme.primary),
       ),
     ),
   );

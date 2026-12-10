@@ -32,8 +32,7 @@ class PreferencesKeyValueStore implements KeyValueStore {
 }
 
 class MemoryKeyValueStore implements KeyValueStore {
-  MemoryKeyValueStore([Map<String, String>? initial])
-    : values = {...?initial};
+  MemoryKeyValueStore([Map<String, String>? initial]) : values = {...?initial};
 
   final Map<String, String> values;
   bool failRead = false;

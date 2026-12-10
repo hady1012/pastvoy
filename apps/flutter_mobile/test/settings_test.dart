@@ -25,22 +25,25 @@ void main() {
       expect(restored.reduceMotion, isTrue);
     });
 
-    test('unknown stored values and failed reads fall back to defaults', () async {
-      final store = MemoryKeyValueStore({
-        SettingsController.textSizeKey: 'huge',
-      });
-      final controller = SettingsController(store);
-      addTearDown(controller.dispose);
-      await controller.load();
-      expect(controller.textSize, TextSizeOption.standard);
+    test(
+      'unknown stored values and failed reads fall back to defaults',
+      () async {
+        final store = MemoryKeyValueStore({
+          SettingsController.textSizeKey: 'huge',
+        });
+        final controller = SettingsController(store);
+        addTearDown(controller.dispose);
+        await controller.load();
+        expect(controller.textSize, TextSizeOption.standard);
 
-      store.failRead = true;
-      final failing = SettingsController(store);
-      addTearDown(failing.dispose);
-      await failing.load();
-      expect(failing.loaded, isTrue);
-      expect(failing.textSize, TextSizeOption.standard);
-    });
+        store.failRead = true;
+        final failing = SettingsController(store);
+        addTearDown(failing.dispose);
+        await failing.load();
+        expect(failing.loaded, isTrue);
+        expect(failing.textSize, TextSizeOption.standard);
+      },
+    );
 
     test('failed writes keep the previous value', () async {
       final store = MemoryKeyValueStore()..failWrite = true;

@@ -514,4 +514,106 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get savedDestinationWriteFailed =>
       'The change could not be saved. Please try again.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsTooltip => 'Open settings';
+
+  @override
+  String get settingsGeneralSection => 'General';
+
+  @override
+  String get settingsLanguage => 'App language';
+
+  @override
+  String get settingsDisplaySection => 'Display and accessibility';
+
+  @override
+  String get settingsTextSize => 'Text size';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeExtraLarge => 'Extra large';
+
+  @override
+  String get settingsTextSizePreview =>
+      'Preview: Explore the past at a size that is comfortable for you.';
+
+  @override
+  String get settingsReduceMotion => 'Reduce motion';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'Turn off page and panel animations';
+
+  @override
+  String get settingsAboutSection => 'About';
+
+  @override
+  String get settingsAboutBody =>
+      'Course MVP, version 1.0.0. Built by Hady Amasha and Reem Abbas for the Smart Mobile App Development course.';
+
+  @override
+  String get settingsSaveFailed =>
+      'This setting could not be saved. Please try again.';
+
+  @override
+  String get quizStart => 'Test your knowledge';
+
+  @override
+  String quizTitle(String destination) {
+    return '$destination quiz';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String get quizCorrect => 'Correct!';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'Not quite. The correct answer is: $answer';
+  }
+
+  @override
+  String get quizNext => 'Next question';
+
+  @override
+  String get quizSeeResults => 'See results';
+
+  @override
+  String get quizResultTitle => 'Quiz complete';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'You scored $score out of $total';
+  }
+
+  @override
+  String get quizNewBest => 'New personal best!';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'Your best: $score out of $total';
+  }
+
+  @override
+  String get quizTryAgain => 'Try again';
+
+  @override
+  String get quizBackToDestination => 'Back to destination';
+
+  @override
+  String get quizDisclosure =>
+      'Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim.';
 }

@@ -69,7 +69,6 @@ class QuizProgressScope extends InheritedNotifier<QuizProgressController> {
     super.key,
   }) : super(notifier: controller);
 
-  static QuizProgressController? maybeOf(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<QuizProgressScope>()
-      ?.notifier;
+  static QuizProgressController? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<QuizProgressScope>()?.notifier;
 }

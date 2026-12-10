@@ -519,4 +519,105 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get savedDestinationWriteFailed => 'تعذّر حفظ التغيير. حاول مرة أخرى.';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsTooltip => 'فتح الإعدادات';
+
+  @override
+  String get settingsGeneralSection => 'عام';
+
+  @override
+  String get settingsLanguage => 'لغة التطبيق';
+
+  @override
+  String get settingsDisplaySection => 'العرض وإمكانية الوصول';
+
+  @override
+  String get settingsTextSize => 'حجم النص';
+
+  @override
+  String get textSizeStandard => 'عادي';
+
+  @override
+  String get textSizeLarge => 'كبير';
+
+  @override
+  String get textSizeExtraLarge => 'كبير جدًا';
+
+  @override
+  String get settingsTextSizePreview =>
+      'معاينة: استكشف الماضي بالحجم المريح لك.';
+
+  @override
+  String get settingsReduceMotion => 'تقليل الحركة';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'إيقاف حركات الانتقال بين الصفحات واللوحات';
+
+  @override
+  String get settingsAboutSection => 'حول التطبيق';
+
+  @override
+  String get settingsAboutBody =>
+      'نسخة MVP للمساق، الإصدار 1.0.0. طوّرها هادي عماشة وريم عباس ضمن مساق تطوير تطبيقات الهواتف الذكية.';
+
+  @override
+  String get settingsSaveFailed => 'تعذّر حفظ هذا الإعداد. حاول مرة أخرى.';
+
+  @override
+  String get quizStart => 'اختبر معلوماتك';
+
+  @override
+  String quizTitle(String destination) {
+    return 'اختبار $destination';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'السؤال $current من $total';
+  }
+
+  @override
+  String get quizCorrect => 'إجابة صحيحة!';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'ليس تمامًا. الإجابة الصحيحة هي: $answer';
+  }
+
+  @override
+  String get quizNext => 'السؤال التالي';
+
+  @override
+  String get quizSeeResults => 'عرض النتيجة';
+
+  @override
+  String get quizResultTitle => 'انتهى الاختبار';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'حصلت على $score من $total';
+  }
+
+  @override
+  String get quizNewBest => 'رقم قياسي شخصي جديد!';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'أفضل نتيجة لك: $score من $total';
+  }
+
+  @override
+  String get quizTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get quizBackToDestination => 'العودة إلى الوجهة';
+
+  @override
+  String get quizDisclosure =>
+      'الأسئلة باللغة الإنجليزية وتعتمد على حقائق عامة موثقة على نطاق واسع. إنها وسيلة تعليمية وليست ادعاءً تاريخيًا خضع للمراجعة.';
 }

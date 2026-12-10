@@ -16,7 +16,9 @@ class LanguageSelectorButton extends StatelessWidget {
     return IconButton(
       key: const Key('language-selector'),
       tooltip: localizations?.languageSelectorTooltip,
-      onPressed: controller == null ? null : () => showLanguageSelector(context),
+      onPressed: controller == null
+          ? null
+          : () => showLanguageSelector(context),
       icon: const Icon(Icons.language_rounded),
     );
   }
