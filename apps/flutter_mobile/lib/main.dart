@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app/tourguy_app.dart';
 import 'core/localization/app_locale_controller.dart';
 import 'core/performance/performance_trace.dart';
+import 'core/storage/key_value_store.dart';
 import 'features/discover/data/saved_destinations_store.dart';
 
 Future<void> main() async {
@@ -18,6 +19,7 @@ Future<void> main() async {
     TourGuyApp(
       localeController: localeController,
       savedDestinationsStore: PreferencesSavedDestinationsStore(),
+      preferences: PreferencesKeyValueStore(),
     ),
   );
 }

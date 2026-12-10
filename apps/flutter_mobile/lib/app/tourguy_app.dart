@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../core/localization/app_locale_controller.dart';
+import '../core/storage/key_value_store.dart';
 import '../core/theme/app_theme.dart';
 import '../features/discover/data/local_destination_repository.dart';
 import '../features/discover/data/saved_destinations_store.dart';
 import '../features/discover/presentation/saved_destinations_controller.dart';
 import '../features/experience/data/bundled_content_pack_repository.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/quiz/presentation/quiz_progress_controller.dart';
+import '../features/settings/presentation/settings_controller.dart';
 import '../l10n/app_localizations.dart';
 
 class TourGuyApp extends StatefulWidget {
@@ -17,12 +20,18 @@ class TourGuyApp extends StatefulWidget {
     this.validatedPack,
     this.localeController,
     this.savedDestinationsStore,
+    this.preferences,
     super.key,
   });
 
   final ValidatedContentPack? validatedPack;
   final AppLocaleController? localeController;
   final SavedDestinationsStore? savedDestinationsStore;
+
+  /// Local key-value storage for the Sprint 01 features (settings, quiz
+  /// progress). When omitted, those features stay hidden, which keeps the
+  /// original Course MVP widget tests unchanged.
+  final KeyValueStore? preferences;
 
   @override
   State<TourGuyApp> createState() => _TourGuyAppState();
@@ -32,6 +41,8 @@ class _TourGuyAppState extends State<TourGuyApp> {
   late final AppLocaleController _localeController;
   late final bool _ownsController;
   SavedDestinationsController? _savedDestinations;
+  SettingsController? _settings;
+  QuizProgressController? _quizProgress;
 
   @override
   void initState() {
@@ -42,6 +53,13 @@ class _TourGuyAppState extends State<TourGuyApp> {
       _savedDestinations = controller;
       unawaited(controller.load());
     }
+    final preferences = widget.preferences;
+    if (preferences != null) {
+      _settings = SettingsController(preferences);
+      unawaited(_settings!.load());
+      _quizProgress = QuizProgressController(preferences);
+      unawaited(_quizProgress!.load());
+    }
     _ownsController = widget.localeController == null;
     _localeController =
         widget.localeController ??
@@ -51,6 +69,8 @@ class _TourGuyAppState extends State<TourGuyApp> {
   @override
   void dispose() {
     _savedDestinations?.dispose();
+    _settings?.dispose();
+    _quizProgress?.dispose();
     if (_ownsController) _localeController.dispose();
     super.dispose();
   }
@@ -60,7 +80,7 @@ class _TourGuyAppState extends State<TourGuyApp> {
     final app = AppLocaleScope(
       controller: _localeController,
       child: AnimatedBuilder(
-        animation: _localeController,
+        animation: Listenable.merge([_localeController, _settings]),
         builder: (context, _) => MaterialApp(
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
@@ -73,6 +93,15 @@ class _TourGuyAppState extends State<TourGuyApp> {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
+          builder: (context, child) {
+            final settings = _settings;
+            final content = child ?? const SizedBox.shrink();
+            if (settings == null) return content;
+            return MediaQuery(
+              data: settings.apply(MediaQuery.of(context)),
+              child: content,
+            );
+          },
           home: HomeScreen(
             repository: LocalDestinationRepository.instance,
             validatedPack: widget.validatedPack,
@@ -80,9 +109,19 @@ class _TourGuyAppState extends State<TourGuyApp> {
         ),
       ),
     );
+    Widget scoped = app;
     final saved = _savedDestinations;
-    return saved == null
-        ? app
-        : SavedDestinationsScope(controller: saved, child: app);
+    if (saved != null) {
+      scoped = SavedDestinationsScope(controller: saved, child: scoped);
+    }
+    final settings = _settings;
+    if (settings != null) {
+      scoped = SettingsScope(controller: settings, child: scoped);
+    }
+    final quizProgress = _quizProgress;
+    if (quizProgress != null) {
+      scoped = QuizProgressScope(controller: quizProgress, child: scoped);
+    }
+    return scoped;
   }
 }

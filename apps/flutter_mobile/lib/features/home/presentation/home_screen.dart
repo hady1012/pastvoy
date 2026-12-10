@@ -10,6 +10,8 @@ import '../../discover/presentation/widgets/destination_card.dart';
 import '../../discover/presentation/saved_destinations_controller.dart';
 import '../../discover/presentation/saved_destinations_screen.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
+import '../../settings/presentation/settings_controller.dart';
+import '../../settings/presentation/settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({required this.repository, this.validatedPack, super.key});
@@ -49,6 +51,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
     final saved = SavedDestinationsScope.maybeOf(context);
+    final settings = SettingsScope.maybeOf(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -79,6 +82,17 @@ class HomeScreen extends StatelessWidget {
             ),
             icon: const Icon(Icons.offline_bolt_outlined),
           ),
+          if (settings != null)
+            IconButton(
+              key: const Key('open-settings'),
+              tooltip: localizations.settingsTooltip,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SettingsScreen(controller: settings),
+                ),
+              ),
+            ),
           const SizedBox(width: 8),
         ],
       ),

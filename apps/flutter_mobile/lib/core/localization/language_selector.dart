@@ -16,23 +16,29 @@ class LanguageSelectorButton extends StatelessWidget {
     return IconButton(
       key: const Key('language-selector'),
       tooltip: localizations?.languageSelectorTooltip,
-      onPressed: controller == null ? null : () => _showSelector(context),
+      onPressed: controller == null ? null : () => showLanguageSelector(context),
       icon: const Icon(Icons.language_rounded),
     );
   }
-
-  Future<void> _showSelector(BuildContext context) async {
-    final controller = AppLocaleScope.of(context);
-    final selected = await showModalBottomSheet<Locale>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) =>
-          _LanguageSelectorSheet(selectedLocale: controller.locale),
-    );
-    if (!context.mounted || selected == null) return;
-    await controller.selectLocale(selected == _systemLocale ? null : selected);
-  }
 }
+
+/// Opens the shared language bottom sheet. Used by the app bar button and by
+/// the Settings screen so both entry points behave identically.
+Future<void> showLanguageSelector(BuildContext context) async {
+  final controller = AppLocaleScope.of(context);
+  final selected = await showModalBottomSheet<Locale>(
+    context: context,
+    showDragHandle: true,
+    builder: (context) =>
+        _LanguageSelectorSheet(selectedLocale: controller.locale),
+  );
+  if (!context.mounted || selected == null) return;
+  await controller.selectLocale(selected == _systemLocale ? null : selected);
+}
+
+/// Native name of a supported language, e.g. `עברית` for `he`.
+String languageDisplayName(String languageCode) =>
+    _LanguageSelectorSheet._names[languageCode] ?? languageCode;
 
 const _systemLocale = Locale('und');
 
