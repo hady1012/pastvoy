@@ -192,5 +192,8 @@
   "visitNotesDeleted": "Note supprimée",
   "visitNotesSaveFailed": "La note n’a pas pu être enregistrée. Veuillez réessayer.",
   "visitNotesListEmpty": "Aucune note de visite pour l’instant. Ouvrez une destination et ajoutez votre première note.",
-  "visitNotesPrivacy": "Les notes restent uniquement sur cet appareil et ne sont jamais envoyées."
+  "visitNotesPrivacy": "Les notes restent uniquement sur cet appareil et ne sont jamais envoyées.",
+  "recentlyViewedTitle": "Consultés récemment",
+  "recentlyViewedClear": "Effacer l’historique",
+  "recentlyViewedEmpty": "Les destinations que vous ouvrez apparaîtront ici."
 }

@@ -278,5 +278,8 @@
   "visitNotesDeleted": "Note deleted",
   "visitNotesSaveFailed": "The note could not be saved. Please try again.",
   "visitNotesListEmpty": "No visit notes yet. Open a destination and add your first note.",
-  "visitNotesPrivacy": "Notes stay on this device only and are never uploaded."
+  "visitNotesPrivacy": "Notes stay on this device only and are never uploaded.",
+  "recentlyViewedTitle": "Recently viewed",
+  "recentlyViewedClear": "Clear history",
+  "recentlyViewedEmpty": "Destinations you open will appear here."
 }

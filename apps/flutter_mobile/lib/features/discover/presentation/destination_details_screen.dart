@@ -6,6 +6,7 @@ import '../../experience/data/bundled_content_pack_repository.dart';
 import '../../quiz/data/local_quiz_repository.dart';
 import '../../quiz/presentation/quiz_progress_controller.dart';
 import '../../quiz/presentation/quiz_screen.dart';
+import '../../recently_viewed/presentation/recently_viewed_controller.dart';
 import '../../visit_notes/presentation/visit_notes_controller.dart';
 import '../../visit_notes/presentation/visit_notes_widgets.dart';
 import '../domain/destination.dart';
@@ -55,7 +56,9 @@ class DestinationDetailsScreen extends StatelessWidget {
     final bestScore = quizProgress?.bestScore(destination.id);
     final visitNotes = VisitNotesScope.maybeOf(context);
     final isSaved = saved?.contains(destination.id) ?? false;
-    return Scaffold(
+    return RecordRecentVisit(
+      destinationId: destination.id,
+      child: Scaffold(
       body: CustomScrollView(
         slivers: [
           SliverAppBar.large(
@@ -233,6 +236,7 @@ class DestinationDetailsScreen extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

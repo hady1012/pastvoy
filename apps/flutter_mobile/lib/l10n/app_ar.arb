@@ -192,5 +192,8 @@
   "visitNotesDeleted": "تم حذف الملاحظة",
   "visitNotesSaveFailed": "تعذّر حفظ الملاحظة. حاول مرة أخرى.",
   "visitNotesListEmpty": "لا توجد ملاحظات زيارة بعد. افتح وجهة وأضف ملاحظتك الأولى.",
-  "visitNotesPrivacy": "تبقى الملاحظات على هذا الجهاز فقط ولا يتم رفعها أبدًا."
+  "visitNotesPrivacy": "تبقى الملاحظات على هذا الجهاز فقط ولا يتم رفعها أبدًا.",
+  "recentlyViewedTitle": "شوهدت مؤخرًا",
+  "recentlyViewedClear": "مسح السجل",
+  "recentlyViewedEmpty": "ستظهر هنا الوجهات التي تفتحها."
 }
