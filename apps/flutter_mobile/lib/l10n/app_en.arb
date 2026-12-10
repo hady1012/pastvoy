@@ -251,5 +251,17 @@
   "@quizBestScore": {"description": "Best stored quiz score.", "placeholders": {"score": {"type": "int"}, "total": {"type": "int"}}},
   "quizTryAgain": "Try again",
   "quizBackToDestination": "Back to destination",
-  "quizDisclosure": "Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim."
+  "quizDisclosure": "Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim.",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingGetStarted": "Get started",
+  "onboardingDiscoverTitle": "Discover historical places",
+  "onboardingDiscoverBody": "Browse curated destinations, search by name and filter by category or country. No account is needed.",
+  "onboardingTakeMeBackTitle": "Take Me Back",
+  "onboardingTakeMeBackBody": "Step into an interactive 360° scene, listen to narration and follow captions and a transcript.",
+  "onboardingRememberTitle": "Learn, save and remember",
+  "onboardingRememberBody": "Save places, test yourself with a quiz and keep personal visit notes. Everything works offline.",
+  "onboardingPageIndicator": "Page {current} of {total}",
+  "@onboardingPageIndicator": {"description": "Onboarding page indicator for screen readers.", "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "settingsShowIntro": "Show introduction again"
 }

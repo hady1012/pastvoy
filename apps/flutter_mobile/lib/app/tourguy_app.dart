@@ -11,6 +11,8 @@ import '../features/discover/data/saved_destinations_store.dart';
 import '../features/discover/presentation/saved_destinations_controller.dart';
 import '../features/experience/data/bundled_content_pack_repository.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/onboarding/presentation/onboarding_controller.dart';
+import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/quiz/presentation/quiz_progress_controller.dart';
 import '../features/settings/presentation/settings_controller.dart';
 import '../l10n/app_localizations.dart';
@@ -21,6 +23,7 @@ class TourGuyApp extends StatefulWidget {
     this.localeController,
     this.savedDestinationsStore,
     this.preferences,
+    this.enableOnboarding = false,
     super.key,
   });
 
@@ -33,6 +36,9 @@ class TourGuyApp extends StatefulWidget {
   /// original Course MVP widget tests unchanged.
   final KeyValueStore? preferences;
 
+  /// Shows the first-launch introduction. Requires [preferences].
+  final bool enableOnboarding;
+
   @override
   State<TourGuyApp> createState() => _TourGuyAppState();
 }
@@ -43,6 +49,7 @@ class _TourGuyAppState extends State<TourGuyApp> {
   SavedDestinationsController? _savedDestinations;
   SettingsController? _settings;
   QuizProgressController? _quizProgress;
+  OnboardingController? _onboarding;
 
   @override
   void initState() {
@@ -59,6 +66,10 @@ class _TourGuyAppState extends State<TourGuyApp> {
       unawaited(_settings!.load());
       _quizProgress = QuizProgressController(preferences);
       unawaited(_quizProgress!.load());
+      if (widget.enableOnboarding) {
+        _onboarding = OnboardingController(preferences);
+        unawaited(_onboarding!.load());
+      }
     }
     _ownsController = widget.localeController == null;
     _localeController =
@@ -71,8 +82,23 @@ class _TourGuyAppState extends State<TourGuyApp> {
     _savedDestinations?.dispose();
     _settings?.dispose();
     _quizProgress?.dispose();
+    _onboarding?.dispose();
     if (_ownsController) _localeController.dispose();
     super.dispose();
+  }
+
+  Widget _home() {
+    final home = HomeScreen(
+      repository: LocalDestinationRepository.instance,
+      validatedPack: widget.validatedPack,
+    );
+    final onboarding = _onboarding;
+    if (onboarding == null) return home;
+    return OnboardingGate(
+      controller: onboarding,
+      home: home,
+      introduction: OnboardingScreen(onFinished: onboarding.complete),
+    );
   }
 
   @override
@@ -102,10 +128,7 @@ class _TourGuyAppState extends State<TourGuyApp> {
               child: content,
             );
           },
-          home: HomeScreen(
-            repository: LocalDestinationRepository.instance,
-            validatedPack: widget.validatedPack,
-          ),
+          home: _home(),
         ),
       ),
     );

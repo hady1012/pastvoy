@@ -20,6 +20,7 @@ Future<void> main() async {
       localeController: localeController,
       savedDestinationsStore: PreferencesSavedDestinationsStore(),
       preferences: PreferencesKeyValueStore(),
+      enableOnboarding: true,
     ),
   );
 }

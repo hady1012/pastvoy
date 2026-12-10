@@ -1117,6 +1117,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim.'**
   String get quizDisclosure;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover historical places'**
+  String get onboardingDiscoverTitle;
+
+  /// No description provided for @onboardingDiscoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse curated destinations, search by name and filter by category or country. No account is needed.'**
+  String get onboardingDiscoverBody;
+
+  /// No description provided for @onboardingTakeMeBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Me Back'**
+  String get onboardingTakeMeBackTitle;
+
+  /// No description provided for @onboardingTakeMeBackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Step into an interactive 360° scene, listen to narration and follow captions and a transcript.'**
+  String get onboardingTakeMeBackBody;
+
+  /// No description provided for @onboardingRememberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn, save and remember'**
+  String get onboardingRememberTitle;
+
+  /// No description provided for @onboardingRememberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save places, test yourself with a quiz and keep personal visit notes. Everything works offline.'**
+  String get onboardingRememberBody;
+
+  /// Onboarding page indicator for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String onboardingPageIndicator(int current, int total);
+
+  /// No description provided for @settingsShowIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Show introduction again'**
+  String get settingsShowIntro;
 }
 
 class _AppLocalizationsDelegate

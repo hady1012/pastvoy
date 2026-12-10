@@ -167,5 +167,16 @@
   "quizBestScore": "השיא שלכם: {score} מתוך {total}",
   "quizTryAgain": "לנסות שוב",
   "quizBackToDestination": "חזרה ליעד",
-  "quizDisclosure": "השאלות מוצגות באנגלית ומבוססות על עובדות כלליות ומתועדות היטב. הן כלי לימוד ואינן טענה היסטורית שעברה סקירה."
+  "quizDisclosure": "השאלות מוצגות באנגלית ומבוססות על עובדות כלליות ומתועדות היטב. הן כלי לימוד ואינן טענה היסטורית שעברה סקירה.",
+  "onboardingSkip": "דילוג",
+  "onboardingNext": "הבא",
+  "onboardingGetStarted": "בואו נתחיל",
+  "onboardingDiscoverTitle": "גלו אתרים היסטוריים",
+  "onboardingDiscoverBody": "עיינו ביעדים שנבחרו בקפידה, חפשו לפי שם וסננו לפי קטגוריה או מדינה. אין צורך בחשבון.",
+  "onboardingTakeMeBackTitle": "קחו אותי אחורה",
+  "onboardingTakeMeBackBody": "היכנסו לסצנה אינטראקטיבית של 360°, האזינו לקריינות ועקבו אחרי כתוביות ותמליל.",
+  "onboardingRememberTitle": "ללמוד, לשמור ולזכור",
+  "onboardingRememberBody": "שמרו מקומות, בחנו את עצמכם בחידון ונהלו הערות ביקור אישיות. הכול עובד ללא חיבור לאינטרנט.",
+  "onboardingPageIndicator": "עמוד {current} מתוך {total}",
+  "settingsShowIntro": "הצגת המבוא מחדש"
 }

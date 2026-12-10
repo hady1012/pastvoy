@@ -625,4 +625,42 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get quizDisclosure =>
       'Les questions sont en anglais et reposent sur des faits généraux largement documentés. C’est une aide à l’apprentissage, pas une affirmation historique validée.';
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingGetStarted => 'Commencer';
+
+  @override
+  String get onboardingDiscoverTitle => 'Découvrez des lieux historiques';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'Parcourez des destinations sélectionnées, cherchez par nom et filtrez par catégorie ou par pays. Aucun compte n’est nécessaire.';
+
+  @override
+  String get onboardingTakeMeBackTitle => 'Remontez le temps';
+
+  @override
+  String get onboardingTakeMeBackBody =>
+      'Entrez dans une scène interactive à 360°, écoutez la narration et suivez les sous-titres et la transcription.';
+
+  @override
+  String get onboardingRememberTitle => 'Apprendre, enregistrer, se souvenir';
+
+  @override
+  String get onboardingRememberBody =>
+      'Enregistrez des lieux, testez-vous avec un quiz et gardez des notes de visite personnelles. Tout fonctionne hors ligne.';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'Page $current sur $total';
+  }
+
+  @override
+  String get settingsShowIntro => 'Revoir l’introduction';
 }

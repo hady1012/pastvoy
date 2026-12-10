@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/localization/app_locale_controller.dart';
 import '../../../core/localization/language_selector.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../onboarding/presentation/onboarding_screen.dart';
 import 'settings_controller.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -112,6 +113,19 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   const Divider(),
                   _SectionHeader(strings.settingsAboutSection),
+                  ListTile(
+                    key: const Key('settings-show-intro'),
+                    leading: const Icon(Icons.slideshow_outlined),
+                    title: Text(strings.settingsShowIntro),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (routeContext) => OnboardingScreen(
+                          onFinished: () => Navigator.of(routeContext).pop(),
+                        ),
+                      ),
+                    ),
+                  ),
                   ListTile(
                     leading: const Icon(Icons.info_outline_rounded),
                     title: Text(strings.appTitle),

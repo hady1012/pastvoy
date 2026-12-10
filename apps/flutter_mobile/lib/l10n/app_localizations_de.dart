@@ -616,4 +616,42 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get quizDisclosure =>
       'Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingGetStarted => 'Get started';
+
+  @override
+  String get onboardingDiscoverTitle => 'Discover historical places';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'Browse curated destinations, search by name and filter by category or country. No account is needed.';
+
+  @override
+  String get onboardingTakeMeBackTitle => 'Take Me Back';
+
+  @override
+  String get onboardingTakeMeBackBody =>
+      'Step into an interactive 360° scene, listen to narration and follow captions and a transcript.';
+
+  @override
+  String get onboardingRememberTitle => 'Learn, save and remember';
+
+  @override
+  String get onboardingRememberBody =>
+      'Save places, test yourself with a quiz and keep personal visit notes. Everything works offline.';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get settingsShowIntro => 'Show introduction again';
 }
