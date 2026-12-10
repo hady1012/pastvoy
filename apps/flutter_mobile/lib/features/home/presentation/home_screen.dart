@@ -12,6 +12,7 @@ import '../../discover/presentation/saved_destinations_screen.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../settings/presentation/settings_screen.dart';
+import 'widgets/your_journey_section.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({required this.repository, this.validatedPack, super.key});
@@ -167,6 +168,15 @@ class HomeScreen extends StatelessWidget {
                 onPressed: () => _openDiscover(context),
                 icon: const Icon(Icons.travel_explore_rounded),
                 label: Text(localizations.discoverHistoricalDestinations),
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 36),
+              child: YourJourneySection(
+                repository: repository,
+                validatedPack: validatedPack,
               ),
             ),
           ),

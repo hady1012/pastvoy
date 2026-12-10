@@ -178,5 +178,19 @@
   "onboardingRememberTitle": "Apprendre, enregistrer, se souvenir",
   "onboardingRememberBody": "Enregistrez des lieux, testez-vous avec un quiz et gardez des notes de visite personnelles. Tout fonctionne hors ligne.",
   "onboardingPageIndicator": "Page {current} sur {total}",
-  "settingsShowIntro": "Revoir l’introduction"
+  "settingsShowIntro": "Revoir l’introduction",
+  "yourJourneyTitle": "Votre parcours",
+  "visitNotesTitle": "Mes notes de visite",
+  "visitNotesOpen": "Mes notes de visite ({count})",
+  "visitNotesEmptyForPlace": "Vous n’avez encore rien écrit sur ce lieu.",
+  "visitNotesAdd": "Ajouter une note",
+  "visitNotesEdit": "Modifier la note",
+  "visitNotesHint": "Qu’avez-vous vu, ressenti ou appris ici ?",
+  "visitNotesSave": "Enregistrer",
+  "visitNotesDelete": "Supprimer la note",
+  "visitNotesSaved": "Note enregistrée",
+  "visitNotesDeleted": "Note supprimée",
+  "visitNotesSaveFailed": "La note n’a pas pu être enregistrée. Veuillez réessayer.",
+  "visitNotesListEmpty": "Aucune note de visite pour l’instant. Ouvrez une destination et ajoutez votre première note.",
+  "visitNotesPrivacy": "Les notes restent uniquement sur cet appareil et ne sont jamais envoyées."
 }

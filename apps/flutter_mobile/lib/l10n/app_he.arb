@@ -178,5 +178,19 @@
   "onboardingRememberTitle": "ללמוד, לשמור ולזכור",
   "onboardingRememberBody": "שמרו מקומות, בחנו את עצמכם בחידון ונהלו הערות ביקור אישיות. הכול עובד ללא חיבור לאינטרנט.",
   "onboardingPageIndicator": "עמוד {current} מתוך {total}",
-  "settingsShowIntro": "הצגת המבוא מחדש"
+  "settingsShowIntro": "הצגת המבוא מחדש",
+  "yourJourneyTitle": "המסע שלכם",
+  "visitNotesTitle": "הערות הביקור שלי",
+  "visitNotesOpen": "הערות הביקור שלי ({count})",
+  "visitNotesEmptyForPlace": "עדיין לא כתבתם דבר על המקום הזה.",
+  "visitNotesAdd": "הוספת הערה",
+  "visitNotesEdit": "עריכת הערה",
+  "visitNotesHint": "מה ראיתם, הרגשתם או למדתם כאן?",
+  "visitNotesSave": "שמירה",
+  "visitNotesDelete": "מחיקת ההערה",
+  "visitNotesSaved": "ההערה נשמרה",
+  "visitNotesDeleted": "ההערה נמחקה",
+  "visitNotesSaveFailed": "לא ניתן היה לשמור את ההערה. נסו שוב.",
+  "visitNotesListEmpty": "עדיין אין הערות ביקור. פתחו יעד והוסיפו את ההערה הראשונה שלכם.",
+  "visitNotesPrivacy": "ההערות נשמרות במכשיר זה בלבד ולעולם אינן מועלות."
 }
