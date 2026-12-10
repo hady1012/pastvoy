@@ -572,4 +572,57 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsSaveFailed =>
       'Ce paramètre n’a pas pu être enregistré. Veuillez réessayer.';
+
+  @override
+  String get quizStart => 'Testez vos connaissances';
+
+  @override
+  String quizTitle(String destination) {
+    return 'Quiz : $destination';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Question $current sur $total';
+  }
+
+  @override
+  String get quizCorrect => 'Bonne réponse !';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'Pas tout à fait. La bonne réponse est : $answer';
+  }
+
+  @override
+  String get quizNext => 'Question suivante';
+
+  @override
+  String get quizSeeResults => 'Voir le résultat';
+
+  @override
+  String get quizResultTitle => 'Quiz terminé';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'Votre score : $score sur $total';
+  }
+
+  @override
+  String get quizNewBest => 'Nouveau record personnel !';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'Votre record : $score sur $total';
+  }
+
+  @override
+  String get quizTryAgain => 'Réessayer';
+
+  @override
+  String get quizBackToDestination => 'Retour à la destination';
+
+  @override
+  String get quizDisclosure =>
+      'Les questions sont en anglais et reposent sur des faits généraux largement documentés. C’est une aide à l’apprentissage, pas une affirmation historique validée.';
 }

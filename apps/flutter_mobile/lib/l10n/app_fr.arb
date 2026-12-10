@@ -153,5 +153,19 @@
   "settingsReduceMotionSubtitle": "Désactiver les animations des pages et des panneaux",
   "settingsAboutSection": "À propos",
   "settingsAboutBody": "MVP du cours, version 1.0.0. Réalisé par Hady Amasha et Reem Abbas pour le cours de développement d’applications mobiles intelligentes.",
-  "settingsSaveFailed": "Ce paramètre n’a pas pu être enregistré. Veuillez réessayer."
+  "settingsSaveFailed": "Ce paramètre n’a pas pu être enregistré. Veuillez réessayer.",
+  "quizStart": "Testez vos connaissances",
+  "quizTitle": "Quiz : {destination}",
+  "quizQuestionProgress": "Question {current} sur {total}",
+  "quizCorrect": "Bonne réponse !",
+  "quizIncorrect": "Pas tout à fait. La bonne réponse est : {answer}",
+  "quizNext": "Question suivante",
+  "quizSeeResults": "Voir le résultat",
+  "quizResultTitle": "Quiz terminé",
+  "quizScore": "Votre score : {score} sur {total}",
+  "quizNewBest": "Nouveau record personnel !",
+  "quizBestScore": "Votre record : {score} sur {total}",
+  "quizTryAgain": "Réessayer",
+  "quizBackToDestination": "Retour à la destination",
+  "quizDisclosure": "Les questions sont en anglais et reposent sur des faits généraux largement documentés. C’est une aide à l’apprentissage, pas une affirmation historique validée."
 }

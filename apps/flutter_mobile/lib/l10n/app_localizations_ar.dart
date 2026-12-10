@@ -567,4 +567,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsSaveFailed => 'تعذّر حفظ هذا الإعداد. حاول مرة أخرى.';
+
+  @override
+  String get quizStart => 'اختبر معلوماتك';
+
+  @override
+  String quizTitle(String destination) {
+    return 'اختبار $destination';
+  }
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'السؤال $current من $total';
+  }
+
+  @override
+  String get quizCorrect => 'إجابة صحيحة!';
+
+  @override
+  String quizIncorrect(String answer) {
+    return 'ليس تمامًا. الإجابة الصحيحة هي: $answer';
+  }
+
+  @override
+  String get quizNext => 'السؤال التالي';
+
+  @override
+  String get quizSeeResults => 'عرض النتيجة';
+
+  @override
+  String get quizResultTitle => 'انتهى الاختبار';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'حصلت على $score من $total';
+  }
+
+  @override
+  String get quizNewBest => 'رقم قياسي شخصي جديد!';
+
+  @override
+  String quizBestScore(int score, int total) {
+    return 'أفضل نتيجة لك: $score من $total';
+  }
+
+  @override
+  String get quizTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get quizBackToDestination => 'العودة إلى الوجهة';
+
+  @override
+  String get quizDisclosure =>
+      'الأسئلة باللغة الإنجليزية وتعتمد على حقائق عامة موثقة على نطاق واسع. إنها وسيلة تعليمية وليست ادعاءً تاريخيًا خضع للمراجعة.';
 }

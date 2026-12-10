@@ -1033,6 +1033,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This setting could not be saved. Please try again.'**
   String get settingsSaveFailed;
+
+  /// No description provided for @quizStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Test your knowledge'**
+  String get quizStart;
+
+  /// Quiz screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'{destination} quiz'**
+  String quizTitle(String destination);
+
+  /// Quiz progress label.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String quizQuestionProgress(int current, int total);
+
+  /// No description provided for @quizCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get quizCorrect;
+
+  /// Feedback after a wrong quiz answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. The correct answer is: {answer}'**
+  String quizIncorrect(String answer);
+
+  /// No description provided for @quizNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get quizNext;
+
+  /// No description provided for @quizSeeResults.
+  ///
+  /// In en, this message translates to:
+  /// **'See results'**
+  String get quizSeeResults;
+
+  /// No description provided for @quizResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz complete'**
+  String get quizResultTitle;
+
+  /// Final quiz score.
+  ///
+  /// In en, this message translates to:
+  /// **'You scored {score} out of {total}'**
+  String quizScore(int score, int total);
+
+  /// No description provided for @quizNewBest.
+  ///
+  /// In en, this message translates to:
+  /// **'New personal best!'**
+  String get quizNewBest;
+
+  /// Best stored quiz score.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best: {score} out of {total}'**
+  String quizBestScore(int score, int total);
+
+  /// No description provided for @quizTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get quizTryAgain;
+
+  /// No description provided for @quizBackToDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to destination'**
+  String get quizBackToDestination;
+
+  /// No description provided for @quizDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim.'**
+  String get quizDisclosure;
 }
 
 class _AppLocalizationsDelegate

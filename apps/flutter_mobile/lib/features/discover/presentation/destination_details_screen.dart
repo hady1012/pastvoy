@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../experience/presentation/take_me_back_screen.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
+import '../../quiz/data/local_quiz_repository.dart';
+import '../../quiz/presentation/quiz_progress_controller.dart';
+import '../../quiz/presentation/quiz_screen.dart';
 import '../domain/destination.dart';
 import 'saved_destinations_controller.dart';
 import 'widgets/destination_artwork.dart';
@@ -29,10 +32,25 @@ class DestinationDetailsScreen extends StatelessWidget {
     );
   }
 
+  void _openQuiz(BuildContext context, QuizProgressController progress) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => QuizScreen(
+          destination: destination,
+          questions: LocalQuizRepository.instance.questionsFor(destination.id),
+          progress: progress,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
     final saved = SavedDestinationsScope.maybeOf(context);
+    final quizProgress = QuizProgressScope.maybeOf(context);
+    final hasQuiz = LocalQuizRepository.instance.hasQuiz(destination.id);
+    final bestScore = quizProgress?.bestScore(destination.id);
     final isSaved = saved?.contains(destination.id) ?? false;
     return Scaffold(
       body: CustomScrollView(
@@ -172,6 +190,31 @@ class DestinationDetailsScreen extends StatelessWidget {
                           label: Text(localizations.takeMeBack),
                         ),
                       ),
+                      if (quizProgress != null && hasQuiz) ...[
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            key: const Key('open-quiz'),
+                            onPressed: () => _openQuiz(context, quizProgress),
+                            icon: const Icon(Icons.quiz_outlined),
+                            label: Text(localizations.quizStart),
+                          ),
+                        ),
+                        if (bestScore != null) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            localizations.quizBestScore(
+                              bestScore,
+                              LocalQuizRepository.instance
+                                  .questionsFor(destination.id)
+                                  .length,
+                            ),
+                            key: const Key('quiz-best-on-details'),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ],
                     ],
                   ),
                 ),

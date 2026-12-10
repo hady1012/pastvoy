@@ -11,6 +11,7 @@ import '../features/discover/data/saved_destinations_store.dart';
 import '../features/discover/presentation/saved_destinations_controller.dart';
 import '../features/experience/data/bundled_content_pack_repository.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/quiz/presentation/quiz_progress_controller.dart';
 import '../features/settings/presentation/settings_controller.dart';
 import '../l10n/app_localizations.dart';
 
@@ -41,6 +42,7 @@ class _TourGuyAppState extends State<TourGuyApp> {
   late final bool _ownsController;
   SavedDestinationsController? _savedDestinations;
   SettingsController? _settings;
+  QuizProgressController? _quizProgress;
 
   @override
   void initState() {
@@ -55,6 +57,8 @@ class _TourGuyAppState extends State<TourGuyApp> {
     if (preferences != null) {
       _settings = SettingsController(preferences);
       unawaited(_settings!.load());
+      _quizProgress = QuizProgressController(preferences);
+      unawaited(_quizProgress!.load());
     }
     _ownsController = widget.localeController == null;
     _localeController =
@@ -66,6 +70,7 @@ class _TourGuyAppState extends State<TourGuyApp> {
   void dispose() {
     _savedDestinations?.dispose();
     _settings?.dispose();
+    _quizProgress?.dispose();
     if (_ownsController) _localeController.dispose();
     super.dispose();
   }
@@ -112,6 +117,10 @@ class _TourGuyAppState extends State<TourGuyApp> {
     final settings = _settings;
     if (settings != null) {
       scoped = SettingsScope(controller: settings, child: scoped);
+    }
+    final quizProgress = _quizProgress;
+    if (quizProgress != null) {
+      scoped = QuizProgressScope(controller: quizProgress, child: scoped);
     }
     return scoped;
   }
