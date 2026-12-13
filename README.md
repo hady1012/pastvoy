@@ -26,6 +26,8 @@ Team: **Hady Amasha** and **Reem Abbas**
 | R2 | Personal visit notes (travel journal) | Reem Abbas | [PRD](docs/prd/sprint-01/R2-visit-notes.md) | `lib/features/visit_notes/` |
 | R3 | Recently viewed destinations | Reem Abbas | [PRD](docs/prd/sprint-01/R3-recently-viewed.md) | `lib/features/recently_viewed/` |
 
+Hady implemented the saved destinations, settings and accessibility controls, and historical quiz with controller and widget coverage.
+
 Shared responsibilities: Hady – app architecture, integration, CI. Reem –
 UX flows of the "Your journey" area and onboarding content. The full product
 PRD is in [docs/PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md).
@@ -67,15 +69,18 @@ Android emulator or an Android phone with USB debugging.
 ```bash
 git clone https://github.com/hady1012/pastvoy.git
 cd pastvoy/apps/flutter_mobile
-flutter pub get
+flutter pub get --enforce-lockfile
+flutter gen-l10n
+dart run tool/normalize_arabic_l10n_bidi.dart
+dart format lib/l10n/app_localizations_ar.dart
 flutter run            # pick the emulator or phone
 ```
 
-Run the checks:
+After any localization regeneration, rerun the Arabic normalization and formatting commands above. Then run the checks:
 
 ```bash
-flutter analyze
-flutter test           # unit + widget tests
+flutter analyze --no-pub
+flutter test --no-pub           # unit + widget tests
 ```
 
 The app needs no API keys, `.env` file or internet connection.
