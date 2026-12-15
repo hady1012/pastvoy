@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/lock/app_lock_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/offline_historical_guide_repository.dart';
 import '../domain/historical_guide.dart';
@@ -22,6 +23,7 @@ class AskTourGuyPanel extends StatefulWidget {
 
 class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
   final _controller = TextEditingController();
+  String? _validationError;
   HistoricalGuideAnswer? _answer;
   String? _error;
   bool _expanded = false;
@@ -37,6 +39,7 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
       _controller.clear();
       _answer = null;
       _error = null;
+      _validationError = null;
       _loading = false;
     }
   }
@@ -47,8 +50,33 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
     super.dispose();
   }
 
+  /// Inline form validation: mirrors the repository's own checks so the most
+  /// common mistakes are shown on the field before any request is made. The
+  /// repository still validates everything it receives.
+  String? _validateQuestion(String? value) {
+    final localizations = AppLocalizations.of(context);
+    final question = value?.trim() ?? '';
+    if (question.isEmpty) return localizations.guideEmptyQuestionError;
+    if (question.length > OfflineHistoricalGuideRepository.maxQuestionLength) {
+      return localizations.guideQuestionTooLongError(
+        OfflineHistoricalGuideRepository.maxQuestionLength,
+      );
+    }
+    return null;
+  }
+
   Future<void> _ask([String? suggestedQuestion]) async {
-    if (suggestedQuestion != null) _controller.text = suggestedQuestion;
+    if (suggestedQuestion != null) {
+      _controller.text = suggestedQuestion;
+      setState(() => _validationError = null);
+    } else {
+      final validationError = _validateQuestion(_controller.text);
+      if (validationError != null) {
+        setState(() => _validationError = validationError);
+        return;
+      }
+      if (_validationError != null) setState(() => _validationError = null);
+    }
     final requestGeneration = ++_requestGeneration;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
@@ -150,6 +178,12 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
                 child: TextField(
                   key: const Key('ask-tourguy-input'),
                   controller: _controller,
+                  onChanged: (value) {
+                    // Typing on a soft keyboard sends no pointer events.
+                    AppLockScope.read(context)?.registerActivity();
+                    if (_validationError == null) return;
+                    setState(() => _validationError = _validateQuestion(value));
+                  },
                   enabled: !_loading,
                   maxLength: OfflineHistoricalGuideRepository.maxQuestionLength,
                   minLines: 1,
@@ -159,6 +193,7 @@ class _AskTourGuyPanelState extends State<AskTourGuyPanel> {
                   decoration: InputDecoration(
                     labelText: localizations.guideQuestionLabel,
                     hintText: localizations.guideQuestionHint,
+                    errorText: _validationError,
                     border: const OutlineInputBorder(),
                   ),
                 ),

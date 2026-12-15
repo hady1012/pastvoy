@@ -8,6 +8,7 @@ import '../../discover/presentation/destination_details_screen.dart';
 import '../../discover/presentation/discover_screen.dart';
 import '../../discover/presentation/widgets/destination_card.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
+import '../../settings/presentation/settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({required this.repository, this.validatedPack, super.key});
@@ -42,7 +43,7 @@ class HomeScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
     final textScale = MediaQuery.textScalerOf(context).scale(1);
     final destinationCardExtent =
-        360.0 + ((textScale - 1).clamp(0.0, 1.0) * 120);
+        380.0 + ((textScale - 1).clamp(0.0, 1.5) * 160);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -58,6 +59,7 @@ class HomeScreen extends StatelessWidget {
             ),
             icon: const Icon(Icons.offline_bolt_outlined),
           ),
+          const SettingsButton(),
           const SizedBox(width: 8),
         ],
       ),
@@ -99,6 +101,19 @@ class HomeScreen extends StatelessWidget {
             sliver: SliverLayoutBuilder(
               builder: (context, constraints) {
                 final columns = constraints.crossAxisExtent >= 760 ? 3 : 1;
+                // Phones: one card per row, each as tall as its content, so long
+                // names, RTL text and large accessibility text never overflow.
+                if (columns == 1) {
+                  return SliverList.separated(
+                    itemCount: repository.featured.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 16),
+                    itemBuilder: (context, index) => DestinationCard(
+                      destination: repository.featured[index],
+                      onTap: () =>
+                          _openDetails(context, repository.featured[index]),
+                    ),
+                  );
+                }
                 return SliverGrid.builder(
                   itemCount: repository.featured.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

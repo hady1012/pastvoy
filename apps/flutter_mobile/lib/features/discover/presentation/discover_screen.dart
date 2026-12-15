@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/lock/app_lock_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/local_destination_repository.dart';
 import '../domain/destination.dart';
@@ -63,7 +64,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     final results = _results;
     final textScale = MediaQuery.textScalerOf(context).scale(1);
     final destinationCardExtent =
-        360.0 + ((textScale - 1).clamp(0.0, 1.0) * 120);
+        380.0 + ((textScale - 1).clamp(0.0, 1.5) * 160);
     return Scaffold(
       appBar: AppBar(title: Text(localizations.discoverTitle)),
       body: CustomScrollView(
@@ -85,7 +86,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   TextField(
                     key: const Key('destination-search'),
                     controller: _searchController,
-                    onChanged: (_) => setState(() {}),
+                    onChanged: (_) {
+                      // Typing on a soft keyboard sends no pointer events.
+                      AppLockScope.read(context)?.registerActivity();
+                      setState(() {});
+                    },
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
                       labelText: localizations.searchDestinationsLabel,
@@ -177,6 +182,18 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               sliver: SliverLayoutBuilder(
                 builder: (context, constraints) {
                   final columns = constraints.crossAxisExtent >= 760 ? 2 : 1;
+                  // Phones: one card per row, each as tall as its content, so long
+                  // names, RTL text and large accessibility text never overflow.
+                  if (columns == 1) {
+                    return SliverList.separated(
+                      itemCount: results.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 16),
+                      itemBuilder: (context, index) => DestinationCard(
+                        destination: results[index],
+                        onTap: () => _openDetails(results[index]),
+                      ),
+                    );
+                  }
                   return SliverGrid.builder(
                     itemCount: results.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

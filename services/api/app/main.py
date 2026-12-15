@@ -1,4 +1,9 @@
+import os
+
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+
+from .auth_routes import router as auth_router
 
 from .models import (
     CatalogResponse,
@@ -16,6 +21,22 @@ app = FastAPI(
     description="Read-only Phase 0/M1 catalog. Current content is a synthetic engineering fixture.",
 )
 repository = FixtureCatalogRepository()
+app.include_router(auth_router)
+
+# Browser (Flutter web) clients need CORS. Off unless explicitly enabled.
+# PASTVOY_CORS_ORIGINS: comma-separated exact origins (for example https://pastvoy.example).
+# PASTVOY_DEV_CORS=1: also allow http://localhost:<port> and http://127.0.0.1:<port> for `flutter run -d chrome`.
+_cors_origins = [o.strip() for o in os.environ.get("PASTVOY_CORS_ORIGINS", "").split(",") if o.strip()]
+_dev_cors = os.environ.get("PASTVOY_DEV_CORS") == "1"
+if _cors_origins or _dev_cors:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_cors_origins,
+        allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+" if _dev_cors else None,
+        allow_credentials=False,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
 
 
 @app.get("/health", response_model=HealthResponse, tags=["operations"])

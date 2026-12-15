@@ -11,7 +11,78 @@ abstract final class AppColors {
 }
 
 abstract final class AppTheme {
-  static ThemeData light() {
+  /// With [reducedMotion], route changes appear instantly instead of sliding
+  /// or zooming (the PastVoy Reduce motion setting).
+  static PageTransitionsTheme _transitions(bool reducedMotion) => reducedMotion
+      ? const PageTransitionsTheme(
+          builders: {
+            TargetPlatform.android: _NoMotionPageTransitionsBuilder(),
+            TargetPlatform.iOS: _NoMotionPageTransitionsBuilder(),
+            TargetPlatform.macOS: _NoMotionPageTransitionsBuilder(),
+            TargetPlatform.windows: _NoMotionPageTransitionsBuilder(),
+            TargetPlatform.linux: _NoMotionPageTransitionsBuilder(),
+            TargetPlatform.fuchsia: _NoMotionPageTransitionsBuilder(),
+          },
+        )
+      : const PageTransitionsTheme();
+
+  static ThemeData dark({bool reducedMotion = false}) {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: AppColors.forest,
+      brightness: Brightness.dark,
+    ).copyWith(secondary: AppColors.amber);
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colorScheme,
+      pageTransitionsTheme: _transitions(reducedMotion),
+      textTheme: const TextTheme(
+        displaySmall: TextStyle(
+          fontWeight: FontWeight.w800,
+          letterSpacing: -1.2,
+        ),
+        headlineMedium: TextStyle(
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.6,
+        ),
+        titleLarge: TextStyle(fontWeight: FontWeight.w800),
+        titleMedium: TextStyle(fontWeight: FontWeight.w700),
+        bodyLarge: TextStyle(height: 1.45),
+        bodyMedium: TextStyle(height: 1.45),
+      ),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        color: colorScheme.surfaceContainer,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(24)),
+          side: BorderSide(color: colorScheme.outlineVariant),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colorScheme.surfaceContainerHigh,
+        border: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(18)),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(18)),
+          borderSide: BorderSide(color: colorScheme.outlineVariant),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(48, 54),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          textStyle: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
+    );
+  }
+
+  static ThemeData light({bool reducedMotion = false}) {
     final colorScheme =
         ColorScheme.fromSeed(
           seedColor: AppColors.forest,
@@ -25,6 +96,7 @@ abstract final class AppTheme {
         );
 
     return ThemeData(
+      pageTransitionsTheme: _transitions(reducedMotion),
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.parchment,
@@ -76,4 +148,17 @@ abstract final class AppTheme {
       ),
     );
   }
+}
+
+class _NoMotionPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _NoMotionPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => child;
 }

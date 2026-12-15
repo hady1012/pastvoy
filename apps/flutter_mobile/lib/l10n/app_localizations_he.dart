@@ -41,7 +41,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get discoverHistoricalDestinations => 'גילוי יעדים היסטוריים';
 
   @override
-  String get homeEyebrow => 'בקצב שלך · ללא צורך בכניסה לחשבון';
+  String get homeEyebrow => 'בקצב שלך · עובד גם במצב לא מקוון';
 
   @override
   String get homeTagline => 'חוקרים את העבר. חווים את ההיסטוריה.';
@@ -482,4 +482,173 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'השאלה מכילה תווים שאינם נתמכים.';
+
+  @override
+  String get settingsTitle => 'הגדרות';
+
+  @override
+  String get settingsTooltip => 'פתיחת ההגדרות';
+
+  @override
+  String get settingsLanguageSection => 'שפה';
+
+  @override
+  String get settingsLanguageTile => 'שפת האפליקציה';
+
+  @override
+  String get settingsCaptionsNarrationSection => 'כתוביות והקראה';
+
+  @override
+  String get settingsCaptions => 'הצגת כתוביות';
+
+  @override
+  String get settingsCaptionsDescription =>
+      'הצגת הכתובית הנוכחית מתחת לפקדי ההקראה.';
+
+  @override
+  String get settingsNarrationAutoplay => 'הפעלת ההקראה באופן אוטומטי';
+
+  @override
+  String get settingsNarrationAutoplayDescription =>
+      'ההקראה תתחיל מיד כשהחוויה מסיימת להיטען.';
+
+  @override
+  String get settingsTranscriptDefault => 'פתיחת התמליל המלא כברירת מחדל';
+
+  @override
+  String get settingsTranscriptDefaultDescription =>
+      'הצגת טקסט ההקראה המלא ללא הקשה נוספת.';
+
+  @override
+  String get settingsMotionSection => 'תנועה';
+
+  @override
+  String get settingsReducedMotion => 'הפחתת תנועה';
+
+  @override
+  String get settingsReducedMotionDescription =>
+      'ביטול מעברי מסך ואנימציות דקורטיביות. גם הגדרת המכשיר שלך מכובדת.';
+
+  @override
+  String get settingsAppearanceSection => 'מראה';
+
+  @override
+  String get settingsAppearanceSystem => 'מערכת';
+
+  @override
+  String get settingsAppearanceLight => 'בהיר';
+
+  @override
+  String get settingsAppearanceDark => 'כהה';
+
+  @override
+  String get settingsAccountSection => 'חשבון';
+
+  @override
+  String settingsSignedInAs(String username) {
+    return 'מחובר בתור $username';
+  }
+
+  @override
+  String get settingsLogout => 'התנתקות';
+
+  @override
+  String get settingsSavedLocally => 'ההעדפות נשמרות במכשיר זה.';
+
+  @override
+  String get loginTitle => 'ברוך שובך';
+
+  @override
+  String get loginSubtitle => 'התחבר כדי להמשיך את המסע שלך בהיסטוריה.';
+
+  @override
+  String get loginUsernameLabel => 'שם משתמש';
+
+  @override
+  String get loginPasswordLabel => 'סיסמה';
+
+  @override
+  String get loginUsernameRequired => 'הזן את שם המשתמש שלך.';
+
+  @override
+  String get loginPasswordRequired => 'הזן את הסיסמה שלך.';
+
+  @override
+  String get loginShowPassword => 'הצגת הסיסמה';
+
+  @override
+  String get loginHidePassword => 'הסתרת הסיסמה';
+
+  @override
+  String get loginSubmit => 'התחברות';
+
+  @override
+  String get loginSigningIn => 'מתחבר…';
+
+  @override
+  String get loginInvalidCredentials => 'שם המשתמש או הסיסמה שגויים.';
+
+  @override
+  String get loginRateLimited => 'יותר מדי ניסיונות. המתן כמה דקות ונסה שוב.';
+
+  @override
+  String get loginServiceUnavailable =>
+      'לא ניתן להגיע לשירות ההתחברות. בדוק את החיבור ונסה שוב.';
+
+  @override
+  String get loginNotConfigured =>
+      'ההתחברות אינה מוגדרת בגרסה זו. בקש מבעל הפרויקט את הגדרות ההפעלה.';
+
+  @override
+  String get loginDemoModeNotice =>
+      'מצב הדגמה: פרטי ההתחברות נבדקים במכשיר זה. זו אינה בקרת גישה מאובטחת.';
+
+  @override
+  String get loginDevelopmentServerNotice =>
+      'שרת פיתוח ב־HTTP: פרטי ההתחברות מאומתים בשרת, אך החיבור אינו מוצפן.';
+
+  @override
+  String get loginSecureServerNotice =>
+      'פרטי ההתחברות מאומתים בשרת ההתחברות של PastVoy דרך HTTPS.';
+
+  @override
+  String get loginPrivateAccessNotice =>
+      'הדגמה פרטית. הגישה מוגבלת לבעל הפרויקט.';
+
+  @override
+  String get lockTitle => 'PastVoy נעול';
+
+  @override
+  String get lockUnlock => 'ביטול נעילה';
+
+  @override
+  String get lockPasswordPrompt => 'הזן את הסיסמה שלך כדי לבטל את הנעילה.';
+
+  @override
+  String lockCountdown(int seconds) {
+    return 'ננעל בעוד $seconds שניות. גע במסך כדי להישאר.';
+  }
+
+  @override
+  String get settingsSecuritySection => 'אבטחה';
+
+  @override
+  String get settingsAutoLock => 'נעילה אוטומטית';
+
+  @override
+  String settingsAutoLockDescription(String duration) {
+    return 'נעילת PastVoy לאחר זמן זה ללא פעילות. כעת: $duration.';
+  }
+
+  @override
+  String get autoLock10Seconds => '10 שניות';
+
+  @override
+  String get autoLock30Seconds => '30 שניות';
+
+  @override
+  String get autoLock1Minute => 'דקה אחת';
+
+  @override
+  String get autoLock5Minutes => '5 דקות';
 }

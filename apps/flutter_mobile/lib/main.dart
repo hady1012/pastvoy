@@ -1,17 +1,28 @@
 import 'package:flutter/material.dart';
 
 import 'app/tourguy_app.dart';
+import 'core/auth/auth_controller.dart';
+import 'core/auth/auth_service.dart';
 import 'core/localization/app_locale_controller.dart';
 import 'core/performance/performance_trace.dart';
+import 'core/settings/app_settings.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final startup = PerformanceTrace.startSpan('application_startup');
   PerformanceTrace.installFrameTimingObserver();
   final localeController = AppLocaleController();
-  await localeController.load();
+  final settingsController = AppSettingsController();
+  await Future.wait([localeController.load(), settingsController.load()]);
+  final authController = AuthController(service: createConfiguredAuthService());
   WidgetsBinding.instance.addPostFrameCallback((_) {
     startup.finish(fields: const {'milestone': 'first_application_frame'});
   });
-  runApp(TourGuyApp(localeController: localeController));
+  runApp(
+    TourGuyApp(
+      localeController: localeController,
+      settingsController: settingsController,
+      authController: authController,
+    ),
+  );
 }

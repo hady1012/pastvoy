@@ -42,7 +42,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Discover historical destinations';
 
   @override
-  String get homeEyebrow => 'EXPLORE AT YOUR PACE · NO SIGN-IN';
+  String get homeEyebrow => 'EXPLORE AT YOUR PACE · WORKS OFFLINE';
 
   @override
   String get homeTagline => 'Explore the Past. Experience History.';
@@ -489,4 +489,176 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideUnsupportedCharactersError =>
       'The question contains unsupported characters.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsTooltip => 'Open settings';
+
+  @override
+  String get settingsLanguageSection => 'Language';
+
+  @override
+  String get settingsLanguageTile => 'App language';
+
+  @override
+  String get settingsCaptionsNarrationSection => 'Captions and narration';
+
+  @override
+  String get settingsCaptions => 'Show captions';
+
+  @override
+  String get settingsCaptionsDescription =>
+      'Display the current caption under the narration controls.';
+
+  @override
+  String get settingsNarrationAutoplay => 'Start narration automatically';
+
+  @override
+  String get settingsNarrationAutoplayDescription =>
+      'Play the narration as soon as an experience finishes loading.';
+
+  @override
+  String get settingsTranscriptDefault => 'Open the full transcript by default';
+
+  @override
+  String get settingsTranscriptDefaultDescription =>
+      'Show the complete narration text without an extra tap.';
+
+  @override
+  String get settingsMotionSection => 'Motion';
+
+  @override
+  String get settingsReducedMotion => 'Reduce motion';
+
+  @override
+  String get settingsReducedMotionDescription =>
+      'Turn off screen transitions and decorative animation. Your device setting is also respected.';
+
+  @override
+  String get settingsAppearanceSection => 'Appearance';
+
+  @override
+  String get settingsAppearanceSystem => 'System';
+
+  @override
+  String get settingsAppearanceLight => 'Light';
+
+  @override
+  String get settingsAppearanceDark => 'Dark';
+
+  @override
+  String get settingsAccountSection => 'Account';
+
+  @override
+  String settingsSignedInAs(String username) {
+    return 'Signed in as $username';
+  }
+
+  @override
+  String get settingsLogout => 'Log out';
+
+  @override
+  String get settingsSavedLocally => 'Preferences are saved on this device.';
+
+  @override
+  String get loginTitle => 'Welcome back';
+
+  @override
+  String get loginSubtitle =>
+      'Sign in to continue your journey through history.';
+
+  @override
+  String get loginUsernameLabel => 'Username';
+
+  @override
+  String get loginPasswordLabel => 'Password';
+
+  @override
+  String get loginUsernameRequired => 'Enter your username.';
+
+  @override
+  String get loginPasswordRequired => 'Enter your password.';
+
+  @override
+  String get loginShowPassword => 'Show password';
+
+  @override
+  String get loginHidePassword => 'Hide password';
+
+  @override
+  String get loginSubmit => 'Sign in';
+
+  @override
+  String get loginSigningIn => 'Signing in…';
+
+  @override
+  String get loginInvalidCredentials =>
+      'The username or password is incorrect.';
+
+  @override
+  String get loginRateLimited =>
+      'Too many attempts. Wait a few minutes and try again.';
+
+  @override
+  String get loginServiceUnavailable =>
+      'The sign-in service could not be reached. Check your connection and try again.';
+
+  @override
+  String get loginNotConfigured =>
+      'Sign-in is not configured for this build. Ask the project owner for the launch settings.';
+
+  @override
+  String get loginDemoModeNotice =>
+      'Demonstration mode: credentials are checked on this device. This is not secure access control.';
+
+  @override
+  String get loginDevelopmentServerNotice =>
+      'Development server over HTTP: credentials are verified by the server, but the connection is not encrypted.';
+
+  @override
+  String get loginSecureServerNotice =>
+      'Credentials are verified by the PastVoy sign-in server over HTTPS.';
+
+  @override
+  String get loginPrivateAccessNotice =>
+      'Private demonstration. Access is limited to the project owner.';
+
+  @override
+  String get lockTitle => 'PastVoy Locked';
+
+  @override
+  String get lockUnlock => 'Unlock';
+
+  @override
+  String get lockPasswordPrompt => 'Enter your password to unlock.';
+
+  @override
+  String lockCountdown(int seconds) {
+    return 'Locking in $seconds s. Touch the screen to stay.';
+  }
+
+  @override
+  String get settingsSecuritySection => 'Security';
+
+  @override
+  String get settingsAutoLock => 'Auto-lock';
+
+  @override
+  String settingsAutoLockDescription(String duration) {
+    return 'Lock PastVoy after this much inactivity. Current: $duration.';
+  }
+
+  @override
+  String get autoLock10Seconds => '10 seconds';
+
+  @override
+  String get autoLock30Seconds => '30 seconds';
+
+  @override
+  String get autoLock1Minute => '1 minute';
+
+  @override
+  String get autoLock5Minutes => '5 minutes';
 }
