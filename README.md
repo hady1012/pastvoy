@@ -85,6 +85,22 @@ flutter test --no-pub           # unit + widget tests
 
 The app needs no API keys, `.env` file or internet connection.
 
+### Signing in (for grading)
+
+The app opens with a sign-in screen. With the plain `flutter run` above, use
+the course account:
+
+| Username | Password |
+|---|---|
+| `Hady` | `1234` |
+
+This account is a labelled demonstration for the course, not real access
+control: only a PBKDF2 hash of the password is in the code, and it is checked
+on the device. The owner's private build (`--dart-define=PASTVOY_AUTH_URL=…`
+or `PASTVOY_DEMO_CREDENTIAL_HASH=…`, see
+[docs/PASTVOY_AUTHENTICATION.md](docs/PASTVOY_AUTHENTICATION.md)) replaces the
+course account automatically.
+
 ## Project structure
 
 ```

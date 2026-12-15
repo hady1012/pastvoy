@@ -16,7 +16,9 @@ Future<void> main() async {
   final localeController = AppLocaleController();
   final settingsController = AppSettingsController();
   await Future.wait([localeController.load(), settingsController.load()]);
-  final authController = AuthController(service: createConfiguredAuthService());
+  final authController = AuthController(
+    service: createConfiguredAuthService(courseDemoFallback: true),
+  );
   WidgetsBinding.instance.addPostFrameCallback((_) {
     startup.finish(fields: const {'milestone': 'first_application_frame'});
   });

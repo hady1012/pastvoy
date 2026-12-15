@@ -71,21 +71,41 @@ abstract interface class AuthService {
   Future<void> signOut(AuthSession session);
 }
 
+/// Course account so the lecturer can run and grade the app with a plain
+/// `flutter run`. Username `Hady`, password `1234` (documented in README).
+/// NOT a secret and NOT real access control: only a PBKDF2 hash of the
+/// password is in the code, but anyone with the build can sign in.
+const courseDemoUsername = 'Hady';
+const courseDemoCredentialHash =
+    r'pbkdf2-sha256$60000$1PgLTSezalY0lZcPcMRxVg$'
+    r'emNw8uKGmpNHX71QWAt68nadYpsi3XuIS8nv-qT2Mp8';
+
 /// Picks the sign-in mode from `--dart-define` values. Neither value is a
 /// password:
 /// - PASTVOY_AUTH_URL: base URL of the sign-in server (services/api).
 /// - PASTVOY_DEMO_CREDENTIAL_HASH: PBKDF2 hash for the non-secure demo mode.
+///
+/// When neither is set and [courseDemoFallback] is true, the course account
+/// ([courseDemoUsername] / password `1234`) is used instead of refusing every
+/// sign-in, so a grader can open the app without private configuration.
 AuthService createConfiguredAuthService({
   String serverUrl = const String.fromEnvironment('PASTVOY_AUTH_URL'),
   String demoCredentialHash = const String.fromEnvironment(
     'PASTVOY_DEMO_CREDENTIAL_HASH',
   ),
+  bool courseDemoFallback = false,
   AuthTransport? transport,
 }) {
   final server = ServerAuthService.tryCreate(serverUrl, transport: transport);
   if (server != null) return server;
   final hash = PasswordHash.tryParse(demoCredentialHash);
   if (hash != null) return DemoAuthService(hash);
+  if (courseDemoFallback) {
+    return DemoAuthService(
+      PasswordHash.tryParse(courseDemoCredentialHash)!,
+      username: courseDemoUsername,
+    );
+  }
   return const UnconfiguredAuthService();
 }
 
@@ -192,10 +212,16 @@ class ServerAuthService implements AuthService {
 /// checked on the device, so anyone holding the build can attack it offline.
 /// It exists only so the UI can be demonstrated without the server.
 class DemoAuthService implements AuthService {
-  DemoAuthService(this._hash, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now;
+  DemoAuthService(
+    this._hash, {
+    DateTime Function()? clock,
+    this.username = pastVoyAuthorizedUsername,
+  }) : _clock = clock ?? DateTime.now;
 
   final PasswordHash _hash;
+
+  /// The single username this demo service accepts.
+  final String username;
   final DateTime Function() _clock;
   final List<DateTime> _failures = [];
 
@@ -215,14 +241,14 @@ class DemoAuthService implements AuthService {
     final passwordOk = await compute(_matches, (_hash, password));
     final usernameOk = constantTimeEquals(
       utf8.encode(username),
-      utf8.encode(pastVoyAuthorizedUsername),
+      utf8.encode(this.username),
     );
     if (!(usernameOk && passwordOk)) {
       _failures.add(now);
       throw const AuthException(AuthFailure.invalidCredentials);
     }
     _failures.clear();
-    return AuthSession(username: pastVoyAuthorizedUsername, mode: mode);
+    return AuthSession(username: this.username, mode: mode);
   }
 
   @override

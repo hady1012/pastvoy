@@ -114,6 +114,38 @@ void main() {
       );
     });
 
+    test(
+      'course fallback accepts only Hady / 1234 when nothing is set',
+      () async {
+        final service = createConfiguredAuthService(
+          serverUrl: '',
+          demoCredentialHash: '',
+          courseDemoFallback: true,
+        );
+        expect(service.mode, AuthMode.demonstration);
+        final session = await service.signIn(courseDemoUsername, '1234');
+        expect(session.username, 'Hady');
+        await expectLater(
+          service.signIn('Hady', '12345'),
+          throwsA(isA<AuthException>()),
+        );
+        await expectLater(
+          service.signIn('hady', '1234'),
+          throwsA(isA<AuthException>()),
+        );
+      },
+    );
+
+    test('private configuration wins over the course fallback', () {
+      final service = createConfiguredAuthService(
+        serverUrl: '',
+        demoCredentialHash: _testHash('private'),
+        courseDemoFallback: true,
+      );
+      expect(service, isA<DemoAuthService>());
+      expect((service as DemoAuthService).username, pastVoyAuthorizedUsername);
+    });
+
     test('a demo hash enables the labelled demonstration mode', () {
       expect(
         createConfiguredAuthService(demoCredentialHash: _testHash('x')).mode,
