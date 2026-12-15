@@ -1,0 +1,244 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../../../l10n/app_localizations.dart';
+import '../../discover/domain/destination.dart';
+import '../domain/quiz.dart';
+import 'quiz_progress_controller.dart';
+
+class QuizScreen extends StatefulWidget {
+  const QuizScreen({
+    required this.destination,
+    required this.questions,
+    this.progress,
+    super.key,
+  });
+
+  final Destination destination;
+  final List<QuizQuestion> questions;
+  final QuizProgressController? progress;
+
+  @override
+  State<QuizScreen> createState() => _QuizScreenState();
+}
+
+class _QuizScreenState extends State<QuizScreen> {
+  late final QuizSession _session = QuizSession(widget.questions);
+  bool _newBest = false;
+
+  void _answer(int option) {
+    setState(() => _session.answer(option));
+  }
+
+  Future<void> _next() async {
+    setState(_session.next);
+    if (!_session.finished) return;
+    final progress = widget.progress;
+    if (progress == null) return;
+    final newBest = await progress.recordScore(
+      widget.destination.id,
+      _session.score,
+    );
+    if (mounted) setState(() => _newBest = newBest);
+  }
+
+  void _restart() {
+    setState(() {
+      _session.restart();
+      _newBest = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(strings.quizTitle(widget.destination.name))),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: _session.finished
+                  ? _buildResult(context, strings)
+                  : _buildQuestion(context, strings),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _buildQuestion(BuildContext context, AppLocalizations strings) {
+    final theme = Theme.of(context);
+    final question = _session.current;
+    return [
+      Text(
+        strings.quizQuestionProgress(_session.index + 1, _session.total),
+        key: const Key('quiz-progress'),
+        style: theme.textTheme.labelLarge,
+      ),
+      const SizedBox(height: 8),
+      LinearProgressIndicator(
+        value: (_session.index + (_session.answered ? 1 : 0)) / _session.total,
+      ),
+      const SizedBox(height: 20),
+      Text(question.prompt, style: theme.textTheme.headlineSmall),
+      const SizedBox(height: 16),
+      for (var i = 0; i < question.options.length; i++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: _OptionButton(
+            key: Key('quiz-option-$i'),
+            label: question.options[i],
+            state: _optionState(i),
+            onPressed: _session.answered ? null : () => _answer(i),
+          ),
+        ),
+      if (_session.answered) ...[
+        const SizedBox(height: 8),
+        Card(
+          key: const Key('quiz-feedback'),
+          color: _session.answeredCorrectly
+              ? theme.colorScheme.secondaryContainer
+              : theme.colorScheme.errorContainer,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _session.answeredCorrectly
+                      ? strings.quizCorrect
+                      : strings.quizIncorrect(
+                          question.options[question.correctIndex],
+                        ),
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(question.explanation),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        FilledButton(
+          key: const Key('quiz-next'),
+          onPressed: () => unawaited(_next()),
+          child: Text(
+            _session.isLastQuestion ? strings.quizSeeResults : strings.quizNext,
+          ),
+        ),
+      ],
+      const SizedBox(height: 24),
+      Text(strings.quizDisclosure, style: theme.textTheme.bodySmall),
+    ];
+  }
+
+  _OptionState _optionState(int index) {
+    if (!_session.answered) return _OptionState.idle;
+    if (index == _session.current.correctIndex) return _OptionState.correct;
+    if (index == _session.selected) return _OptionState.wrong;
+    return _OptionState.idle;
+  }
+
+  List<Widget> _buildResult(BuildContext context, AppLocalizations strings) {
+    final theme = Theme.of(context);
+    final best = widget.progress?.bestScore(widget.destination.id);
+    return [
+      const SizedBox(height: 24),
+      Icon(
+        _session.score == _session.total
+            ? Icons.emoji_events_rounded
+            : Icons.school_rounded,
+        size: 72,
+        color: theme.colorScheme.primary,
+      ),
+      const SizedBox(height: 16),
+      Text(
+        strings.quizResultTitle,
+        style: theme.textTheme.headlineMedium,
+        textAlign: TextAlign.center,
+      ),
+      const SizedBox(height: 8),
+      Text(
+        strings.quizScore(_session.score, _session.total),
+        key: const Key('quiz-score'),
+        style: theme.textTheme.titleLarge,
+        textAlign: TextAlign.center,
+      ),
+      if (_newBest) ...[
+        const SizedBox(height: 8),
+        Text(
+          strings.quizNewBest,
+          key: const Key('quiz-new-best'),
+          textAlign: TextAlign.center,
+        ),
+      ] else if (best != null) ...[
+        const SizedBox(height: 8),
+        Text(
+          strings.quizBestScore(best, _session.total),
+          textAlign: TextAlign.center,
+        ),
+      ],
+      const SizedBox(height: 28),
+      FilledButton.icon(
+        key: const Key('quiz-restart'),
+        onPressed: _restart,
+        icon: const Icon(Icons.replay_rounded),
+        label: Text(strings.quizTryAgain),
+      ),
+      const SizedBox(height: 10),
+      OutlinedButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: Text(strings.quizBackToDestination),
+      ),
+    ];
+  }
+}
+
+enum _OptionState { idle, correct, wrong }
+
+class _OptionButton extends StatelessWidget {
+  const _OptionButton({
+    required this.label,
+    required this.state,
+    required this.onPressed,
+    super.key,
+  });
+
+  final String label;
+  final _OptionState state;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final (Color? background, IconData? icon) = switch (state) {
+      _OptionState.correct => (
+        colors.secondaryContainer,
+        Icons.check_circle_rounded,
+      ),
+      _OptionState.wrong => (colors.errorContainer, Icons.cancel_rounded),
+      _OptionState.idle => (null, null),
+    };
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size.fromHeight(52),
+        alignment: AlignmentDirectional.centerStart,
+        backgroundColor: background,
+        disabledBackgroundColor: background,
+        disabledForegroundColor: colors.onSurface,
+      ),
+      onPressed: onPressed,
+      child: Row(
+        children: [
+          Expanded(child: Text(label)),
+          if (icon != null) Icon(icon),
+        ],
+      ),
+    );
+  }
+}

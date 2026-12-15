@@ -1,7 +1,9 @@
 {
   "@@locale": "en",
   "appTitle": "PastVoy",
-  "@appTitle": {"description": "Product display name."},
+  "@appTitle": {
+    "description": "Product display name."
+  },
   "languageSelectorTooltip": "Choose language",
   "languageSelectorTitle": "Language",
   "systemLanguage": "Use device language",
@@ -11,7 +13,7 @@
   "featuredDestinations": "Featured destinations",
   "viewAll": "View all",
   "discoverHistoricalDestinations": "Discover historical destinations",
-  "homeEyebrow": "EXPLORE AT YOUR PACE · WORKS OFFLINE",
+  "homeEyebrow": "EXPLORE AT YOUR PACE · NO SIGN-IN",
   "homeTagline": "Explore the Past. Experience History.",
   "homeDescription": "Discover places, understand their context, and preview how PastVoy can bring reviewed stories to life.",
   "searchHistoricalDestinationsSemantics": "Search historical destinations",
@@ -35,7 +37,11 @@
   "destinationResultCount": "{count, plural, =0{0 destinations} =1{1 destination} other{{count} destinations}}",
   "@destinationResultCount": {
     "description": "Number of destination search results.",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "noDestinationsFound": "No destinations found",
   "emptyDestinationGuidance": "Try a different search or reset the filters.",
@@ -47,14 +53,22 @@
   "illustratedPlaceholderSemantics": "Illustrated placeholder for {destinationName}",
   "@illustratedPlaceholderSemantics": {
     "description": "Accessible label for non-historical destination artwork.",
-    "placeholders": {"destinationName": {"type": "String"}}
+    "placeholders": {
+      "destinationName": {
+        "type": "String"
+      }
+    }
   },
   "destinationLocation": "{location}, {country}",
   "@destinationLocation": {
     "description": "Destination city or area followed by country.",
     "placeholders": {
-      "location": {"type": "String"},
-      "country": {"type": "String"}
+      "location": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
     }
   },
   "aboutThisProfile": "About this profile",
@@ -69,7 +83,11 @@
   "openedFromDestinationDisclosure": "Opened from {destinationName}, but this engineering fixture does not depict {destinationName} or any real place.",
   "@openedFromDestinationDisclosure": {
     "description": "Disclosure separating a real destination profile from the synthetic fixture.",
-    "placeholders": {"destinationName": {"type": "String"}}
+    "placeholders": {
+      "destinationName": {
+        "type": "String"
+      }
+    }
   },
   "requestedPeriodLoadFailure": "The requested period could not load.",
   "narrationPausedForPeriodLoad": "Narration paused while the next fictional period loads.",
@@ -86,23 +104,41 @@
   "@periodSemantics": {
     "description": "Accessible historical-period selector label.",
     "placeholders": {
-      "periodName": {"type": "String"},
-      "dateLabel": {"type": "String"},
-      "namedEra": {"type": "String"}
+      "periodName": {
+        "type": "String"
+      },
+      "dateLabel": {
+        "type": "String"
+      },
+      "namedEra": {
+        "type": "String"
+      }
     }
   },
   "periodSelectedAnnouncement": "{periodName} selected. Panorama ready.",
   "@periodSelectedAnnouncement": {
-    "placeholders": {"periodName": {"type": "String"}}
+    "placeholders": {
+      "periodName": {
+        "type": "String"
+      }
+    }
   },
   "periodLoadFailedAnnouncement": "Could not load {periodName}. Previous panorama retained.",
   "@periodLoadFailedAnnouncement": {
-    "placeholders": {"periodName": {"type": "String"}}
+    "placeholders": {
+      "periodName": {
+        "type": "String"
+      }
+    }
   },
   "loadingValidatedFictionalPanorama": "Loading validated fictional panorama…",
   "previousPanoramaRetained": "{message} Previous panorama retained.",
   "@previousPanoramaRetained": {
-    "placeholders": {"message": {"type": "String"}}
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
   },
   "retry": "Retry",
   "verifiedEvidence": "Verified evidence",
@@ -112,33 +148,57 @@
   "periodReviewSummary": "{confidence} · {reviewStatus}",
   "@periodReviewSummary": {
     "placeholders": {
-      "confidence": {"type": "String"},
-      "reviewStatus": {"type": "String"}
+      "confidence": {
+        "type": "String"
+      },
+      "reviewStatus": {
+        "type": "String"
+      }
     }
   },
   "validatedProvenance": "Validated provenance",
   "validatedAssetCount": "{count, plural, =1{1 bundled asset passed byte-length and SHA-256 checks.} other{{count} bundled assets passed byte-length and SHA-256 checks.}}",
   "@validatedAssetCount": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "packReviewSummary": "Pack: {packId} · Review status: {reviewStatus}",
   "@packReviewSummary": {
     "placeholders": {
-      "packId": {"type": "String"},
-      "reviewStatus": {"type": "String"}
+      "packId": {
+        "type": "String"
+      },
+      "reviewStatus": {
+        "type": "String"
+      }
     }
   },
   "evidenceConfidenceLabel": "Evidence confidence: {confidence}",
   "@evidenceConfidenceLabel": {
-    "placeholders": {"confidence": {"type": "String"}}
+    "placeholders": {
+      "confidence": {
+        "type": "String"
+      }
+    }
   },
   "licenseLabel": "License: {licenseName}",
   "@licenseLabel": {
-    "placeholders": {"licenseName": {"type": "String"}}
+    "placeholders": {
+      "licenseName": {
+        "type": "String"
+      }
+    }
   },
   "attributionLabel": "Attribution: {attribution}",
   "@attributionLabel": {
-    "placeholders": {"attribution": {"type": "String"}}
+    "placeholders": {
+      "attribution": {
+        "type": "String"
+      }
+    }
   },
   "offlineExperienceDisclosure": "Available offline: panorama, fallback, narration, captions, transcript, and provenance metadata are bundled and integrity-checked before use.",
   "staticPanoramaSemantics": "Static synthetic panorama fallback",
@@ -150,7 +210,11 @@
   "staticFallbackActive": "Static fallback is active. The full synthetic fixture remains visible without motion controls.",
   "panoramaGestureInstructions": "Drag to look around · Pinch or use zoom controls · {zoom}×",
   "@panoramaGestureInstructions": {
-    "placeholders": {"zoom": {"type": "String"}}
+    "placeholders": {
+      "zoom": {
+        "type": "String"
+      }
+    }
   },
   "interactiveImageUnavailable": "Interactive image unavailable",
   "interactiveImageUnavailableGuidance": "Use the accessible transcript and provenance details below.",
@@ -168,13 +232,21 @@
   "narrationPositionValue": "{position} of {duration}",
   "@narrationPositionValue": {
     "placeholders": {
-      "position": {"type": "String"},
-      "duration": {"type": "String"}
+      "position": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
     }
   },
   "currentCaptionSemantics": "Current caption: {caption}",
   "@currentCaptionSemantics": {
-    "placeholders": {"caption": {"type": "String"}}
+    "placeholders": {
+      "caption": {
+        "type": "String"
+      }
+    }
   },
   "pauseNarration": "Pause narration",
   "replayNarration": "Replay narration",
@@ -202,17 +274,155 @@
   "sources": "Sources",
   "sourceMetadataDisclosure": "{locator} · Engineering metadata, not historical evidence",
   "@sourceMetadataDisclosure": {
-    "placeholders": {"locator": {"type": "String"}}
+    "placeholders": {
+      "locator": {
+        "type": "String"
+      }
+    }
   },
   "guideGenericFailure": "The offline guide could not answer right now. No historical claim was generated.",
   "guideEmptyQuestionError": "Enter a question first.",
   "guideQuestionTooLongError": "Keep the question under {maxLength} characters.",
   "@guideQuestionTooLongError": {
-    "placeholders": {"maxLength": {"type": "int"}}
+    "placeholders": {
+      "maxLength": {
+        "type": "int"
+      }
+    }
   },
   "guideUnsupportedCharactersError": "The question contains unsupported characters.",
+  "savedDestinations": "Saved destinations",
+  "saveDestination": "Save destination",
+  "removeSavedDestination": "Remove saved destination",
+  "savedDestinationsEmpty": "No saved destinations yet. Open a destination to save it.",
+  "savedDestinationsOffline": "Already available local content can be opened offline.",
+  "savedDestinationsUnavailable": "Saved destinations could not be loaded.",
+  "savedDestinationWriteFailed": "The change could not be saved. Please try again.",
   "settingsTitle": "Settings",
   "settingsTooltip": "Open settings",
+  "settingsGeneralSection": "General",
+  "settingsLanguage": "App language",
+  "settingsDisplaySection": "Display and accessibility",
+  "settingsTextSize": "Text size",
+  "textSizeStandard": "Standard",
+  "textSizeLarge": "Large",
+  "textSizeExtraLarge": "Extra large",
+  "settingsTextSizePreview": "Preview: Explore the past at a size that is comfortable for you.",
+  "settingsReduceMotion": "Reduce motion",
+  "settingsReduceMotionSubtitle": "Turn off page and panel animations",
+  "settingsAboutSection": "About",
+  "settingsAboutBody": "Course MVP, version 1.0.0. Built by Hady Amasha and Reem Abbas for the Smart Mobile App Development course.",
+  "settingsSaveFailed": "This setting could not be saved. Please try again.",
+  "quizStart": "Test your knowledge",
+  "quizTitle": "{destination} quiz",
+  "@quizTitle": {
+    "description": "Quiz screen title.",
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "quizQuestionProgress": "Question {current} of {total}",
+  "@quizQuestionProgress": {
+    "description": "Quiz progress label.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizCorrect": "Correct!",
+  "quizIncorrect": "Not quite. The correct answer is: {answer}",
+  "@quizIncorrect": {
+    "description": "Feedback after a wrong quiz answer.",
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "quizNext": "Next question",
+  "quizSeeResults": "See results",
+  "quizResultTitle": "Quiz complete",
+  "quizScore": "You scored {score} out of {total}",
+  "@quizScore": {
+    "description": "Final quiz score.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizNewBest": "New personal best!",
+  "quizBestScore": "Your best: {score} out of {total}",
+  "@quizBestScore": {
+    "description": "Best stored quiz score.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizTryAgain": "Try again",
+  "quizBackToDestination": "Back to destination",
+  "quizDisclosure": "Questions are in English and use widely documented general facts. They are a learning aid, not a reviewed historical claim.",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingGetStarted": "Get started",
+  "onboardingDiscoverTitle": "Discover historical places",
+  "onboardingDiscoverBody": "Browse curated destinations, search by name and filter by category or country. No account is needed.",
+  "onboardingTakeMeBackTitle": "Take Me Back",
+  "onboardingTakeMeBackBody": "Step into an interactive 360° scene, listen to narration and follow captions and a transcript.",
+  "onboardingRememberTitle": "Learn, save and remember",
+  "onboardingRememberBody": "Save places, test yourself with a quiz and keep personal visit notes. Everything works offline.",
+  "onboardingPageIndicator": "Page {current} of {total}",
+  "@onboardingPageIndicator": {
+    "description": "Onboarding page indicator for screen readers.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsShowIntro": "Show introduction again",
+  "yourJourneyTitle": "Your journey",
+  "visitNotesTitle": "My visit notes",
+  "visitNotesOpen": "My visit notes ({count})",
+  "@visitNotesOpen": {
+    "description": "Button that opens the list of visit notes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitNotesEmptyForPlace": "You have not written anything about this place yet.",
+  "visitNotesAdd": "Add note",
+  "visitNotesEdit": "Edit note",
+  "visitNotesHint": "What did you see, feel or learn here?",
+  "visitNotesSave": "Save",
+  "visitNotesDelete": "Delete note",
+  "visitNotesSaved": "Note saved",
+  "visitNotesDeleted": "Note deleted",
+  "visitNotesSaveFailed": "The note could not be saved. Please try again.",
+  "visitNotesListEmpty": "No visit notes yet. Open a destination and add your first note.",
+  "visitNotesPrivacy": "Notes stay on this device only and are never uploaded.",
+  "recentlyViewedTitle": "Recently viewed",
+  "recentlyViewedClear": "Clear history",
+  "recentlyViewedEmpty": "Destinations you open will appear here.",
   "settingsLanguageSection": "Language",
   "settingsLanguageTile": "App language",
   "settingsCaptionsNarrationSection": "Captions and narration",
@@ -232,7 +442,11 @@
   "settingsAccountSection": "Account",
   "settingsSignedInAs": "Signed in as {username}",
   "@settingsSignedInAs": {
-    "placeholders": {"username": {"type": "String"}}
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
   },
   "settingsLogout": "Log out",
   "settingsSavedLocally": "Preferences are saved on this device.",
@@ -259,13 +473,21 @@
   "lockPasswordPrompt": "Enter your password to unlock.",
   "lockCountdown": "Locking in {seconds} s. Touch the screen to stay.",
   "@lockCountdown": {
-    "placeholders": {"seconds": {"type": "int"}}
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
   },
   "settingsSecuritySection": "Security",
   "settingsAutoLock": "Auto-lock",
   "settingsAutoLockDescription": "Lock PastVoy after this much inactivity. Current: {duration}.",
   "@settingsAutoLockDescription": {
-    "placeholders": {"duration": {"type": "String"}}
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
   },
   "autoLock10Seconds": "10 seconds",
   "autoLock30Seconds": "30 seconds",

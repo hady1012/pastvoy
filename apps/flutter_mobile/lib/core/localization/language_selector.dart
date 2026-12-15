@@ -24,11 +24,8 @@ class LanguageSelectorButton extends StatelessWidget {
   }
 }
 
-/// Native-script name of a supported language, for lists and summaries.
-String languageDisplayName(Locale locale) =>
-    _LanguageSelectorSheet._names[locale.languageCode] ?? locale.languageCode;
-
-/// Opens the accessible language sheet used by the app bar and Settings.
+/// Opens the shared language bottom sheet. Used by the app bar button and by
+/// the Settings screen so both entry points behave identically.
 Future<void> showLanguageSelector(BuildContext context) async {
   final controller = AppLocaleScope.of(context);
   final selected = await showModalBottomSheet<Locale>(
@@ -40,6 +37,10 @@ Future<void> showLanguageSelector(BuildContext context) async {
   if (!context.mounted || selected == null) return;
   await controller.selectLocale(selected == _systemLocale ? null : selected);
 }
+
+/// Native name of a supported language, e.g. `עברית` for `he`.
+String languageDisplayName(String languageCode) =>
+    _LanguageSelectorSheet._names[languageCode] ?? languageCode;
 
 const _systemLocale = Locale('und');
 

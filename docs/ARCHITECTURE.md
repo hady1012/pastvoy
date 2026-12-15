@@ -227,3 +227,20 @@ OpenAPI is the server/client contract source. Generated clients must be reproduc
 
 Use structured logs without precise coordinates or raw questions. Add crash monitoring only after its privacy configuration and retention are documented. Redis, Kubernetes, microservices, and mandatory identity are explicitly out of scope.
 
+## Academic saved destinations
+
+The approved increment stores ordered destination identifiers via
+`SharedPreferencesAsync` under `saved_destination_ids_v1`. The app owns a single
+controller across Home, Discover, details, and Saved Destinations. It serializes
+writes, deduplicates identifiers, commits state after successful storage, and
+exposes retry after failed reads. The list resolves identifiers against the
+bundled catalog and skips stale identifiers. Existing details and asset
+validation remain in the offline navigation path. The increment has no account,
+backend, synchronization, or external-content download dependency.
+
+The MVP widget journey injects a controlled panorama loader and a fake narration
+controller through the existing experience boundaries. Production still uses
+the bundled loader and its audio plugin. Localized featured cards retain the
+existing responsive column break and size naturally with wrapped content.
+
+AI-assisted implementation. Human review is pending.
