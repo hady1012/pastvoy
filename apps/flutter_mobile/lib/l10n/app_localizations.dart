@@ -1285,6 +1285,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Destinations you open will appear here.'**
   String get recentlyViewedEmpty;
+
+  /// No description provided for @settingsLanguageSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageSection;
+
+  /// No description provided for @settingsLanguageTile.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get settingsLanguageTile;
+
+  /// No description provided for @settingsCaptionsNarrationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Captions and narration'**
+  String get settingsCaptionsNarrationSection;
+
+  /// No description provided for @settingsCaptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Show captions'**
+  String get settingsCaptions;
+
+  /// No description provided for @settingsCaptionsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Display the current caption under the narration controls.'**
+  String get settingsCaptionsDescription;
+
+  /// No description provided for @settingsNarrationAutoplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Start narration automatically'**
+  String get settingsNarrationAutoplay;
+
+  /// No description provided for @settingsNarrationAutoplayDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the narration as soon as an experience finishes loading.'**
+  String get settingsNarrationAutoplayDescription;
+
+  /// No description provided for @settingsTranscriptDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the full transcript by default'**
+  String get settingsTranscriptDefault;
+
+  /// No description provided for @settingsTranscriptDefaultDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the complete narration text without an extra tap.'**
+  String get settingsTranscriptDefaultDescription;
+
+  /// No description provided for @settingsMotionSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get settingsMotionSection;
+
+  /// No description provided for @settingsReducedMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get settingsReducedMotion;
+
+  /// No description provided for @settingsReducedMotionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off screen transitions and decorative animation. Your device setting is also respected.'**
+  String get settingsReducedMotionDescription;
+
+  /// No description provided for @settingsAppearanceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceSection;
+
+  /// No description provided for @settingsAppearanceSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsAppearanceSystem;
+
+  /// No description provided for @settingsAppearanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsAppearanceLight;
+
+  /// No description provided for @settingsAppearanceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsAppearanceDark;
+
+  /// No description provided for @settingsAccountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccountSection;
+
+  /// No description provided for @settingsSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {username}'**
+  String settingsSignedInAs(String username);
+
+  /// No description provided for @settingsLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get settingsLogout;
+
+  /// No description provided for @settingsSavedLocally.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences are saved on this device.'**
+  String get settingsSavedLocally;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue your journey through history.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginUsernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get loginUsernameLabel;
+
+  /// No description provided for @loginPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPasswordLabel;
+
+  /// No description provided for @loginUsernameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your username.'**
+  String get loginUsernameRequired;
+
+  /// No description provided for @loginPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get loginPasswordRequired;
+
+  /// No description provided for @loginShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get loginShowPassword;
+
+  /// No description provided for @loginHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get loginHidePassword;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginSubmit;
+
+  /// No description provided for @loginSigningIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get loginSigningIn;
+
+  /// No description provided for @loginInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'The username or password is incorrect.'**
+  String get loginInvalidCredentials;
+
+  /// No description provided for @loginRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a few minutes and try again.'**
+  String get loginRateLimited;
+
+  /// No description provided for @loginServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in service could not be reached. Check your connection and try again.'**
+  String get loginServiceUnavailable;
+
+  /// No description provided for @loginNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in is not configured for this build. Ask the project owner for the launch settings.'**
+  String get loginNotConfigured;
+
+  /// No description provided for @loginDemoModeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Demonstration mode: credentials are checked on this device. This is not secure access control.'**
+  String get loginDemoModeNotice;
+
+  /// No description provided for @loginDevelopmentServerNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Development server over HTTP: credentials are verified by the server, but the connection is not encrypted.'**
+  String get loginDevelopmentServerNotice;
+
+  /// No description provided for @loginSecureServerNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Credentials are verified by the PastVoy sign-in server over HTTPS.'**
+  String get loginSecureServerNotice;
+
+  /// No description provided for @loginPrivateAccessNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Private demonstration. Access is limited to the project owner.'**
+  String get loginPrivateAccessNotice;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PastVoy Locked'**
+  String get lockTitle;
+
+  /// No description provided for @lockUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get lockUnlock;
+
+  /// No description provided for @lockPasswordPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to unlock.'**
+  String get lockPasswordPrompt;
+
+  /// No description provided for @lockCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Locking in {seconds} s. Touch the screen to stay.'**
+  String lockCountdown(int seconds);
+
+  /// No description provided for @settingsSecuritySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSecuritySection;
+
+  /// No description provided for @settingsAutoLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-lock'**
+  String get settingsAutoLock;
+
+  /// No description provided for @settingsAutoLockDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock PastVoy after this much inactivity. Current: {duration}.'**
+  String settingsAutoLockDescription(String duration);
+
+  /// No description provided for @autoLock10Seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'10 seconds'**
+  String get autoLock10Seconds;
+
+  /// No description provided for @autoLock30Seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'30 seconds'**
+  String get autoLock30Seconds;
+
+  /// No description provided for @autoLock1Minute.
+  ///
+  /// In en, this message translates to:
+  /// **'1 minute'**
+  String get autoLock1Minute;
+
+  /// No description provided for @autoLock5Minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'5 minutes'**
+  String get autoLock5Minutes;
 }
 
 class _AppLocalizationsDelegate

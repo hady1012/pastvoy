@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
+import '../../../../core/lock/app_lock_controller.dart';
+import '../../../../core/settings/app_settings.dart';
 import '../../data/just_audio_narration_controller.dart';
 import '../../domain/caption_cue.dart';
 import '../../domain/narration_playback.dart';
@@ -35,6 +37,8 @@ class _NarrationPanelState extends State<NarrationPanel>
   late NarrationPlaybackSnapshot _snapshot;
   StreamSubscription<NarrationPlaybackSnapshot>? _subscription;
   bool _showTranscript = false;
+  bool _appliedPreferences = false;
+  bool _wasLocked = false;
 
   String get _caption {
     final localizations = AppLocalizations.of(context);
@@ -61,7 +65,32 @@ class _NarrationPanelState extends State<NarrationPanel>
       if (mounted) setState(() => _snapshot = snapshot);
     });
     WidgetsBinding.instance.addObserver(this);
-    unawaited(_controller.initialize(widget.assetPath));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Auto-lock: stop audio when the app locks. Unlocking does not resume it;
+    // the user presses play again.
+    final locked = AppLockScope.isLockedOf(context);
+    if (locked && !_wasLocked && _controller.current.isPlaying) {
+      unawaited(_controller.pause());
+    }
+    _wasLocked = locked;
+    if (_appliedPreferences) return;
+    _appliedPreferences = true;
+    final settings = AppSettingsScope.settingsOf(context);
+    _showTranscript = settings.transcriptByDefault;
+    unawaited(_initialize(autoplay: settings.narrationAutoplay));
+  }
+
+  Future<void> _initialize({required bool autoplay}) async {
+    await _controller.initialize(widget.assetPath);
+    if (!mounted || !autoplay) return;
+    if (_controller.current.processingState == NarrationProcessingState.ready &&
+        !_controller.current.isPlaying) {
+      await _controller.play();
+    }
   }
 
   @override
@@ -182,28 +211,30 @@ class _NarrationPanelState extends State<NarrationPanel>
                   Text(_formatDuration(_snapshot.duration)),
                 ],
               ),
-              const SizedBox(height: 10),
-              Semantics(
-                liveRegion: true,
-                label: localizations.currentCaptionSemantics(_caption),
-                child: Container(
-                  key: const Key('current-caption'),
-                  width: double.infinity,
-                  constraints: const BoxConstraints(minHeight: 72),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.inverseSurface,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Text(
-                    _caption,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onInverseSurface,
-                      fontWeight: FontWeight.w600,
+              if (AppSettingsScope.settingsOf(context).captionsEnabled) ...[
+                const SizedBox(height: 10),
+                Semantics(
+                  liveRegion: true,
+                  label: localizations.currentCaptionSemantics(_caption),
+                  child: Container(
+                    key: const Key('current-caption'),
+                    width: double.infinity,
+                    constraints: const BoxConstraints(minHeight: 72),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.inverseSurface,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      _caption,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onInverseSurface,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
-              ),
+              ],
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,

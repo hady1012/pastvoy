@@ -18,6 +18,7 @@ import 'package:flutter_mobile/features/experience/presentation/widgets/panorama
 import 'package:flutter_mobile/features/home/presentation/home_screen.dart';
 import 'package:flutter_mobile/l10n/app_localizations.dart';
 
+import 'support/test_auth.dart';
 import 'support/fake_narration_controller.dart';
 
 void main() {
@@ -34,20 +35,14 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
   }
 
-  Future<void> openDiscover(
-    WidgetTester tester, {
-    Widget app = const TourGuyApp(),
-  }) async {
-    await tester.pumpWidget(app);
+  Future<void> openDiscover(WidgetTester tester, {Widget? app}) async {
+    await tester.pumpWidget(app ?? TourGuyApp(authController: signedInAuth()));
     await tester.tap(find.text('Where do you want to explore?'));
     await tester.pumpAndSettle();
   }
 
-  Future<void> openCaesareaDetails(
-    WidgetTester tester, {
-    Widget app = const TourGuyApp(),
-  }) async {
-    await tester.pumpWidget(app);
+  Future<void> openCaesareaDetails(WidgetTester tester, {Widget? app}) async {
+    await tester.pumpWidget(app ?? TourGuyApp(authController: signedInAuth()));
     final caesarea = find.text('Caesarea').first;
     await tester.scrollUntilVisible(
       caesarea,
@@ -60,10 +55,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openM3Experience(
-    WidgetTester tester, {
-    Widget app = const TourGuyApp(),
-  }) async {
+  Future<void> openM3Experience(WidgetTester tester, {Widget? app}) async {
     await openCaesareaDetails(tester, app: app);
     final cta = find.byKey(const Key('take-me-back-cta'));
     await tester.ensureVisible(cta);
@@ -96,7 +88,7 @@ void main() {
 
   testWidgets('home screen renders the M2 landing experience', (tester) async {
     await setPhoneSurface(tester);
-    await tester.pumpWidget(const TourGuyApp());
+    await tester.pumpWidget(TourGuyApp(authController: signedInAuth()));
 
     expect(find.text('PastVoy'), findsOneWidget);
     expect(find.text('Explore the Past. Experience History.'), findsOneWidget);
@@ -131,7 +123,9 @@ void main() {
     final semantics = tester.ensureSemantics();
     final store = MemoryLocalePreferenceStore();
     final controller = AppLocaleController(store: store);
-    await tester.pumpWidget(TourGuyApp(localeController: controller));
+    await tester.pumpWidget(
+      TourGuyApp(localeController: controller, authController: signedInAuth()),
+    );
 
     final selector = find.byKey(const Key('language-selector'));
     expect(tester.widget<IconButton>(selector).tooltip, 'Choose language');
@@ -343,7 +337,10 @@ void main() {
         app: ExperienceDependencies(
           panoramaLoader: loader,
           createNarration: () => narration,
-          child: TourGuyApp(validatedPack: validatedPack),
+          child: TourGuyApp(
+            validatedPack: validatedPack,
+            authController: signedInAuth(),
+          ),
         ),
       );
       await tester.enterText(
@@ -416,6 +413,7 @@ void main() {
     await openM3Experience(
       tester,
       app: TourGuyApp(
+        authController: signedInAuth(),
         validatedPack: validatedPack,
         localeController: controller,
       ),

@@ -11,6 +11,7 @@ import '../../ai_guide/data/offline_historical_guide_repository.dart';
 import '../../ai_guide/domain/historical_guide.dart';
 import '../../ai_guide/presentation/ask_tourguy_panel.dart';
 import '../../discover/domain/destination.dart';
+import '../../settings/presentation/settings_screen.dart';
 import '../../timeline/data/bundle_panorama_transition_loader.dart';
 import '../../timeline/domain/historical_timeline_models.dart';
 import '../../timeline/domain/timeline_selection_controller.dart';
@@ -59,7 +60,11 @@ class _TakeMeBackScreenState extends State<TakeMeBackScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(localizations.takeMeBack),
-        actions: const [LanguageSelectorButton(), SizedBox(width: 8)],
+        actions: const [
+          LanguageSelectorButton(),
+          SettingsButton(),
+          SizedBox(width: 8),
+        ],
       ),
       body: SafeArea(
         child: Column(
@@ -471,13 +476,21 @@ class _PanoramaInitialLoading extends StatelessWidget {
     return AspectRatio(
       aspectRatio: 16 / 10,
       child: Card(
-        child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const CircularProgressIndicator(),
               const SizedBox(height: 12),
-              Text(localizations.loadingValidatedFictionalPanorama),
+              Flexible(
+                child: Center(
+                  child: Text(
+                    localizations.loadingValidatedFictionalPanorama,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
             ],
           ),
         ),

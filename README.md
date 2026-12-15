@@ -7,7 +7,7 @@ sources and uncertainty of what is shown. The app works **fully offline**,
 needs **no account**, and supports **English, Hebrew, Arabic and French** (RTL
 included).
 
-Course: **Smart Mobile App Development with AI** – Sprint 01  
+Course: **Smart Mobile App Development with AI** – Sprint 01
 Team: **Hady Amasha** and **Reem Abbas**
 
 > All destination content, panoramas and narration are clearly labelled

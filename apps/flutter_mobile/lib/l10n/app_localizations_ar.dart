@@ -713,4 +713,169 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recentlyViewedEmpty => 'ستظهر هنا الوجهات التي تفتحها.';
+
+  @override
+  String get settingsLanguageSection => 'اللغة';
+
+  @override
+  String get settingsLanguageTile => 'لغة التطبيق';
+
+  @override
+  String get settingsCaptionsNarrationSection => 'الترجمة النصية والسرد';
+
+  @override
+  String get settingsCaptions => 'عرض الترجمة النصية';
+
+  @override
+  String get settingsCaptionsDescription =>
+      'عرض الترجمة النصية الحالية أسفل عناصر التحكم في السرد.';
+
+  @override
+  String get settingsNarrationAutoplay => 'بدء السرد تلقائيًا';
+
+  @override
+  String get settingsNarrationAutoplayDescription =>
+      'تشغيل السرد فور انتهاء تحميل التجربة.';
+
+  @override
+  String get settingsTranscriptDefault => 'فتح النص الكامل افتراضيًا';
+
+  @override
+  String get settingsTranscriptDefaultDescription =>
+      'عرض نص السرد الكامل دون نقرة إضافية.';
+
+  @override
+  String get settingsMotionSection => 'الحركة';
+
+  @override
+  String get settingsReducedMotion => 'تقليل الحركة';
+
+  @override
+  String get settingsReducedMotionDescription =>
+      'إيقاف انتقالات الشاشة والرسوم المتحركة الزخرفية. يتم احترام إعداد جهازك أيضًا.';
+
+  @override
+  String get settingsAppearanceSection => 'المظهر';
+
+  @override
+  String get settingsAppearanceSystem => 'النظام';
+
+  @override
+  String get settingsAppearanceLight => 'فاتح';
+
+  @override
+  String get settingsAppearanceDark => 'داكن';
+
+  @override
+  String get settingsAccountSection => 'الحساب';
+
+  @override
+  String settingsSignedInAs(String username) {
+    return 'تم تسجيل الدخول باسم $username';
+  }
+
+  @override
+  String get settingsLogout => 'تسجيل الخروج';
+
+  @override
+  String get settingsSavedLocally => 'تُحفظ التفضيلات على هذا الجهاز.';
+
+  @override
+  String get loginTitle => 'مرحبًا بعودتك';
+
+  @override
+  String get loginSubtitle => 'سجّل الدخول لمواصلة رحلتك عبر التاريخ.';
+
+  @override
+  String get loginUsernameLabel => 'اسم المستخدم';
+
+  @override
+  String get loginPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get loginUsernameRequired => 'أدخل اسم المستخدم.';
+
+  @override
+  String get loginPasswordRequired => 'أدخل كلمة المرور.';
+
+  @override
+  String get loginShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get loginHidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get loginSubmit => 'دخول';
+
+  @override
+  String get loginSigningIn => 'جارٍ تسجيل الدخول…';
+
+  @override
+  String get loginInvalidCredentials =>
+      'اسم المستخدم أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get loginRateLimited =>
+      'محاولات كثيرة جدًا. انتظر بضع دقائق ثم حاول مرة أخرى.';
+
+  @override
+  String get loginServiceUnavailable =>
+      'تعذّر الوصول إلى خدمة تسجيل الدخول. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get loginNotConfigured =>
+      'تسجيل الدخول غير مُعدّ في هذا الإصدار. اطلب إعدادات التشغيل من مالك المشروع.';
+
+  @override
+  String get loginDemoModeNotice =>
+      'وضع العرض التوضيحي: يتم التحقق من بيانات الدخول على هذا الجهاز. هذا ليس تحكمًا آمنًا في الوصول.';
+
+  @override
+  String get loginDevelopmentServerNotice =>
+      'خادم تطوير عبر HTTP: يتحقق الخادم من بيانات الدخول، لكن الاتصال غير مشفّر.';
+
+  @override
+  String get loginSecureServerNotice =>
+      'يتحقق خادم تسجيل الدخول في PastVoy من بيانات الدخول عبر HTTPS.';
+
+  @override
+  String get loginPrivateAccessNotice =>
+      'عرض توضيحي خاص. الوصول مقصور على مالك المشروع.';
+
+  @override
+  String get lockTitle => 'PastVoy مقفل';
+
+  @override
+  String get lockUnlock => 'إلغاء القفل';
+
+  @override
+  String get lockPasswordPrompt => 'أدخل كلمة المرور لإلغاء القفل.';
+
+  @override
+  String lockCountdown(int seconds) {
+    return 'سيُقفل خلال $seconds ث. المس الشاشة للبقاء.';
+  }
+
+  @override
+  String get settingsSecuritySection => 'الأمان';
+
+  @override
+  String get settingsAutoLock => 'القفل التلقائي';
+
+  @override
+  String settingsAutoLockDescription(String duration) {
+    return 'قفل PastVoy بعد هذه المدة من عدم النشاط. الحالية: $duration.';
+  }
+
+  @override
+  String get autoLock10Seconds => '10 ثوانٍ';
+
+  @override
+  String get autoLock30Seconds => '30 ثانية';
+
+  @override
+  String get autoLock1Minute => 'دقيقة واحدة';
+
+  @override
+  String get autoLock5Minutes => '5 دقائق';
 }

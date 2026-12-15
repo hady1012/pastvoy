@@ -94,8 +94,9 @@ Future<void> _openTimeline(
   PanoramaTransitionLoader? loader,
   TextDirection direction = TextDirection.ltr,
   double textScale = 1,
+  Size size = const Size(430, 932),
 }) async {
-  await tester.binding.setSurfaceSize(const Size(430, 932));
+  await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final destination = LocalDestinationRepository.instance.destinations.first;
   final effectiveLoader = loader ?? _TestLoader();
@@ -283,4 +284,45 @@ void main() {
     expect(find.byType(ChoiceChip), findsNWidgets(2));
     expect(tester.takeException(), isNull);
   });
+
+  for (final size in const [Size(360, 780), Size(393, 852), Size(430, 932)]) {
+    for (final (direction, scale) in const [
+      (TextDirection.ltr, 1.0),
+      (TextDirection.rtl, 1.5),
+      (TextDirection.ltr, 2.0),
+    ]) {
+      testWidgets(
+        'experience screen (timeline, 360 viewer, narration, Ask PastVoy) '
+        'fits ${size.width.toInt()} px, ${direction.name}, text ${scale}x',
+        (tester) async {
+          await _openTimeline(
+            tester,
+            pack: pack,
+            direction: direction,
+            textScale: scale,
+            size: size,
+          );
+          expect(tester.takeException(), isNull);
+          final scrollable = find.byType(Scrollable).first;
+          for (var i = 0; i < 16; i++) {
+            await tester.drag(scrollable, const Offset(0, -400));
+            await tester.pump(const Duration(milliseconds: 50));
+            final error = tester.takeException();
+            if (error != null) {
+              fail(error is FlutterError ? error.toStringDeep() : '$error');
+            }
+          }
+          final ask = find.byKey(const Key('ask-tourguy-entry'));
+          if (ask.evaluate().isNotEmpty) {
+            await tester.ensureVisible(ask);
+            await tester.pump(const Duration(milliseconds: 300));
+            await tester.tap(ask);
+            await tester.pump();
+            expect(tester.takeException(), isNull);
+            expect(find.byKey(const Key('ask-tourguy-input')), findsOneWidget);
+          }
+        },
+      );
+    }
+  }
 }
