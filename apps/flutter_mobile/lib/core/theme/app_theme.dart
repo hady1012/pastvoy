@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
-  static const ink = Color(0xFF17241F);
-  static const forest = Color(0xFF214E42);
+  static const ink = Color(0xFF16211D);
+  static const forest = Color(0xFF17463C);
   static const moss = Color(0xFF4F786A);
-  static const parchment = Color(0xFFF7F2E8);
-  static const amber = Color(0xFFC98232);
+  static const parchment = Color(0xFFF5EFE4);
+  static const amber = Color(0xFFD08A2E);
   static const clay = Color(0xFF9A5632);
   static const surface = Color(0xFFFFFCF7);
 }
@@ -38,7 +38,7 @@ abstract final class AppTheme {
       textTheme: const TextTheme(
         displaySmall: TextStyle(
           fontWeight: FontWeight.w800,
-          letterSpacing: -1.2,
+          letterSpacing: -0.6,
         ),
         headlineMedium: TextStyle(
           fontWeight: FontWeight.w800,
@@ -54,9 +54,13 @@ abstract final class AppTheme {
         color: colorScheme.surfaceContainer,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(24)),
+          borderRadius: const BorderRadius.all(Radius.circular(28)),
           side: BorderSide(color: colorScheme.outlineVariant),
         ),
+      ),
+      appBarTheme: const AppBarTheme(
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -103,7 +107,7 @@ abstract final class AppTheme {
       textTheme: const TextTheme(
         displaySmall: TextStyle(
           fontWeight: FontWeight.w800,
-          letterSpacing: -1.2,
+          letterSpacing: -0.6,
           color: AppColors.ink,
         ),
         headlineMedium: TextStyle(
@@ -117,13 +121,25 @@ abstract final class AppTheme {
         bodyMedium: TextStyle(height: 1.45),
       ),
       cardTheme: const CardThemeData(
-        elevation: 0,
+        elevation: 3,
+        shadowColor: Color(0x3317241F),
+        surfaceTintColor: Colors.transparent,
         color: AppColors.surface,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(24)),
-          side: BorderSide(color: Color(0x1F17241F)),
+          borderRadius: BorderRadius.all(Radius.circular(28)),
         ),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.parchment,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        foregroundColor: AppColors.ink,
+      ),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(99)),
+        side: const BorderSide(color: Color(0x2417241F)),
+        backgroundColor: AppColors.surface,
       ),
       inputDecorationTheme: const InputDecorationTheme(
         filled: true,

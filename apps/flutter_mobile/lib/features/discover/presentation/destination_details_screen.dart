@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/media/network_media.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../experience/presentation/take_me_back_screen.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
@@ -61,10 +62,13 @@ class DestinationDetailsScreen extends StatelessWidget {
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
-            SliverAppBar.large(
-              title: Text(destination.name),
+            SliverAppBar(
               pinned: true,
-              expandedHeight: 300,
+              expandedHeight: 320,
+              backgroundColor: destination.accent,
+              foregroundColor: Colors.white,
+              iconTheme: const IconThemeData(color: Colors.white),
+              actionsIconTheme: const IconThemeData(color: Colors.white),
               actions: [
                 if (saved != null)
                   IconButton(
@@ -95,9 +99,25 @@ class DestinationDetailsScreen extends StatelessWidget {
                   ),
               ],
               flexibleSpace: FlexibleSpaceBar(
+                titlePadding: const EdgeInsetsDirectional.only(
+                  start: 56,
+                  end: 16,
+                  bottom: 14,
+                ),
+                title: Text(
+                  destination.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    shadows: [Shadow(blurRadius: 8)],
+                  ),
+                ),
                 background: DestinationArtwork(
                   destination: destination,
-                  height: 300,
+                  height: 320,
+                  showCredit: false,
                 ),
               ),
             ),
@@ -139,6 +159,23 @@ class DestinationDetailsScreen extends StatelessWidget {
                             ),
                           ],
                         ),
+                        if (NetworkMedia.enabled &&
+                            destination.photo != null) ...[
+                          const SizedBox(height: 10),
+                          Text(
+                            localizations.photoCredit(
+                              destination.photo!.credit,
+                            ),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                        if (destination.video360 != null) ...[
+                          const SizedBox(height: 22),
+                          _Video360Card(
+                            destination: destination,
+                            video: destination.video360!,
+                          ),
+                        ],
                         const SizedBox(height: 26),
                         Text(
                           localizations.aboutThisProfile,
@@ -240,6 +277,101 @@ class DestinationDetailsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Video360Card extends StatelessWidget {
+  const _Video360Card({required this.destination, required this.video});
+
+  final Destination destination;
+  final Destination360Video video;
+
+  Future<void> _open(BuildContext context) async {
+    final localizations = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (await ExternalLinkLauncher.open(video.watchUri)) return;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            localizations.video360Unavailable(video.watchUri.toString()),
+          ),
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(26),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [
+            Color.lerp(destination.accent, Colors.black, 0.35)!,
+            destination.accent,
+          ],
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withAlpha(36),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.threesixty_rounded,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    localizations.video360Title,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              localizations.video360Body(video.channel),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: Colors.white.withAlpha(230),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const Key('watch-360-video'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: destination.accent,
+                ),
+                onPressed: () => _open(context),
+                icon: const Icon(Icons.vrpano_rounded),
+                label: Text(localizations.watch360Video),
               ),
             ),
           ],

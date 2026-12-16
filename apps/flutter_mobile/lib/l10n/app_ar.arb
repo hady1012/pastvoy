@@ -42,7 +42,7 @@
   "illustratedPlaceholderSemantics": "رسم توضيحي مؤقت للوجهة ⁨{destinationName}⁩",
   "destinationLocation": "⁨{location}⁩، ⁨{country}⁩",
   "aboutThisProfile": "حول هذا الملف",
-  "demonstrationProfileDisclosure": "ملف تجريبي: لا تتضمن هذه النسخة الأولية للدورة مصادر على مستوى الادعاءات أو مراجعة تاريخية متخصصة أو صورًا مرخصة لهذا الموقع الحقيقي.",
+  "demonstrationProfileDisclosure": "ملف تجريبي: لا يتضمن النص التاريخي بعد مصادر على مستوى الادعاءات أو مراجعة تاريخية متخصصة. الصور مرخصة ترخيصًا حرًا من ويكيميديا كومنز ويُذكر مصدرها في هذه الصفحة.",
   "availableExperiences": "التجارب المتاحة",
   "takeMeBack": "أعِدني إلى الماضي",
   "validatingOfflineContentPack": "جارٍ التحقق من حزمة المحتوى غير المتصل…",
@@ -244,5 +244,12 @@
   "autoLock10Seconds": "10 ثوانٍ",
   "autoLock30Seconds": "30 ثانية",
   "autoLock1Minute": "دقيقة واحدة",
-  "autoLock5Minutes": "5 دقائق"
+  "autoLock5Minutes": "5 دقائق",
+  "destinationPhotoSemantics": "صورة {destinationName}",
+  "photoCredit": "تصوير: {credit}",
+  "video360Badge": "فيديو 360°",
+  "video360Title": "ادخل المكان بزاوية 360°",
+  "video360Body": "فيلم حقيقي بزاوية 360° من {channel}. اسحب الصورة أو حرّك هاتفك للنظر حولك.",
+  "watch360Video": "شاهد فيديو 360°",
+  "video360Unavailable": "تعذّر فتح الفيديو. يمكنك العثور عليه على {url}"
 }

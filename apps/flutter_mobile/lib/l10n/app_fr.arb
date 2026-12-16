@@ -42,7 +42,7 @@
   "illustratedPlaceholderSemantics": "Illustration temporaire pour {destinationName}",
   "destinationLocation": "{location}, {country}",
   "aboutThisProfile": "À propos de cette fiche",
-  "demonstrationProfileDisclosure": "Fiche de démonstration : cette version minimale du cours ne contient ni sources détaillées pour chaque affirmation, ni validation par un spécialiste de l’histoire, ni images sous licence de ce site réel.",
+  "demonstrationProfileDisclosure": "Fiche de démonstration : le texte historique n’a pas encore de sources détaillées pour chaque affirmation ni de validation par un spécialiste. Les photos sont sous licence libre (Wikimedia Commons) et créditées sur cette page.",
   "availableExperiences": "Expériences disponibles",
   "takeMeBack": "Remonter le temps",
   "validatingOfflineContentPack": "Validation du contenu hors ligne…",
@@ -244,5 +244,12 @@
   "autoLock10Seconds": "10 secondes",
   "autoLock30Seconds": "30 secondes",
   "autoLock1Minute": "Une minute",
-  "autoLock5Minutes": "Cinq minutes"
+  "autoLock5Minutes": "Cinq minutes",
+  "destinationPhotoSemantics": "Photo de {destinationName}",
+  "photoCredit": "Photo : {credit}",
+  "video360Badge": "VIDÉO 360°",
+  "video360Title": "Entrez dans le lieu à 360°",
+  "video360Body": "Un vrai film à 360° de {channel}. Faites glisser l’image ou tournez votre téléphone pour regarder autour de vous.",
+  "watch360Video": "Voir la vidéo 360°",
+  "video360Unavailable": "Impossible d’ouvrir la vidéo. Vous la trouverez ici : {url}"
 }

@@ -6,6 +6,7 @@ import '../../discover/data/local_destination_repository.dart';
 import '../../discover/domain/destination.dart';
 import '../../discover/presentation/destination_details_screen.dart';
 import '../../discover/presentation/discover_screen.dart';
+import '../../discover/presentation/widgets/destination_artwork.dart';
 import '../../discover/presentation/widgets/destination_card.dart';
 import '../../discover/presentation/saved_destinations_controller.dart';
 import '../../discover/presentation/saved_destinations_screen.dart';
@@ -91,7 +92,13 @@ class HomeScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 28),
-              child: _Hero(onDiscover: () => _openDiscover(context)),
+              child: _Hero(
+                backdrop: repository.featured.firstWhere(
+                  (destination) => destination.video360 != null,
+                  orElse: () => repository.featured.first,
+                ),
+                onDiscover: () => _openDiscover(context),
+              ),
             ),
           ),
           SliverToBoxAdapter(
@@ -214,33 +221,81 @@ class _Wordmark extends StatelessWidget {
 }
 
 class _Hero extends StatelessWidget {
-  const _Hero({required this.onDiscover});
+  const _Hero({required this.backdrop, required this.onDiscover});
 
+  final Destination backdrop;
   final VoidCallback onDiscover;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final localizations = AppLocalizations.of(context);
-    return Container(
-      padding: const EdgeInsets.all(26),
-      decoration: BoxDecoration(
-        color: colors.primary,
-        borderRadius: BorderRadius.circular(30),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(30),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: ExcludeSemantics(
+              child: DestinationArtwork(
+                destination: backdrop,
+                height: 420,
+                showCredit: false,
+              ),
+            ),
+          ),
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x66000000), Color(0xD9000000)],
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(26),
+            child: _HeroContent(
+              onDiscover: onDiscover,
+              colors: colors,
+              localizations: localizations,
+            ),
+          ),
+        ],
       ),
-      child: Column(
+    );
+  }
+}
+
+class _HeroContent extends StatelessWidget {
+  const _HeroContent({
+    required this.onDiscover,
+    required this.colors,
+    required this.localizations,
+  });
+
+  final VoidCallback onDiscover;
+  final ColorScheme colors;
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    const onPhoto = Colors.white;
+    return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: colors.onPrimary.withAlpha(28),
+              color: onPhoto.withAlpha(40),
               borderRadius: BorderRadius.circular(99),
+              border: Border.all(color: onPhoto.withAlpha(70)),
             ),
             child: Text(
               localizations.homeEyebrow,
-              style: TextStyle(
-                color: colors.onPrimary,
+              style: const TextStyle(
+                color: onPhoto,
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.8,
@@ -250,14 +305,19 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 20),
           Text(
             localizations.homeTagline,
-            style: Theme.of(context).textTheme.displaySmall
-                ?.copyWith(color: colors.onPrimary),
+            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+              color: onPhoto,
+              height: 1.12,
+              letterSpacing: -0.4,
+              shadows: const [Shadow(blurRadius: 12)],
+            ),
           ),
           const SizedBox(height: 12),
           Text(
             localizations.homeDescription,
-            style: Theme.of(context).textTheme.bodyLarge
-                ?.copyWith(color: colors.onPrimary.withAlpha(220)),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              color: onPhoto.withAlpha(225),
+            ),
           ),
           const SizedBox(height: 24),
           Semantics(
@@ -286,7 +346,6 @@ class _Hero extends StatelessWidget {
             ),
           ),
         ],
-      ),
     );
   }
 }
