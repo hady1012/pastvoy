@@ -140,9 +140,10 @@ void main() {
       Directionality.of(tester.element(find.byType(HomeScreen))),
       TextDirection.rtl,
     );
+    // The translation note lives in the language picker, not on screens.
     expect(
       find.byKey(const Key('translation-coverage-notice')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(tester.takeException(), isNull);
     semantics.dispose();
@@ -453,9 +454,10 @@ void main() {
       TextDirection.rtl,
     );
     expect(store.languageCode, 'ar');
+    // The translation note lives in the language picker, not on screens.
     expect(
       find.byKey(const Key('translation-coverage-notice')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(tester.takeException(), isNull);
 

@@ -70,9 +70,7 @@ void main() {
     await tester.pumpWidget(
       TourGuyApp(
         authController: signedInAuth(),
-        settingsController: AppSettingsController(
-          store: MemorySettingsStore(),
-        ),
+        settingsController: AppSettingsController(store: MemorySettingsStore()),
       ),
     );
     await tester.pump(const Duration(minutes: 5));

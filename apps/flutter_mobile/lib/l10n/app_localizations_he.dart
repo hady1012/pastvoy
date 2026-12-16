@@ -891,4 +891,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String video360Unavailable(String url) {
     return 'לא ניתן לפתוח את הסרטון. אפשר למצוא אותו בכתובת $url';
   }
+
+  @override
+  String get autoLockOff => 'כבוי';
 }
