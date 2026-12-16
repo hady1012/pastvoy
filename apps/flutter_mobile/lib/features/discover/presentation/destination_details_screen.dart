@@ -186,30 +186,6 @@ class DestinationDetailsScreen extends StatelessWidget {
                           destination.summary,
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
-                        const SizedBox(height: 10),
-                        Text(destination.description),
-                        const SizedBox(height: 24),
-                        Card(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .tertiaryContainer,
-                          child: Padding(
-                            padding: const EdgeInsets.all(18),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Icon(Icons.fact_check_outlined),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Text(
-                                    localizations
-                                        .demonstrationProfileDisclosure,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
                         const SizedBox(height: 26),
                         Text(
                           localizations.availableExperiences,

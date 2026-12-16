@@ -72,6 +72,7 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
   late final AppSettingsController _appSettingsController;
   late final AuthController _authController;
   late final AppLockController _lockController;
+  bool _lockRunning = false;
   late final bool _ownsLocale;
   late final bool _ownsAppSettings;
   late final bool _ownsAuth;
@@ -103,13 +104,15 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
     _lockController =
         widget.lockController ??
         AppLockController(
-          timeout: _appSettingsController.settings.autoLockTimeout,
+          timeout: _appSettingsController.settings.autoLockEnabled
+              ? _appSettingsController.settings.autoLockTimeout
+              : AppLockController.defaultTimeout,
         );
     _wasAuthenticated = _authController.isAuthenticated;
     _authController.addListener(_onAuthChanged);
     _appSettingsController.addListener(_onAppSettingsChanged);
     WidgetsBinding.instance.addObserver(this);
-    if (_wasAuthenticated) _lockController.start();
+    _syncLock();
 
     final store = widget.savedDestinationsStore;
     if (store != null) {
@@ -135,7 +138,25 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
   }
 
   void _onAppSettingsChanged() {
-    _lockController.timeout = _appSettingsController.settings.autoLockTimeout;
+    final settings = _appSettingsController.settings;
+    if (settings.autoLockEnabled) {
+      _lockController.timeout = settings.autoLockTimeout;
+    }
+    _syncLock();
+  }
+
+  /// The lock runs only for a signed-in user who turned auto-lock on.
+  void _syncLock() {
+    final shouldRun =
+        _authController.isAuthenticated &&
+        _appSettingsController.settings.autoLockEnabled;
+    if (shouldRun && !_lockRunning) {
+      _lockRunning = true;
+      _lockController.start();
+    } else if (!shouldRun && _lockRunning) {
+      _lockRunning = false;
+      _lockController.stop();
+    }
   }
 
   @override
@@ -149,12 +170,10 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
   void _onAuthChanged() {
     final authenticated = _authController.isAuthenticated;
     if (_wasAuthenticated && !authenticated) {
-      _lockController.stop();
       _navigatorKey.currentState?.popUntil((route) => route.isFirst);
-    } else if (!_wasAuthenticated && authenticated) {
-      _lockController.start();
     }
     _wasAuthenticated = authenticated;
+    _syncLock();
   }
 
   @override

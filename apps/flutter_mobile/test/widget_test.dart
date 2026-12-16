@@ -140,10 +140,8 @@ void main() {
       Directionality.of(tester.element(find.byType(HomeScreen))),
       TextDirection.rtl,
     );
-    expect(
-      find.byKey(const Key('translation-coverage-notice')),
-      findsOneWidget,
-    );
+    // The translation note lives in the language picker, not on screens.
+    expect(find.byKey(const Key('translation-coverage-notice')), findsNothing);
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });
@@ -453,10 +451,8 @@ void main() {
       TextDirection.rtl,
     );
     expect(store.languageCode, 'ar');
-    expect(
-      find.byKey(const Key('translation-coverage-notice')),
-      findsOneWidget,
-    );
+    // The translation note lives in the language picker, not on screens.
+    expect(find.byKey(const Key('translation-coverage-notice')), findsNothing);
     expect(tester.takeException(), isNull);
 
     await controller.selectLocale(const Locale('fr'));

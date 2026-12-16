@@ -85,23 +85,17 @@ class DestinationCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      const DemoContentBadge(),
-                      FilledButton.tonalIcon(
-                        onPressed: onTap,
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(48, 44),
-                        ),
-                        iconAlignment: IconAlignment.end,
-                        icon: const Icon(Icons.arrow_forward_rounded),
-                        label: Text(localizations.explore),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: FilledButton.tonalIcon(
+                      onPressed: onTap,
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(48, 44),
                       ),
-                    ],
+                      iconAlignment: IconAlignment.end,
+                      icon: const Icon(Icons.arrow_forward_rounded),
+                      label: Text(localizations.explore),
+                    ),
                   ),
                 ],
               ),

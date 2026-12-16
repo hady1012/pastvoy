@@ -907,4 +907,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String video360Unavailable(String url) {
     return 'تعذّر فتح الفيديو. يمكنك العثور عليه على $url';
   }
+
+  @override
+  String get autoLockOff => 'متوقف';
 }

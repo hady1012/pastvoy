@@ -540,5 +540,9 @@
         "type": "String"
       }
     }
+  },
+  "autoLockOff": "Off",
+  "@autoLockOff": {
+    "description": "Auto-lock choice that turns the app lock off."
   }
 }

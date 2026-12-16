@@ -69,7 +69,6 @@ class _TakeMeBackScreenState extends State<TakeMeBackScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const LanguageCoverageNotice(),
             Expanded(
               child: FutureBuilder<ValidatedContentPack>(
                 future: _packFuture,

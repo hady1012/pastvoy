@@ -1621,6 +1621,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open the video. You can find it at {url}'**
   String video360Unavailable(String url);
+
+  /// Auto-lock choice that turns the app lock off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get autoLockOff;
 }
 
 class _AppLocalizationsDelegate

@@ -14,9 +14,10 @@ class AppSettings {
     this.autoLockSeconds = defaultAutoLockSeconds,
   });
 
-  /// Auto-lock choices offered in Settings. 10 s is the demonstration default.
-  static const autoLockOptions = [10, 30, 60, 300];
-  static const defaultAutoLockSeconds = 10;
+  /// Auto-lock choices offered in Settings. 0 means auto-lock is off, which
+  /// is the default; people who want it can choose a delay in Settings.
+  static const autoLockOptions = [0, 10, 30, 60, 300];
+  static const defaultAutoLockSeconds = 0;
 
   final bool captionsEnabled;
   final bool narrationAutoplay;
@@ -24,6 +25,8 @@ class AppSettings {
   final bool reducedMotion;
   final ThemeMode themeMode;
   final int autoLockSeconds;
+
+  bool get autoLockEnabled => autoLockSeconds > 0;
 
   Duration get autoLockTimeout => Duration(seconds: autoLockSeconds);
 
