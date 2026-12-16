@@ -160,7 +160,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get demonstrationProfileDisclosure =>
-      'ملف تجريبي: لا تتضمن هذه النسخة الأولية للدورة مصادر على مستوى الادعاءات أو مراجعة تاريخية متخصصة أو صورًا مرخصة لهذا الموقع الحقيقي.';
+      'ملف تجريبي: لا يتضمن النص التاريخي بعد مصادر على مستوى الادعاءات أو مراجعة تاريخية متخصصة. الصور مرخصة ترخيصًا حرًا من ويكيميديا كومنز ويُذكر مصدرها في هذه الصفحة.';
 
   @override
   String get availableExperiences => 'التجارب المتاحة';
@@ -878,4 +878,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get autoLock5Minutes => '5 دقائق';
+
+  @override
+  String destinationPhotoSemantics(String destinationName) {
+    return 'صورة $destinationName';
+  }
+
+  @override
+  String photoCredit(String credit) {
+    return 'تصوير: $credit';
+  }
+
+  @override
+  String get video360Badge => 'فيديو 360°';
+
+  @override
+  String get video360Title => 'ادخل المكان بزاوية 360°';
+
+  @override
+  String video360Body(String channel) {
+    return 'فيلم حقيقي بزاوية 360° من $channel. اسحب الصورة أو حرّك هاتفك للنظر حولك.';
+  }
+
+  @override
+  String get watch360Video => 'شاهد فيديو 360°';
+
+  @override
+  String video360Unavailable(String url) {
+    return 'تعذّر فتح الفيديو. يمكنك العثور عليه على $url';
+  }
 }

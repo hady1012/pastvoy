@@ -159,7 +159,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demonstrationProfileDisclosure =>
-      'Fiche de démonstration : cette version minimale du cours ne contient ni sources détaillées pour chaque affirmation, ni validation par un spécialiste de l’histoire, ni images sous licence de ce site réel.';
+      'Fiche de démonstration : le texte historique n’a pas encore de sources détaillées pour chaque affirmation ni de validation par un spécialiste. Les photos sont sous licence libre (Wikimedia Commons) et créditées sur cette page.';
 
   @override
   String get availableExperiences => 'Expériences disponibles';
@@ -890,4 +890,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get autoLock5Minutes => 'Cinq minutes';
+
+  @override
+  String destinationPhotoSemantics(String destinationName) {
+    return 'Photo de $destinationName';
+  }
+
+  @override
+  String photoCredit(String credit) {
+    return 'Photo : $credit';
+  }
+
+  @override
+  String get video360Badge => 'VIDÉO 360°';
+
+  @override
+  String get video360Title => 'Entrez dans le lieu à 360°';
+
+  @override
+  String video360Body(String channel) {
+    return 'Un vrai film à 360° de $channel. Faites glisser l’image ou tournez votre téléphone pour regarder autour de vous.';
+  }
+
+  @override
+  String get watch360Video => 'Voir la vidéo 360°';
+
+  @override
+  String video360Unavailable(String url) {
+    return 'Impossible d’ouvrir la vidéo. Vous la trouverez ici : $url';
+  }
 }

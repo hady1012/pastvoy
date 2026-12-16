@@ -155,7 +155,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get demonstrationProfileDisclosure =>
-      'פרופיל להדגמה: גרסת הקורס הראשונית אינה כוללת מקורות לכל טענה, בדיקה מקצועית של היסטוריון או תמונות מורשות של האתר האמיתי הזה.';
+      'פרופיל להדגמה: לטקסט ההיסטורי עדיין אין מקורות לכל טענה או בדיקה מקצועית של היסטוריון. התמונות הן ברישיון חופשי מוויקישיתוף והקרדיט מופיע בעמוד זה.';
 
   @override
   String get availableExperiences => 'חוויות זמינות';
@@ -862,4 +862,33 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get autoLock5Minutes => '5 דקות';
+
+  @override
+  String destinationPhotoSemantics(String destinationName) {
+    return 'תמונה של $destinationName';
+  }
+
+  @override
+  String photoCredit(String credit) {
+    return 'צילום: $credit';
+  }
+
+  @override
+  String get video360Badge => 'וידאו 360°';
+
+  @override
+  String get video360Title => 'להיכנס פנימה ב־360°';
+
+  @override
+  String video360Body(String channel) {
+    return 'סרט 360° אמיתי מאת $channel. גררו את התמונה או סובבו את הטלפון כדי להסתכל מסביב.';
+  }
+
+  @override
+  String get watch360Video => 'צפייה בווידאו 360°';
+
+  @override
+  String video360Unavailable(String url) {
+    return 'לא ניתן לפתוח את הסרטון. אפשר למצוא אותו בכתובת $url';
+  }
 }

@@ -113,7 +113,7 @@ void main() {
     expect(find.text('Discover'), findsOneWidget);
     expect(find.text('Find your next story'), findsOneWidget);
     expect(find.byKey(const Key('destination-search')), findsOneWidget);
-    expect(find.text('4 destinations'), findsOneWidget);
+    expect(find.text('12 destinations'), findsOneWidget);
   });
 
   testWidgets('accessible language selector applies an RTL locale', (
@@ -188,7 +188,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.bySemanticsLabel(RegExp('البحث عن وجهات')), findsOneWidget);
-    expect(find.textContaining('4'), findsOneWidget);
+    expect(find.textContaining('12'), findsOneWidget);
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });
@@ -245,7 +245,7 @@ void main() {
       find.bySemanticsLabel(RegExp('Rechercher des destinations')),
       findsOneWidget,
     );
-    expect(find.text('4 destinations'), findsOneWidget);
+    expect(find.text('12 destinations'), findsOneWidget);
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });

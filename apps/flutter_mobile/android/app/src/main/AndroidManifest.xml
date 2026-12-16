@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Destination photos load from Wikimedia Commons. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="PastVoy"
         android:name="${applicationName}"

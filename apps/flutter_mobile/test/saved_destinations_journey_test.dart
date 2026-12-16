@@ -97,7 +97,7 @@ void main() {
     expect(find.byKey(row), findsOneWidget);
     expect(find.byType(ListTile), findsOneWidget);
     await tap(tester, find.byKey(row));
-    expect(find.textContaining('PastVoy coastal journey'), findsOneWidget);
+    expect(find.textContaining('harbour city'), findsOneWidget);
     expect(find.byKey(const Key('take-me-back-cta')), findsOneWidget);
     await tap(tester, find.byKey(toggle));
     await tap(tester, find.byTooltip('Back'));

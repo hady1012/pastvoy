@@ -17,6 +17,7 @@ class DestinationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -24,22 +25,54 @@ class DestinationCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DestinationArtwork(destination: destination, height: 150),
+            Stack(
+              children: [
+                DestinationArtwork(destination: destination, height: 196),
+                PositionedDirectional(
+                  top: 12,
+                  start: 12,
+                  end: 12,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      PhotoPill(
+                        icon: Icons.public_rounded,
+                        label: destination.country,
+                      ),
+                      if (destination.video360 != null)
+                        PhotoPill(
+                          icon: Icons.threesixty_rounded,
+                          label: localizations.video360Badge,
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 18),
+              padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    destination.name,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
+                  Text(destination.name, style: theme.textTheme.titleLarge),
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      const Icon(Icons.place_outlined, size: 18),
+                      Icon(
+                        Icons.place_outlined,
+                        size: 18,
+                        color: theme.colorScheme.secondary,
+                      ),
                       const SizedBox(width: 5),
-                      Expanded(child: Text(destination.location)),
+                      Expanded(
+                        child: Text(
+                          destination.location,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -47,8 +80,11 @@ class DestinationCard extends StatelessWidget {
                     destination.summary,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   Wrap(
                     spacing: 12,
                     runSpacing: 8,
@@ -56,8 +92,11 @@ class DestinationCard extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const DemoContentBadge(),
-                      TextButton.icon(
+                      FilledButton.tonalIcon(
                         onPressed: onTap,
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(48, 44),
+                        ),
                         iconAlignment: IconAlignment.end,
                         icon: const Icon(Icons.arrow_forward_rounded),
                         label: Text(localizations.explore),

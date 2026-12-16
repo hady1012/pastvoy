@@ -42,7 +42,7 @@
   "illustratedPlaceholderSemantics": "איור זמני עבור {destinationName}",
   "destinationLocation": "{location}, {country}",
   "aboutThisProfile": "מידע על הפרופיל",
-  "demonstrationProfileDisclosure": "פרופיל להדגמה: גרסת הקורס הראשונית אינה כוללת מקורות לכל טענה, בדיקה מקצועית של היסטוריון או תמונות מורשות של האתר האמיתי הזה.",
+  "demonstrationProfileDisclosure": "פרופיל להדגמה: לטקסט ההיסטורי עדיין אין מקורות לכל טענה או בדיקה מקצועית של היסטוריון. התמונות הן ברישיון חופשי מוויקישיתוף והקרדיט מופיע בעמוד זה.",
   "availableExperiences": "חוויות זמינות",
   "takeMeBack": "קחו אותי לעבר",
   "validatingOfflineContentPack": "חבילת התוכן לשימוש ללא אינטרנט נבדקת…",
@@ -244,5 +244,12 @@
   "autoLock10Seconds": "10 שניות",
   "autoLock30Seconds": "30 שניות",
   "autoLock1Minute": "דקה אחת",
-  "autoLock5Minutes": "5 דקות"
+  "autoLock5Minutes": "5 דקות",
+  "destinationPhotoSemantics": "תמונה של {destinationName}",
+  "photoCredit": "צילום: {credit}",
+  "video360Badge": "וידאו 360°",
+  "video360Title": "להיכנס פנימה ב־360°",
+  "video360Body": "סרט 360° אמיתי מאת {channel}. גררו את התמונה או סובבו את הטלפון כדי להסתכל מסביב.",
+  "watch360Video": "צפייה בווידאו 360°",
+  "video360Unavailable": "לא ניתן לפתוח את הסרטון. אפשר למצוא אותו בכתובת {url}"
 }
