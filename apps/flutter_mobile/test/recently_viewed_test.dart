@@ -75,7 +75,10 @@ void main() {
     await reveal(tester, empty, delta: 260);
     expect(empty, findsOneWidget);
 
-    await reveal(tester, find.text('Petra').first, delta: -260);
+    // Back to the top, where the featured Petra card is built again.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 6000));
+    await tester.pumpAndSettle();
+    await reveal(tester, find.text('Petra').first, delta: 260);
     await tester.tap(find.text('Petra').first);
     await tester.pumpAndSettle();
     await tester.pageBack();

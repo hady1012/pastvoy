@@ -10,21 +10,21 @@ abstract final class NetworkMedia {
 
   /// Wikimedia asks API and media clients to identify themselves.
   static const headers = {
-    'User-Agent':
-        'PastVoy/1.0 (Flutter course project; https://github.com/hady1012/pastvoy)',
+    'User-Agent': 'PastVoy/1.0 (Flutter course project; https://github.com/hady1012/pastvoy)',
   };
 }
 
 /// Opens an https link in the app that handles it (YouTube for 360° videos).
 abstract final class ExternalLinkLauncher {
-  static const _channel = MethodChannel('pastvoy/external_links');
+  /// Handled by MainActivity on Android.
+  static const channel = MethodChannel('pastvoy/external_links');
 
   /// Returns false when no app could open [uri] or the platform has no
   /// handler, so callers can show the link instead.
   static Future<bool> open(Uri uri) async {
     if (uri.scheme != 'https') return false;
     try {
-      final opened = await _channel.invokeMethod<bool>('openUrl', {
+      final opened = await channel.invokeMethod<bool>('openUrl', {
         'url': uri.toString(),
       });
       return opened ?? false;

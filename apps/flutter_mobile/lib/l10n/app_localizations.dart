@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @demonstrationProfileDisclosure.
   ///
   /// In en, this message translates to:
-  /// **'Demonstration profile: no claim-level sources, qualified historical review, or licensed imagery for this real site are included in the Course MVP.'**
+  /// **'Demonstration profile: the historical text has no claim-level sources or qualified historical review yet. Photos are openly licensed from Wikimedia Commons and credited on this page.'**
   String get demonstrationProfileDisclosure;
 
   /// No description provided for @availableExperiences.
@@ -1579,6 +1579,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'5 minutes'**
   String get autoLock5Minutes;
+
+  /// Accessible label for a destination photograph.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {destinationName}'**
+  String destinationPhotoSemantics(String destinationName);
+
+  /// Attribution line for an openly licensed photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {credit}'**
+  String photoCredit(String credit);
+
+  /// Short badge on cards for places with a 360 video.
+  ///
+  /// In en, this message translates to:
+  /// **'360° VIDEO'**
+  String get video360Badge;
+
+  /// Heading of the 360 video card on details.
+  ///
+  /// In en, this message translates to:
+  /// **'Step inside in 360°'**
+  String get video360Title;
+
+  /// Explains the 360 video and who published it.
+  ///
+  /// In en, this message translates to:
+  /// **'A real 360° film by {channel}. Drag the picture or turn your phone to look around.'**
+  String video360Body(String channel);
+
+  /// Button that opens the 360 video.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch 360° video'**
+  String get watch360Video;
+
+  /// Shown when no app can open the video link.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the video. You can find it at {url}'**
+  String video360Unavailable(String url);
 }
 
 class _AppLocalizationsDelegate

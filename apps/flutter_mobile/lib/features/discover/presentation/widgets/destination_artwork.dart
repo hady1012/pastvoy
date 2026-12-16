@@ -40,8 +40,7 @@ class DestinationArtwork extends StatelessWidget {
               height: height,
               showLabel: photo == null,
             ),
-            if (photo != null)
-              _Photo(photo: photo, showCredit: showCredit),
+            if (photo != null) _Photo(photo: photo, showCredit: showCredit),
           ],
         ),
       ),

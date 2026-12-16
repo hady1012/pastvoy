@@ -159,7 +159,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demonstrationProfileDisclosure =>
-      'Demonstration profile: no claim-level sources, qualified historical review, or licensed imagery for this real site are included in the Course MVP.';
+      'Demonstration profile: the historical text has no claim-level sources or qualified historical review yet. Photos are openly licensed from Wikimedia Commons and credited on this page.';
 
   @override
   String get availableExperiences => 'Available experiences';
@@ -877,4 +877,33 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get autoLock5Minutes => '5 minutes';
+
+  @override
+  String destinationPhotoSemantics(String destinationName) {
+    return 'Photo of $destinationName';
+  }
+
+  @override
+  String photoCredit(String credit) {
+    return 'Photo: $credit';
+  }
+
+  @override
+  String get video360Badge => '360° VIDEO';
+
+  @override
+  String get video360Title => 'Step inside in 360°';
+
+  @override
+  String video360Body(String channel) {
+    return 'A real 360° film by $channel. Drag the picture or turn your phone to look around.';
+  }
+
+  @override
+  String get watch360Video => 'Watch 360° video';
+
+  @override
+  String video360Unavailable(String url) {
+    return 'Couldn\'t open the video. You can find it at $url';
+  }
 }

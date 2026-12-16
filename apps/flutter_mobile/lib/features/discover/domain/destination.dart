@@ -82,6 +82,5 @@ class Destination360Video {
   final String youtubeId;
   final String channel;
 
-  Uri get watchUri =>
-      Uri.https('www.youtube.com', '/watch', {'v': youtubeId});
+  Uri get watchUri => Uri.https('www.youtube.com', '/watch', {'v': youtubeId});
 }

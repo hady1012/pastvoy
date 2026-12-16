@@ -57,8 +57,7 @@ const _destinations = <Destination>[
     location: 'Mediterranean coast',
     country: 'Israel',
     period: 'Roman and Byzantine periods',
-    summary:
-        'Herod\'s harbour city, with a seaside theatre, hippodrome and aqueduct by the waves.',
+    summary: 'Herod\'s harbour city, with a seaside theatre, hippodrome and aqueduct by the waves.',
     description: _demoDisclosure,
     category: DestinationCategory.archaeology,
     icon: Icons.waves_rounded,
@@ -77,8 +76,7 @@ const _destinations = <Destination>[
     location: 'Ma\'an Governorate',
     country: 'Jordan',
     period: 'Nabataean period',
-    summary:
-        'The rose-red Nabataean city carved into desert cliffs, reached through the narrow Siq.',
+    summary: 'The rose-red Nabataean city carved into desert cliffs, reached through the narrow Siq.',
     description: _demoDisclosure,
     category: DestinationCategory.ancientCities,
     icon: Icons.landscape_rounded,
@@ -98,8 +96,7 @@ const _destinations = <Destination>[
     location: 'Rome',
     country: 'Italy',
     period: 'Roman Imperial period',
-    summary:
-        'The great Flavian amphitheatre where crowds once gathered for games and spectacles.',
+    summary: 'The great Flavian amphitheatre where crowds once gathered for games and spectacles.',
     description: _demoDisclosure,
     category: DestinationCategory.architecture,
     icon: Icons.account_balance_rounded,
@@ -118,8 +115,7 @@ const _destinations = <Destination>[
     location: 'Jerusalem',
     country: 'Israel',
     period: 'Multiple historical periods',
-    summary:
-        'Walled lanes holding sacred sites of Judaism, Christianity and Islam, layered over millennia.',
+    summary: 'Walled lanes holding sacred sites of Judaism, Christianity and Islam, layered over millennia.',
     description: _demoDisclosure,
     category: DestinationCategory.ancientCities,
     icon: Icons.location_city_rounded,
@@ -138,8 +134,7 @@ const _destinations = <Destination>[
     location: 'Giza Plateau',
     country: 'Egypt',
     period: 'Old Kingdom of Egypt',
-    summary:
-        'The last standing wonder of the ancient world, guarded by the Great Sphinx.',
+    summary: 'The last standing wonder of the ancient world, guarded by the Great Sphinx.',
     description: _demoDisclosure,
     category: DestinationCategory.archaeology,
     icon: Icons.change_history_rounded,
@@ -159,8 +154,7 @@ const _destinations = <Destination>[
     location: 'Gilead hills',
     country: 'Jordan',
     period: 'Roman and Byzantine periods',
-    summary:
-        'One of the best preserved Roman provincial towns, with a colonnaded oval plaza.',
+    summary: 'One of the best preserved Roman provincial towns, with a colonnaded oval plaza.',
     description: _demoDisclosure,
     category: DestinationCategory.ancientCities,
     icon: Icons.view_column_rounded,
@@ -178,8 +172,7 @@ const _destinations = <Destination>[
     location: 'Athens',
     country: 'Greece',
     period: 'Classical Greece',
-    summary:
-        'The rocky citadel crowned by the Parthenon, symbol of classical Athens.',
+    summary: 'The rocky citadel crowned by the Parthenon, symbol of classical Athens.',
     description: _demoDisclosure,
     category: DestinationCategory.architecture,
     icon: Icons.temple_buddhist_rounded,
@@ -197,8 +190,7 @@ const _destinations = <Destination>[
     location: 'Bay of Naples',
     country: 'Italy',
     period: 'Roman Republic and Empire',
-    summary:
-        'A Roman town buried by Vesuvius, with streets, homes and frescoes still in place.',
+    summary: 'A Roman town buried by Vesuvius, with streets, homes and frescoes still in place.',
     description: _demoDisclosure,
     category: DestinationCategory.archaeology,
     icon: Icons.volcano_rounded,
@@ -216,8 +208,7 @@ const _destinations = <Destination>[
     location: 'Salisbury Plain',
     country: 'United Kingdom',
     period: 'Neolithic and Bronze Age',
-    summary:
-        'A prehistoric ring of giant standing stones aligned with the solstice sun.',
+    summary: 'A prehistoric ring of giant standing stones aligned with the solstice sun.',
     description: _demoDisclosure,
     category: DestinationCategory.archaeology,
     icon: Icons.blur_circular_rounded,
@@ -274,8 +265,7 @@ const _destinations = <Destination>[
     location: 'Jinshanling, near Beijing',
     country: 'China',
     period: 'Ming dynasty',
-    summary:
-        'Watchtowers and ramparts winding over mountain ridges across northern China.',
+    summary: 'Watchtowers and ramparts winding over mountain ridges across northern China.',
     description: _demoDisclosure,
     category: DestinationCategory.architecture,
     icon: Icons.fort_rounded,

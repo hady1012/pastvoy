@@ -283,69 +283,68 @@ class _HeroContent extends StatelessWidget {
   Widget build(BuildContext context) {
     const onPhoto = Colors.white;
     return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: onPhoto.withAlpha(40),
-              borderRadius: BorderRadius.circular(99),
-              border: Border.all(color: onPhoto.withAlpha(70)),
-            ),
-            child: Text(
-              localizations.homeEyebrow,
-              style: const TextStyle(
-                color: onPhoto,
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
-              ),
-            ),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            color: onPhoto.withAlpha(40),
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(color: onPhoto.withAlpha(70)),
           ),
-          const SizedBox(height: 20),
-          Text(
-            localizations.homeTagline,
-            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+          child: Text(
+            localizations.homeEyebrow,
+            style: const TextStyle(
               color: onPhoto,
-              height: 1.12,
-              letterSpacing: -0.4,
-              shadows: const [Shadow(blurRadius: 12)],
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.8,
             ),
           ),
-          const SizedBox(height: 12),
-          Text(
-            localizations.homeDescription,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              color: onPhoto.withAlpha(225),
-            ),
+        ),
+        const SizedBox(height: 20),
+        Text(
+          localizations.homeTagline,
+          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+            color: onPhoto,
+            height: 1.12,
+            letterSpacing: -0.4,
+            shadows: const [Shadow(blurRadius: 12)],
           ),
-          const SizedBox(height: 24),
-          Semantics(
-            button: true,
-            label: localizations.searchHistoricalDestinationsSemantics,
-            excludeSemantics: true,
-            child: InkWell(
-              onTap: onDiscover,
-              borderRadius: BorderRadius.circular(18),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 56),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.search_rounded),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(localizations.homeSearchPrompt)),
-                    const Icon(Icons.arrow_forward_rounded),
-                  ],
-                ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          localizations.homeDescription,
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(color: onPhoto.withAlpha(225)),
+        ),
+        const SizedBox(height: 24),
+        Semantics(
+          button: true,
+          label: localizations.searchHistoricalDestinationsSemantics,
+          excludeSemantics: true,
+          child: InkWell(
+            onTap: onDiscover,
+            borderRadius: BorderRadius.circular(18),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 56),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.search_rounded),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(localizations.homeSearchPrompt)),
+                  const Icon(Icons.arrow_forward_rounded),
+                ],
               ),
             ),
           ),
-        ],
+        ),
+      ],
     );
   }
 }

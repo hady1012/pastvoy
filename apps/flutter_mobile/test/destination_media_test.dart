@@ -9,8 +9,7 @@ import 'package:flutter_mobile/l10n/app_localizations.dart';
 
 import 'support/reveal.dart';
 
-Destination _byId(String id) => LocalDestinationRepository.instance
-    .destinations
+Destination _byId(String id) => LocalDestinationRepository.instance.destinations
     .firstWhere((destination) => destination.id == id);
 
 Future<void> _pumpDetails(WidgetTester tester, Destination destination) async {
@@ -48,7 +47,8 @@ void main() {
   });
 
   test('every destination credits an openly licensed photo', () {
-    for (final destination in LocalDestinationRepository.instance.destinations) {
+    for (final destination
+        in LocalDestinationRepository.instance.destinations) {
       final photo = destination.photo;
       expect(photo, isNotNull, reason: destination.id);
       expect(photo!.author, isNotEmpty);
@@ -87,13 +87,37 @@ void main() {
     expect(find.text('Step inside in 360°'), findsOneWidget);
     expect(find.textContaining('AirPano VR'), findsOneWidget);
 
-    // No platform handler exists in tests, so the app shows the link.
+    final opened = <String>[];
+    var canOpen = false;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      ExternalLinkLauncher.channel,
+      (call) async {
+        opened.add((call.arguments as Map)['url'] as String);
+        return canOpen;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        ExternalLinkLauncher.channel,
+        null,
+      ),
+    );
+
+    // When no app can play it, the link is shown so it can still be found.
     await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(
-      find.textContaining(petra.video360!.watchUri.toString()),
-      findsOneWidget,
-    );
+    final link = petra.video360!.watchUri.toString();
+    expect(opened, [link]);
+    expect(find.textContaining(link), findsOneWidget);
+
+    // When YouTube opens it, the app shows nothing extra.
+    canOpen = true;
+    ScaffoldMessenger.of(tester.element(button)).removeCurrentSnackBar();
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(opened, [link, link]);
+    expect(find.textContaining(link), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
