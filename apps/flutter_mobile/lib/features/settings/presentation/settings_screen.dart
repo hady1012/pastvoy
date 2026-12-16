@@ -420,6 +420,7 @@ class _SettingsCard extends StatelessWidget {
 
 String autoLockLabel(AppLocalizations localizations, int seconds) =>
     switch (seconds) {
+      0 => localizations.autoLockOff,
       10 => localizations.autoLock10Seconds,
       30 => localizations.autoLock30Seconds,
       60 => localizations.autoLock1Minute,

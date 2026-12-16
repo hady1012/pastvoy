@@ -40,7 +40,13 @@ Future<void> _pumpApp(
     TourGuyApp(
       authController: signedInAuth(service),
       lockController: lock,
-      settingsController: settings,
+      // Auto-lock is off by default; these tests turn it on (10 s).
+      settingsController:
+          settings ??
+          AppSettingsController(
+            store: MemorySettingsStore(),
+            initial: const AppSettings(autoLockSeconds: 10),
+          ),
     ),
   );
   await tester.pump();
@@ -58,6 +64,22 @@ Future<void> _unlock(WidgetTester tester, String password) async {
 }
 
 void main() {
+  testWidgets('auto-lock is off by default', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      TourGuyApp(
+        authController: signedInAuth(),
+        settingsController: AppSettingsController(
+          store: MemorySettingsStore(),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(minutes: 5));
+    expect(_lockScreen, findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
   testWidgets('locks after 10 seconds of inactivity', (tester) async {
     await _pumpApp(tester);
     expect(find.byType(HomeScreen), findsOneWidget);
@@ -330,7 +352,10 @@ void main() {
     tester,
   ) async {
     final store = MemorySettingsStore();
-    final settings = AppSettingsController(store: store);
+    final settings = AppSettingsController(
+      store: store,
+      initial: const AppSettings(autoLockSeconds: 10),
+    );
     final lock = AppLockController();
     addTearDown(lock.dispose);
     await _pumpApp(tester, settings: settings, lock: lock);
@@ -364,8 +389,10 @@ void main() {
   });
 
   test('settings only accept the offered auto-lock choices', () async {
-    expect(const AppSettings().autoLockSeconds, 10);
-    expect(AppSettings.fromMap({'auto_lock_seconds': 7}).autoLockSeconds, 10);
+    expect(const AppSettings().autoLockSeconds, 0);
+    expect(const AppSettings().autoLockEnabled, isFalse);
+    expect(AppSettings.fromMap({'auto_lock_seconds': 7}).autoLockSeconds, 0);
+    expect(AppSettings.fromMap({'auto_lock_seconds': 10}).autoLockSeconds, 10);
     expect(
       AppSettings.fromMap({'auto_lock_seconds': 300}).autoLockSeconds,
       300,

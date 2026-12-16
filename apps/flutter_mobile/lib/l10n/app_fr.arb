@@ -251,5 +251,6 @@
   "video360Title": "Entrez dans le lieu à 360°",
   "video360Body": "Un vrai film à 360° de {channel}. Faites glisser l’image ou tournez votre téléphone pour regarder autour de vous.",
   "watch360Video": "Voir la vidéo 360°",
-  "video360Unavailable": "Impossible d’ouvrir la vidéo. Vous la trouverez ici : {url}"
+  "video360Unavailable": "Impossible d’ouvrir la vidéo. Vous la trouverez ici : {url}",
+  "autoLockOff": "Désactivé"
 }
