@@ -30,10 +30,14 @@ class DestinationDetailsScreen extends StatelessWidget {
   void _startPreview(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TakeMeBackScreen(
-          destination: destination,
-          validatedPack: validatedPack,
-        ),
+        // Places with a time-travel film open it; the rest keep the
+        // Take Me Back demonstration.
+        builder: (_) => TimeTravelRepository.supports(destination.id)
+            ? TimeTravelScreen(destination: destination)
+            : TakeMeBackScreen(
+                destination: destination,
+                validatedPack: validatedPack,
+              ),
       ),
     );
   }
