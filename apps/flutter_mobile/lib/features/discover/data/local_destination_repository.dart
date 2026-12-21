@@ -47,6 +47,11 @@ const _immersiveTour = [
   '360° video tour',
   'Take Me Back preview',
 ];
+const _timeTravelTour = [
+  'Site overview',
+  'Time-travel film and 360° view',
+  'Take Me Back preview',
+];
 
 const _airPano = 'AirPano VR';
 
@@ -81,14 +86,13 @@ const _destinations = <Destination>[
     category: DestinationCategory.ancientCities,
     icon: Icons.landscape_rounded,
     accent: Color(0xFFA15D43),
-    experiences: _immersiveTour,
+    experiences: _timeTravelTour,
     featured: true,
     photo: DestinationPhoto(
       commonsFile: 'Petra_Jordan_BW_43.JPG',
       author: 'Berthold Werner',
       license: 'CC BY-SA 3.0',
     ),
-    video360: Destination360Video(youtubeId: 'z3zoJNF0EpI', channel: _airPano),
   ),
   Destination(
     id: 'colosseum-demo',
@@ -101,7 +105,7 @@ const _destinations = <Destination>[
     category: DestinationCategory.architecture,
     icon: Icons.account_balance_rounded,
     accent: Color(0xFF8D673E),
-    experiences: _siteTour,
+    experiences: _timeTravelTour,
     featured: true,
     photo: DestinationPhoto(
       commonsFile: 'Colosseum_in_Rome,_Italy_-_April_2007.jpg',
@@ -120,13 +124,12 @@ const _destinations = <Destination>[
     category: DestinationCategory.ancientCities,
     icon: Icons.location_city_rounded,
     accent: Color(0xFF65724F),
-    experiences: _immersiveTour,
+    experiences: _timeTravelTour,
     photo: DestinationPhoto(
       commonsFile: 'Jerusalem_Dome_of_the_rock_BW_14.JPG',
       author: 'Berthold Werner',
       license: 'CC BY-SA 3.0',
     ),
-    video360: Destination360Video(youtubeId: 'dtpvkWgTXGM', channel: _airPano),
   ),
   Destination(
     id: 'giza-pyramids',
@@ -139,14 +142,13 @@ const _destinations = <Destination>[
     category: DestinationCategory.archaeology,
     icon: Icons.change_history_rounded,
     accent: Color(0xFFB0813A),
-    experiences: _immersiveTour,
+    experiences: _timeTravelTour,
     featured: true,
     photo: DestinationPhoto(
       commonsFile: 'All_Gizah_Pyramids.jpg',
       author: 'Ricardo Liberato',
       license: 'CC BY-SA 2.0',
     ),
-    video360: Destination360Video(youtubeId: 'HiCX09V7iac', channel: _airPano),
   ),
   Destination(
     id: 'jerash-ruins',

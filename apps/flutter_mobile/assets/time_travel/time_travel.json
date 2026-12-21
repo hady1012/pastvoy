@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "note": "Narration is written by hand from well-established facts. Panoramas are AI reconstructions made with tool/generate_time_travel_panoramas.mjs.",
+  "places": [
+    {
+      "destinationId": "petra-demo",
+      "periods": [
+        {
+          "id": "nabataean",
+          "label": {
+            "en": "Nabataean capital · 1st century CE",
+            "he": "בירת הנבטים · המאה ה־1 לספירה"
+          },
+          "prompt": "Petra, Jordan, in the 1st century CE: the newly carved rose-red facade of Al-Khazneh (the Treasury) at the end of the narrow Siq gorge, Nabataean traders, camels and incense caravans, sandstone cliffs.",
+          "narration": {
+            "en": [
+              "Petra was the capital of the Nabataeans, Arab traders who controlled the incense and spice routes.",
+              "In the 1st century CE they carved Al-Khazneh, the Treasury, straight into the sandstone cliff, probably as a royal tomb."
+            ],
+            "he": [
+              "פטרה הייתה בירתם של הנבטים, סוחרים ערבים ששלטו בדרכי הקטורת והתבלינים.",
+              "במאה הראשונה לספירה הם חצבו את אל־ח׳זנה, האוצר, ישר בתוך צוק אבן החול, כנראה כקבר מלכותי."
+            ]
+          }
+        },
+        {
+          "id": "byzantine",
+          "label": {
+            "en": "Byzantine city · 6th century CE",
+            "he": "העיר הביזנטית · המאה ה־6 לספירה"
+          },
+          "prompt": "Petra, Jordan, in the 6th century CE: weathered Nabataean rock-cut facades, a small Byzantine church with mosaic floors, townspeople, quieter streets after earthquake damage.",
+          "narration": {
+            "en": [
+              "In 106 CE the Roman Empire annexed the Nabataean kingdom, and Petra became part of the province of Arabia.",
+              "After a great earthquake in 363 CE the city slowly declined, yet in Byzantine times churches with rich mosaics were still built here."
+            ],
+            "he": [
+              "בשנת 106 לספירה סיפחה האימפריה הרומית את ממלכת הנבטים, ופטרה הפכה לחלק מהפרובינציה ערביה.",
+              "אחרי רעידת אדמה גדולה בשנת 363 העיר דעכה לאט, אבל בתקופה הביזנטית עוד נבנו בה כנסיות עם פסיפסים עשירים."
+            ]
+          }
+        },
+        {
+          "id": "today",
+          "label": {
+            "en": "Today",
+            "he": "היום"
+          },
+          "prompt": "Petra, Jordan, today: Al-Khazneh (the Treasury) seen from the end of the Siq, visitors, Bedouin guides with camels, warm afternoon light on the pink sandstone.",
+          "narration": {
+            "en": [
+              "For centuries Petra was known mostly to local Bedouin, until the Swiss traveller Johann Ludwig Burckhardt reached it in 1812.",
+              "Since 1985 Petra has been a UNESCO World Heritage Site. Look around, and switch between the periods."
+            ],
+            "he": [
+              "במשך מאות שנים הכירו את פטרה בעיקר הבדואים המקומיים, עד שהנוסע השווייצרי יוהאן לודוויג בורקהרדט הגיע אליה ב־1812.",
+              "מאז 1985 פטרה היא אתר מורשת עולמית של אונסק״ו. הסתכלו מסביב, ועברו בין התקופות."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "destinationId": "colosseum-demo",
+      "periods": [
+        {
+          "id": "inauguration",
+          "label": {
+            "en": "Inauguration · 80 CE",
+            "he": "חנוכת האמפיתאטרון · 80 לספירה"
+          },
+          "prompt": "Rome in 80 CE, inside the newly completed Flavian Amphitheatre (Colosseum): bright travertine arches, painted stucco, the velarium sun awning, crowds of Romans in togas filling the tiers, sand arena.",
+          "narration": {
+            "en": [
+              "Emperor Vespasian began building the Flavian Amphitheatre around 70 CE, and his son Titus completed it.",
+              "It opened in 80 CE with one hundred days of games, and could hold about fifty thousand spectators."
+            ],
+            "he": [
+              "הקיסר אספסיאנוס החל לבנות את האמפיתאטרון הפלאבי בסביבות שנת 70 לספירה, ובנו טיטוס השלים אותו.",
+              "הוא נחנך בשנת 80 לספירה במאה ימים של משחקים, ויכול היה להכיל כחמישים אלף צופים."
+            ]
+          }
+        },
+        {
+          "id": "middle-ages",
+          "label": {
+            "en": "Middle Ages · 14th century",
+            "he": "ימי הביניים · המאה ה־14"
+          },
+          "prompt": "Rome in the 14th century: the Colosseum partly collapsed and overgrown with plants, makeshift medieval houses and workshops built into its arches, people carting away stone blocks.",
+          "narration": {
+            "en": [
+              "After the fall of the Western Roman Empire the games stopped, and the arena was used for housing, workshops and even as a fortress.",
+              "An earthquake in 1349 brought down part of the outer wall, and its stone was reused for buildings across Rome."
+            ],
+            "he": [
+              "אחרי נפילת האימפריה הרומית המערבית פסקו המשחקים, והזירה שימשה למגורים, לבתי מלאכה ואפילו כמבצר.",
+              "רעידת אדמה ב־1349 הפילה חלק מהחומה החיצונית, והאבנים שלה שימשו לבנייה ברחבי רומא."
+            ]
+          }
+        },
+        {
+          "id": "today",
+          "label": {
+            "en": "Today",
+            "he": "היום"
+          },
+          "prompt": "Rome today: inside the Colosseum, exposed underground hypogeum corridors, partial reconstructed arena floor, tourists on the walkways, blue sky.",
+          "narration": {
+            "en": [
+              "Today you can see the hypogeum, the underground passages where animals and gladiators waited before entering the arena.",
+              "The Colosseum is part of the historic centre of Rome, a UNESCO World Heritage Site. Look around, and switch between the periods."
+            ],
+            "he": [
+              "היום אפשר לראות את ההיפוגאום, המעברים התת־קרקעיים שבהם חיכו חיות וגלדיאטורים לפני הכניסה לזירה.",
+              "הקולוסיאום הוא חלק מהמרכז ההיסטורי של רומא, אתר מורשת עולמית של אונסק״ו. הסתכלו מסביב, ועברו בין התקופות."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "destinationId": "giza-pyramids",
+      "periods": [
+        {
+          "id": "old-kingdom",
+          "label": {
+            "en": "Old Kingdom · c. 2560 BCE",
+            "he": "הממלכה הקדומה · כ־2560 לפנה״ס"
+          },
+          "prompt": "Giza plateau, Egypt, around 2560 BCE: the Great Pyramid of Khufu newly finished with smooth gleaming white limestone casing, workers, ramps, boats on the Nile floodplain, desert light.",
+          "narration": {
+            "en": [
+              "The Great Pyramid was built for the pharaoh Khufu of the Fourth Dynasty, around 2560 BCE.",
+              "When it was finished it stood about 146 metres tall and was covered in smooth white limestone that shone in the sun."
+            ],
+            "he": [
+              "הפירמידה הגדולה נבנתה עבור פרעה ח׳ופו מהשושלת הרביעית, בסביבות 2560 לפני הספירה.",
+              "כשהושלמה היא התנשאה לגובה של כ־146 מטרים וכוסתה באבן גיר לבנה וחלקה שבהקה בשמש."
+            ]
+          }
+        },
+        {
+          "id": "middle-ages",
+          "label": {
+            "en": "Middle Ages · 14th century",
+            "he": "ימי הביניים · המאה ה־14"
+          },
+          "prompt": "Giza, Egypt, in the 14th century: the pyramids with their white casing partly stripped, exposing stepped core blocks, workers loading stones onto carts for Cairo, the Sphinx half buried in sand.",
+          "narration": {
+            "en": [
+              "Khufu's son Khafre and later Menkaure built the other two great pyramids, and the Great Sphinx was probably carved in Khafre's time.",
+              "After a strong earthquake in 1303, much of the white casing stone was taken to build Cairo, revealing the stepped blocks we see today."
+            ],
+            "he": [
+              "בנו של ח׳ופו, ח׳פרע, ואחריו מנקאורע בנו את שתי הפירמידות הגדולות האחרות, והספינקס הגדול נחצב כנראה בימי ח׳פרע.",
+              "אחרי רעידת אדמה חזקה ב־1303 נלקחה רוב אבן הציפוי הלבנה לבניית קהיר, וכך נחשפו גושי המדרגות שרואים היום."
+            ]
+          }
+        },
+        {
+          "id": "today",
+          "label": {
+            "en": "Today",
+            "he": "היום"
+          },
+          "prompt": "Giza plateau today: the three pyramids and the Great Sphinx, visitors and camels, the edge of modern Cairo on the horizon, clear desert sky.",
+          "narration": {
+            "en": [
+              "For about 3,800 years the Great Pyramid was the tallest structure built by people.",
+              "It is the only one of the Seven Wonders of the Ancient World still standing. Look around, and switch between the periods."
+            ],
+            "he": [
+              "במשך כ־3,800 שנה הייתה הפירמידה הגדולה המבנה הגבוה ביותר שבנו בני אדם.",
+              "היא היחידה משבעת פלאי תבל העתיקים שעדיין עומדת. הסתכלו מסביב, ועברו בין התקופות."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "destinationId": "jerusalem-demo",
+      "periods": [
+        {
+          "id": "second-temple",
+          "label": {
+            "en": "Second Temple period · 1st century CE",
+            "he": "ימי בית שני · המאה ה־1 לספירה"
+          },
+          "prompt": "Jerusalem in the early 1st century CE: the vast Herodian Temple Mount platform with the Second Temple, stone houses on the hills, city walls, pilgrims and markets, olive trees, warm light.",
+          "narration": {
+            "en": [
+              "Around 20 BCE King Herod greatly enlarged the platform of the Temple Mount and rebuilt the Second Temple.",
+              "In 70 CE, during the Jewish revolt against Rome, Roman forces destroyed the Temple."
+            ],
+            "he": [
+              "בסביבות שנת 20 לפני הספירה הרחיב המלך הורדוס מאוד את רחבת הר הבית ובנה מחדש את בית המקדש השני.",
+              "בשנת 70 לספירה, במהלך המרד הגדול ברומא, החריבו כוחות רומיים את בית המקדש."
+            ]
+          }
+        },
+        {
+          "id": "ottoman",
+          "label": {
+            "en": "Ottoman period · 16th century",
+            "he": "התקופה העות׳מאנית · המאה ה־16"
+          },
+          "prompt": "Jerusalem in the 16th century: freshly built Ottoman stone city walls and gates, the golden Dome of the Rock, domed stone houses, merchants and travellers on donkeys, olive groves outside the walls.",
+          "narration": {
+            "en": [
+              "The Dome of the Rock was completed in 691 CE under the Umayyad caliph Abd al-Malik.",
+              "Between 1537 and 1541 the Ottoman sultan Suleiman the Magnificent rebuilt the city walls that still surround the Old City."
+            ],
+            "he": [
+              "כיפת הסלע הושלמה בשנת 691 לספירה בימי הח׳ליף האומיי עבד אל־מלכ.",
+              "בין 1537 ל־1541 בנה מחדש הסולטן העות׳מאני סולימאן המפואר את חומות העיר, שעדיין מקיפות את העיר העתיקה."
+            ]
+          }
+        },
+        {
+          "id": "today",
+          "label": {
+            "en": "Today",
+            "he": "היום"
+          },
+          "prompt": "Jerusalem Old City today: view over the stone rooftops toward the Dome of the Rock and church domes, the Ottoman walls, visitors in narrow lanes, golden evening light.",
+          "narration": {
+            "en": [
+              "Inside the walls are places sacred to Jews, Christians and Muslims, such as the Western Wall, the Church of the Holy Sepulchre and the Dome of the Rock.",
+              "The Old City and its walls are a UNESCO World Heritage Site. Look around, and switch between the periods."
+            ],
+            "he": [
+              "בתוך החומות נמצאים מקומות קדושים ליהודים, לנוצרים ולמוסלמים, כמו הכותל המערבי, כנסיית הקבר וכיפת הסלע.",
+              "העיר העתיקה וחומותיה הן אתר מורשת עולמית של אונסק״ו. הסתכלו מסביב, ועברו בין התקופות."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "style": "Photorealistic 360-degree equirectangular panorama (2:1, full spherical view, seamless left and right edges), eye-level camera, natural daylight, historically careful reconstruction, cinematic detail. No text, no captions, no watermark, no frame, no modern objects unless the scene is present day."
+}
