@@ -77,7 +77,8 @@ void main() {
 
     // The main Take Me Back button opens the film too.
     final cta = find.byKey(const Key('take-me-back-cta'));
-    await tester.scrollUntilVisible(cta, 200);
+    await tester.ensureVisible(cta);
+    await tester.pumpAndSettle();
     await tester.tap(cta);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
