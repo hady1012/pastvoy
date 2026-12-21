@@ -115,10 +115,31 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
       }
       await Future.wait([
         widget.voice.speak(step.text, _language),
-        Future<void>.delayed(_readingTime(step.text)),
+        _pause(_readingTime(step.text)),
       ]);
     }
     if (mounted && run == _run) _explore(_place!.periods.length - 1);
+  }
+
+  Timer? _pauseTimer;
+  Completer<void>? _pauseDone;
+
+  /// A reading pause that skipping or closing the film can cut short.
+  Future<void> _pause(Duration duration) {
+    _cancelPause();
+    final done = _pauseDone = Completer<void>();
+    _pauseTimer = Timer(duration, () {
+      if (!done.isCompleted) done.complete();
+    });
+    return done.future;
+  }
+
+  void _cancelPause() {
+    _pauseTimer?.cancel();
+    _pauseTimer = null;
+    final done = _pauseDone;
+    if (done != null && !done.isCompleted) done.complete();
+    _pauseDone = null;
   }
 
   /// About 2.6 words a second, at least 3 s and at most 10 s a sentence.
@@ -130,6 +151,7 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
 
   void _explore(int periodIndex) {
     _run++;
+    _cancelPause();
     unawaited(widget.voice.stop());
     _camera.stop();
     setState(() {
@@ -142,6 +164,7 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
   @override
   void dispose() {
     _run++;
+    _cancelPause();
     unawaited(widget.voice.stop());
     _camera.dispose();
     for (final image in _images.values) {
