@@ -61,12 +61,12 @@ class TimeTravelRepository {
       supportedDestinations.contains(destinationId);
 
   Future<List<TimeTravelPlace>> loadAll() async {
-    final content =
-        jsonDecode(await _bundle.loadString(contentAsset))
-            as Map<String, dynamic>;
-    final generated =
-        jsonDecode(await _bundle.loadString(generatedAsset))
-            as Map<String, dynamic>;
+    final content = jsonDecode(
+      await _bundle.loadString(contentAsset),
+    ) as Map<String, dynamic>;
+    final generated = jsonDecode(
+      await _bundle.loadString(generatedAsset),
+    ) as Map<String, dynamic>;
     final panoramas =
         (generated['panoramas'] as Map<String, dynamic>? ?? const {});
     return [

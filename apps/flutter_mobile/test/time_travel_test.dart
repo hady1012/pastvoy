@@ -9,8 +9,7 @@ import 'package:flutter_mobile/features/time_travel/data/time_travel_repository.
 import 'package:flutter_mobile/features/time_travel/presentation/time_travel_screen.dart';
 import 'package:flutter_mobile/l10n/app_localizations.dart';
 
-Destination _byId(String id) => LocalDestinationRepository.instance
-    .destinations
+Destination _byId(String id) => LocalDestinationRepository.instance.destinations
     .firstWhere((destination) => destination.id == id);
 
 Future<void> _pump(WidgetTester tester, Widget home, {Locale? locale}) async {
@@ -24,6 +23,17 @@ Future<void> _pump(WidgetTester tester, Widget home, {Locale? locale}) async {
       home: home,
     ),
   );
+}
+
+/// Asset files load with real I/O, so give them real time, then a frame.
+Future<void> _waitForContent(WidgetTester tester) async {
+  for (var i = 0; i < 20; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    if (find.byType(CircularProgressIndicator).evaluate().isEmpty) return;
+  }
 }
 
 void main() {
@@ -55,7 +65,10 @@ void main() {
   });
 
   testWidgets('details offer the time-travel film for Petra', (tester) async {
-    await _pump(tester, DestinationDetailsScreen(destination: _byId('petra-demo')));
+    await _pump(
+      tester,
+      DestinationDetailsScreen(destination: _byId('petra-demo')),
+    );
     await tester.pumpAndSettle();
     final play = find.byKey(const Key('play-time-travel'));
     await tester.scrollUntilVisible(play, 200);
@@ -85,8 +98,7 @@ void main() {
     );
 
     await _pump(tester, TimeTravelScreen(destination: _byId('colosseum-demo')));
-    await tester.pump();
-    await tester.pump();
+    await _waitForContent(tester);
     final place = await tester.runAsync(
       () => TimeTravelRepository().forDestination('colosseum-demo'),
     );
@@ -125,8 +137,7 @@ void main() {
       TimeTravelScreen(destination: _byId('giza-pyramids')),
       locale: const Locale('he'),
     );
-    await tester.pump();
-    await tester.pump();
+    await _waitForContent(tester);
     await tester.tap(find.byKey(const Key('time-travel-skip')));
     await tester.pump();
     expect(find.byKey(const Key('time-travel-period-today')), findsOneWidget);

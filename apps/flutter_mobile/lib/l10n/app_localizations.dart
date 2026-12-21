@@ -1627,6 +1627,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off'**
   String get autoLockOff;
+
+  /// Heading of the time-travel card on details.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel back in time'**
+  String get timeTravelTitle;
+
+  /// Explains the time-travel film.
+  ///
+  /// In en, this message translates to:
+  /// **'A short film with spoken history, then a 360° view where you switch between periods.'**
+  String get timeTravelBody;
+
+  /// Button that starts the time-travel film.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the film'**
+  String get playTimeTravelFilm;
+
+  /// Skips the film and opens the 360 view.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to 360°'**
+  String get skipToPanorama;
+
+  /// Replays the time-travel film.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get replayFilm;
+
+  /// Closes the time-travel screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeFilm;
+
+  /// Badge on AI-generated period images.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reconstruction'**
+  String get aiReconstruction;
+
+  /// Shown when a period has no generated panorama.
+  ///
+  /// In en, this message translates to:
+  /// **'The 360° image for this period hasn\'t been generated yet.'**
+  String get panoramaNotGenerated;
+
+  /// Hint over the 360 view.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to look around'**
+  String get dragToLookAround;
+
+  /// Badge on cards of places with a time-travel film.
+  ///
+  /// In en, this message translates to:
+  /// **'TIME TRAVEL 360°'**
+  String get timeTravelBadge;
 }
 
 class _AppLocalizationsDelegate

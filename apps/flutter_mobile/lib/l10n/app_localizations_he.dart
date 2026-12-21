@@ -894,4 +894,35 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get autoLockOff => 'כבוי';
+
+  @override
+  String get timeTravelTitle => 'מסע בזמן';
+
+  @override
+  String get timeTravelBody =>
+      'סרט קצר עם קריינות היסטורית, ואחריו תצפית 360° שבה עוברים בין התקופות.';
+
+  @override
+  String get playTimeTravelFilm => 'הפעלת הסרט';
+
+  @override
+  String get skipToPanorama => 'דילוג ל־360°';
+
+  @override
+  String get replayFilm => 'הפעלה מחדש';
+
+  @override
+  String get closeFilm => 'סגירה';
+
+  @override
+  String get aiReconstruction => 'שחזור AI';
+
+  @override
+  String get panoramaNotGenerated => 'תמונת ה־360° של התקופה הזו עוד לא נוצרה.';
+
+  @override
+  String get dragToLookAround => 'גררו כדי להסתכל מסביב';
+
+  @override
+  String get timeTravelBadge => 'מסע בזמן 360°';
 }

@@ -910,4 +910,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get autoLockOff => 'متوقف';
+
+  @override
+  String get timeTravelTitle => 'سافر عبر الزمن';
+
+  @override
+  String get timeTravelBody =>
+      'فيلم قصير مع سرد تاريخي، ثم مشهد بزاوية 360° تتنقل فيه بين الحقب.';
+
+  @override
+  String get playTimeTravelFilm => 'شغّل الفيلم';
+
+  @override
+  String get skipToPanorama => 'انتقل إلى 360°';
+
+  @override
+  String get replayFilm => 'إعادة التشغيل';
+
+  @override
+  String get closeFilm => 'إغلاق';
+
+  @override
+  String get aiReconstruction => 'إعادة بناء بالذكاء الاصطناعي';
+
+  @override
+  String get panoramaNotGenerated => 'لم يتم إنشاء صورة 360° لهذه الحقبة بعد.';
+
+  @override
+  String get dragToLookAround => 'اسحب للنظر حولك';
+
+  @override
+  String get timeTravelBadge => 'سفر عبر الزمن 360°';
 }
