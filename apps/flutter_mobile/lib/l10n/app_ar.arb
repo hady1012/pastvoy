@@ -252,5 +252,15 @@
   "video360Body": "فيلم حقيقي بزاوية 360° من {channel}. اسحب الصورة أو حرّك هاتفك للنظر حولك.",
   "watch360Video": "شاهد فيديو 360°",
   "video360Unavailable": "تعذّر فتح الفيديو. يمكنك العثور عليه على {url}",
-  "autoLockOff": "متوقف"
+  "autoLockOff": "متوقف",
+  "timeTravelTitle": "سافر عبر الزمن",
+  "timeTravelBody": "فيلم قصير مع سرد تاريخي، ثم مشهد بزاوية 360° تتنقل فيه بين الحقب.",
+  "playTimeTravelFilm": "شغّل الفيلم",
+  "skipToPanorama": "انتقل إلى 360°",
+  "replayFilm": "إعادة التشغيل",
+  "closeFilm": "إغلاق",
+  "aiReconstruction": "إعادة بناء بالذكاء الاصطناعي",
+  "panoramaNotGenerated": "لم يتم إنشاء صورة 360° لهذه الحقبة بعد.",
+  "dragToLookAround": "اسحب للنظر حولك",
+  "timeTravelBadge": "سفر عبر الزمن 360°"
 }

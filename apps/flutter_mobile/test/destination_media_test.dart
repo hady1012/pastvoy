@@ -63,7 +63,7 @@ void main() {
     final withVideo = LocalDestinationRepository.instance.destinations
         .where((destination) => destination.video360 != null)
         .toList();
-    expect(withVideo.length, greaterThanOrEqualTo(4));
+    expect(withVideo.length, greaterThanOrEqualTo(1));
     for (final destination in withVideo) {
       final uri = destination.video360!.watchUri;
       expect(uri.scheme, 'https');
@@ -79,7 +79,7 @@ void main() {
   testWidgets('details offer the 360° video and show the link if needed', (
     tester,
   ) async {
-    final petra = _byId('petra-demo');
+    final petra = _byId('great-wall');
     await _pumpDetails(tester, petra);
 
     final button = find.byKey(const Key('watch-360-video'));

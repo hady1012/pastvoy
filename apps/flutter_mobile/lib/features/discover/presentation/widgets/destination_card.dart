@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
+import '../../../time_travel/data/time_travel_repository.dart';
 import '../../domain/destination.dart';
 import 'destination_artwork.dart';
 
@@ -40,7 +41,12 @@ class DestinationCard extends StatelessWidget {
                         icon: Icons.public_rounded,
                         label: destination.country,
                       ),
-                      if (destination.video360 != null)
+                      if (TimeTravelRepository.supports(destination.id))
+                        PhotoPill(
+                          icon: Icons.history_toggle_off_rounded,
+                          label: localizations.timeTravelBadge,
+                        )
+                      else if (destination.video360 != null)
                         PhotoPill(
                           icon: Icons.threesixty_rounded,
                           label: localizations.video360Badge,

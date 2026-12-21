@@ -909,4 +909,36 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get autoLockOff => 'Off';
+
+  @override
+  String get timeTravelTitle => 'Travel back in time';
+
+  @override
+  String get timeTravelBody =>
+      'A short film with spoken history, then a 360° view where you switch between periods.';
+
+  @override
+  String get playTimeTravelFilm => 'Play the film';
+
+  @override
+  String get skipToPanorama => 'Skip to 360°';
+
+  @override
+  String get replayFilm => 'Replay';
+
+  @override
+  String get closeFilm => 'Close';
+
+  @override
+  String get aiReconstruction => 'AI reconstruction';
+
+  @override
+  String get panoramaNotGenerated =>
+      'The 360° image for this period hasn\'t been generated yet.';
+
+  @override
+  String get dragToLookAround => 'Drag to look around';
+
+  @override
+  String get timeTravelBadge => 'TIME TRAVEL 360°';
 }

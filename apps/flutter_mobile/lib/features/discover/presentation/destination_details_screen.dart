@@ -8,6 +8,8 @@ import '../../quiz/data/local_quiz_repository.dart';
 import '../../quiz/presentation/quiz_progress_controller.dart';
 import '../../quiz/presentation/quiz_screen.dart';
 import '../../recently_viewed/presentation/recently_viewed_controller.dart';
+import '../../time_travel/data/time_travel_repository.dart';
+import '../../time_travel/presentation/time_travel_screen.dart';
 import '../../visit_notes/presentation/visit_notes_controller.dart';
 import '../../visit_notes/presentation/visit_notes_widgets.dart';
 import '../domain/destination.dart';
@@ -169,7 +171,10 @@ class DestinationDetailsScreen extends StatelessWidget {
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],
-                        if (destination.video360 != null) ...[
+                        if (TimeTravelRepository.supports(destination.id)) ...[
+                          const SizedBox(height: 22),
+                          _TimeTravelCard(destination: destination),
+                        ] else if (destination.video360 != null) ...[
                           const SizedBox(height: 22),
                           _Video360Card(
                             destination: destination,
@@ -253,6 +258,89 @@ class DestinationDetailsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TimeTravelCard extends StatelessWidget {
+  const _TimeTravelCard({required this.destination});
+
+  final Destination destination;
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(26),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [
+            Color.lerp(destination.accent, Colors.black, 0.45)!,
+            destination.accent,
+          ],
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withAlpha(36),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.history_toggle_off_rounded,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    localizations.timeTravelTitle,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              localizations.timeTravelBody,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: Colors.white.withAlpha(230),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const Key('play-time-travel'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: destination.accent,
+                ),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => TimeTravelScreen(destination: destination),
+                  ),
+                ),
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: Text(localizations.playTimeTravelFilm),
               ),
             ),
           ],

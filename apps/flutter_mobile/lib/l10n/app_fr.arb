@@ -252,5 +252,15 @@
   "video360Body": "Un vrai film à 360° de {channel}. Faites glisser l’image ou tournez votre téléphone pour regarder autour de vous.",
   "watch360Video": "Voir la vidéo 360°",
   "video360Unavailable": "Impossible d’ouvrir la vidéo. Vous la trouverez ici : {url}",
-  "autoLockOff": "Désactivé"
+  "autoLockOff": "Désactivé",
+  "timeTravelTitle": "Voyage dans le temps",
+  "timeTravelBody": "Un court film raconté, puis une vue à 360° pour passer d’une époque à l’autre.",
+  "playTimeTravelFilm": "Lancer le film",
+  "skipToPanorama": "Passer à la vue 360°",
+  "replayFilm": "Revoir",
+  "closeFilm": "Fermer",
+  "aiReconstruction": "Reconstitution par IA",
+  "panoramaNotGenerated": "L’image à 360° de cette époque n’a pas encore été générée.",
+  "dragToLookAround": "Faites glisser pour regarder autour",
+  "timeTravelBadge": "VOYAGE DANS LE TEMPS 360°"
 }

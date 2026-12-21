@@ -252,5 +252,15 @@
   "video360Body": "סרט 360° אמיתי מאת {channel}. גררו את התמונה או סובבו את הטלפון כדי להסתכל מסביב.",
   "watch360Video": "צפייה בווידאו 360°",
   "video360Unavailable": "לא ניתן לפתוח את הסרטון. אפשר למצוא אותו בכתובת {url}",
-  "autoLockOff": "כבוי"
+  "autoLockOff": "כבוי",
+  "timeTravelTitle": "מסע בזמן",
+  "timeTravelBody": "סרט קצר עם קריינות היסטורית, ואחריו תצפית 360° שבה עוברים בין התקופות.",
+  "playTimeTravelFilm": "הפעלת הסרט",
+  "skipToPanorama": "דילוג ל־360°",
+  "replayFilm": "הפעלה מחדש",
+  "closeFilm": "סגירה",
+  "aiReconstruction": "שחזור AI",
+  "panoramaNotGenerated": "תמונת ה־360° של התקופה הזו עוד לא נוצרה.",
+  "dragToLookAround": "גררו כדי להסתכל מסביב",
+  "timeTravelBadge": "מסע בזמן 360°"
 }

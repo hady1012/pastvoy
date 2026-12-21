@@ -544,5 +544,45 @@
   "autoLockOff": "Off",
   "@autoLockOff": {
     "description": "Auto-lock choice that turns the app lock off."
+  },
+  "timeTravelTitle": "Travel back in time",
+  "@timeTravelTitle": {
+    "description": "Heading of the time-travel card on details."
+  },
+  "timeTravelBody": "A short film with spoken history, then a 360° view where you switch between periods.",
+  "@timeTravelBody": {
+    "description": "Explains the time-travel film."
+  },
+  "playTimeTravelFilm": "Play the film",
+  "@playTimeTravelFilm": {
+    "description": "Button that starts the time-travel film."
+  },
+  "skipToPanorama": "Skip to 360°",
+  "@skipToPanorama": {
+    "description": "Skips the film and opens the 360 view."
+  },
+  "replayFilm": "Replay",
+  "@replayFilm": {
+    "description": "Replays the time-travel film."
+  },
+  "closeFilm": "Close",
+  "@closeFilm": {
+    "description": "Closes the time-travel screen."
+  },
+  "aiReconstruction": "AI reconstruction",
+  "@aiReconstruction": {
+    "description": "Badge on AI-generated period images."
+  },
+  "panoramaNotGenerated": "The 360° image for this period hasn't been generated yet.",
+  "@panoramaNotGenerated": {
+    "description": "Shown when a period has no generated panorama."
+  },
+  "dragToLookAround": "Drag to look around",
+  "@dragToLookAround": {
+    "description": "Hint over the 360 view."
+  },
+  "timeTravelBadge": "TIME TRAVEL 360°",
+  "@timeTravelBadge": {
+    "description": "Badge on cards of places with a time-travel film."
   }
 }
