@@ -74,6 +74,17 @@ void main() {
     await tester.scrollUntilVisible(play, 200);
     expect(play, findsOneWidget);
     expect(find.byKey(const Key('watch-360-video')), findsNothing);
+
+    // The main Take Me Back button opens the film too.
+    final cta = find.byKey(const Key('take-me-back-cta'));
+    await tester.ensureVisible(cta);
+    await tester.pumpAndSettle();
+    await tester.tap(cta);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(TimeTravelScreen), findsOneWidget);
+    await tester.tap(find.byKey(const Key('time-travel-close')));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('film narrates each period, then opens the period switcher', (

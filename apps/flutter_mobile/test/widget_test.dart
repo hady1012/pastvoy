@@ -343,10 +343,10 @@ void main() {
       );
       await tester.enterText(
         find.byKey(const Key('destination-search')),
-        'Petra',
+        'Pompeii',
       );
       await tester.pump();
-      await tester.tap(find.text('Petra').last);
+      await tester.tap(find.text('Pompeii').last);
       await tester.pumpAndSettle();
 
       final cta = find.byKey(const Key('take-me-back-cta'));
