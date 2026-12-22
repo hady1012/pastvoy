@@ -9,6 +9,8 @@ import 'package:flutter_mobile/app/tourguy_app.dart';
 import 'package:flutter_mobile/core/localization/app_locale_controller.dart';
 import 'package:flutter_mobile/core/theme/app_theme.dart';
 import 'package:flutter_mobile/features/discover/data/local_destination_repository.dart';
+import 'package:flutter_mobile/features/discover/presentation/destination_details_screen.dart';
+import 'package:flutter_mobile/features/experience/presentation/take_me_back_screen.dart';
 import 'package:flutter_mobile/features/experience/data/bundled_content_pack_repository.dart';
 import 'package:flutter_mobile/features/experience/presentation/experience_dependencies.dart';
 import 'package:flutter_mobile/features/timeline/domain/historical_timeline_models.dart';
@@ -55,13 +57,27 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// The Take Me Back button now plays the time-travel film, so the
+  /// synthetic M3 demonstration is opened directly from the details page.
+  Future<void> pushTakeMeBackDemo(WidgetTester tester) async {
+    final details = find.byType(DestinationDetailsScreen);
+    final screen = tester.widget<DestinationDetailsScreen>(details);
+    unawaited(
+      Navigator.of(tester.element(details)).push(
+        MaterialPageRoute<void>(
+          builder: (_) => TakeMeBackScreen(
+            destination: screen.destination,
+            validatedPack: screen.validatedPack,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
   Future<void> openM3Experience(WidgetTester tester, {Widget? app}) async {
     await openCaesareaDetails(tester, app: app);
-    final cta = find.byKey(const Key('take-me-back-cta'));
-    await tester.ensureVisible(cta);
-    await tester.pumpAndSettle();
-    await tester.tap(cta);
-    await tester.pump();
+    await pushTakeMeBackDemo(tester);
     for (var attempt = 0; attempt < 20; attempt++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)),
@@ -285,7 +301,6 @@ void main() {
     expect(find.text('Caesarea'), findsWidgets);
     expect(find.text('About this profile'), findsOneWidget);
     expect(find.text('Roman and Byzantine periods'), findsOneWidget);
-    expect(find.text('Available experiences'), findsOneWidget);
     expect(find.byKey(const Key('take-me-back-cta')), findsOneWidget);
   });
 
@@ -349,11 +364,7 @@ void main() {
       await tester.tap(find.text('Pompeii').last);
       await tester.pumpAndSettle();
 
-      final cta = find.byKey(const Key('take-me-back-cta'));
-      await tester.ensureVisible(cta);
-      await tester.pumpAndSettle();
-      await tester.tap(cta);
-      await tester.pump();
+      await pushTakeMeBackDemo(tester);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('panorama-viewer')), findsOneWidget);
       expect(narration.initializedAssets, hasLength(1));

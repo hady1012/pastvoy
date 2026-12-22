@@ -22,9 +22,12 @@ class TimeTravelPeriod {
   final String? imageAsset;
   final String? model;
 
-  /// Narration is written in English and Hebrew; other languages use English.
+  /// Narration is written in English, Hebrew, Arabic and French; the app's
+  /// other languages use English.
+  static const narrationLanguages = {'en', 'he', 'ar', 'fr'};
+
   static String narrationLanguage(String languageCode) =>
-      languageCode == 'he' ? 'he' : 'en';
+      narrationLanguages.contains(languageCode) ? languageCode : 'en';
 
   String label(String languageCode) =>
       labels[narrationLanguage(languageCode)] ?? labels['en'] ?? id;
@@ -51,28 +54,40 @@ class TimeTravelRepository {
   /// Destinations that have a time-travel film (kept in step with the JSON by
   /// a test, so screens can decide synchronously whether to offer it).
   static const supportedDestinations = {
+    'caesarea-demo',
     'petra-demo',
     'colosseum-demo',
-    'giza-pyramids',
     'jerusalem-demo',
+    'giza-pyramids',
+    'jerash-ruins',
+    'acropolis-athens',
+    'pompeii-ruins',
+    'stonehenge',
+    'machu-picchu',
+    'angkor-wat',
+    'great-wall',
   };
 
   static bool supports(String destinationId) =>
       supportedDestinations.contains(destinationId);
 
   Future<List<TimeTravelPlace>> loadAll() async {
-    final content = jsonDecode(
-      await _bundle.loadString(contentAsset),
-    ) as Map<String, dynamic>;
-    final generated = jsonDecode(
-      await _bundle.loadString(generatedAsset),
-    ) as Map<String, dynamic>;
+    final content = await _loadJson(contentAsset);
+    final generated = await _loadJson(generatedAsset);
     final panoramas =
         (generated['panoramas'] as Map<String, dynamic>? ?? const {});
     return [
       for (final place in content['places'] as List<dynamic>)
         _place(place as Map<String, dynamic>, panoramas),
     ];
+  }
+
+  /// Reads and decodes on this isolate (loadString would hand files over
+  /// 50 KB to a background isolate, which tests cannot wait for).
+  Future<Map<String, dynamic>> _loadJson(String asset) async {
+    final data = await _bundle.load(asset);
+    return jsonDecode(utf8.decode(data.buffer.asUint8List()))
+        as Map<String, dynamic>;
   }
 
   Future<TimeTravelPlace?> forDestination(String destinationId) async {

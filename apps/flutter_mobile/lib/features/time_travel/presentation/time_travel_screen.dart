@@ -302,10 +302,12 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
         ),
         SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 64, 20, 28),
+            padding: const EdgeInsets.fromLTRB(20, 60, 20, 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                _StoryProgress(count: _steps.length, current: _step),
+                const SizedBox(height: 14),
                 _PeriodTitle(
                   label: period.label(_language),
                   badge: _badgeFor(image, localizations),
@@ -326,14 +328,6 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
                       ),
                     ),
                   ),
-                const SizedBox(height: 18),
-                LinearProgressIndicator(
-                  value: _steps.isEmpty ? 0 : (_step + 1) / _steps.length,
-                  color: Colors.white,
-                  backgroundColor: Colors.white24,
-                  minHeight: 3,
-                  borderRadius: BorderRadius.circular(99),
-                ),
               ],
             ),
           ),
@@ -400,21 +394,6 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
                   ),
                 ],
                 const Spacer(),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: Colors.black54,
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Text(
-                      period.lines(_language).join(' '),
-                      key: const Key('time-travel-period-story'),
-                      style: const TextStyle(color: Colors.white, height: 1.35),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -435,6 +414,35 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// Story-style progress: one thin bar per narrated sentence.
+class _StoryProgress extends StatelessWidget {
+  const _StoryProgress({required this.count, required this.current});
+
+  final int count;
+  final int current;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        for (var i = 0; i < count; i++) ...[
+          if (i > 0) const SizedBox(width: 4),
+          Expanded(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              height: 3,
+              decoration: BoxDecoration(
+                color: i <= current ? Colors.white : Colors.white30,
+                borderRadius: BorderRadius.circular(99),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }
