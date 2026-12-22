@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobile/app/tourguy_app.dart';
 import 'package:flutter_mobile/core/localization/app_locale_controller.dart';
 import 'package:flutter_mobile/core/storage/key_value_store.dart';
+import 'package:flutter_mobile/features/discover/data/local_destination_repository.dart';
 import 'package:flutter_mobile/features/visit_notes/presentation/visit_notes_controller.dart';
+import 'package:flutter_mobile/features/visit_notes/presentation/visit_notes_widgets.dart';
+import 'package:flutter_mobile/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/reveal.dart';
@@ -121,5 +124,41 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('search filters visit notes by place or text', (tester) async {
+    final controller = VisitNotesController(MemoryKeyValueStore());
+    addTearDown(controller.dispose);
+    await controller.load();
+    await controller.save('petra-demo', 'Walked the Siq at dawn');
+    await controller.save('stonehenge', 'Windy and cold');
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: VisitNotesScreen(
+          repository: LocalDestinationRepository.instance,
+          controller: controller,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('note-petra-demo')), findsOneWidget);
+    expect(find.byKey(const ValueKey('note-stonehenge')), findsOneWidget);
+
+    final search = find.byKey(const Key('visit-notes-search'));
+    await tester.enterText(search, 'siq');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('note-petra-demo')), findsOneWidget);
+    expect(find.byKey(const ValueKey('note-stonehenge')), findsNothing);
+
+    await tester.enterText(search, 'stoneh');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('note-stonehenge')), findsOneWidget);
+    expect(find.byKey(const ValueKey('note-petra-demo')), findsNothing);
+
+    await tester.enterText(search, 'nothing like this');
+    await tester.pump();
+    expect(find.byKey(const Key('visit-notes-no-matches')), findsOneWidget);
   });
 }

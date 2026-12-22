@@ -165,8 +165,8 @@ class _EditNoteDialogState extends State<_EditNoteDialog> {
   }
 }
 
-/// List of every destination that has a note.
-class VisitNotesScreen extends StatelessWidget {
+/// List of every destination that has a note, with search.
+class VisitNotesScreen extends StatefulWidget {
   const VisitNotesScreen({
     required this.repository,
     required this.controller,
@@ -179,8 +179,27 @@ class VisitNotesScreen extends StatelessWidget {
   final ValidatedContentPack? validatedPack;
 
   @override
+  State<VisitNotesScreen> createState() => _VisitNotesScreenState();
+}
+
+class _VisitNotesScreenState extends State<VisitNotesScreen> {
+  String _query = '';
+
+  /// A note matches when its text or its place's name contains the query.
+  bool _matches(Destination destination) {
+    final query = _query.trim().toLowerCase();
+    if (query.isEmpty) return true;
+    final note = widget.controller.noteFor(destination.id) ?? '';
+    return destination.name.toLowerCase().contains(query) ||
+        note.toLowerCase().contains(query);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
+    final repository = widget.repository;
+    final controller = widget.controller;
+    final validatedPack = widget.validatedPack;
     final catalog = {for (final item in repository.destinations) item.id: item};
     return Scaffold(
       appBar: AppBar(title: Text(strings.visitNotesTitle)),
@@ -205,8 +224,22 @@ class VisitNotesScreen extends StatelessWidget {
                         strings.visitNotesListEmpty,
                         key: const Key('visit-notes-empty'),
                       )
-                    else
-                      for (final destination in entries)
+                    else ...[
+                      TextField(
+                        key: const Key('visit-notes-search'),
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(Icons.search_rounded),
+                          hintText: strings.visitNotesSearchHint,
+                        ),
+                        onChanged: (value) => setState(() => _query = value),
+                      ),
+                      const SizedBox(height: 12),
+                      if (!entries.any(_matches))
+                        Text(
+                          strings.visitNotesNoMatches,
+                          key: const Key('visit-notes-no-matches'),
+                        ),
+                      for (final destination in entries.where(_matches))
                         Card(
                           child: ListTile(
                             key: ValueKey('note-${destination.id}'),
@@ -227,6 +260,7 @@ class VisitNotesScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+                    ],
                   ],
                 );
               },

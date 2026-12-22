@@ -977,4 +977,37 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get shareCopied => 'הועתק לשיתוף';
+
+  @override
+  String get visitedToggle => 'הייתי כאן';
+
+  @override
+  String get visitedMarked => 'ביקרתי';
+
+  @override
+  String visitedProgress(int count, int total) {
+    return 'ביקרת ב-$count מתוך $total מקומות';
+  }
+
+  @override
+  String get visitedSaveFailed => 'השמירה נכשלה. נסו שוב.';
+
+  @override
+  String get quizReviewTitle => 'סקירת התשובות שלך';
+
+  @override
+  String quizYourAnswer(String answer) {
+    return 'התשובה שלך: $answer';
+  }
+
+  @override
+  String quizCorrectAnswer(String answer) {
+    return 'התשובה הנכונה: $answer';
+  }
+
+  @override
+  String get visitNotesSearchHint => 'חיפוש בהערות שלך';
+
+  @override
+  String get visitNotesNoMatches => 'אין הערות שמתאימות לחיפוש.';
 }

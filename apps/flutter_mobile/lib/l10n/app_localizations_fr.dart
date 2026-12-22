@@ -1008,4 +1008,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareCopied => 'Copié pour partager';
+
+  @override
+  String get visitedToggle => 'J\'y suis allé';
+
+  @override
+  String get visitedMarked => 'Visité';
+
+  @override
+  String visitedProgress(int count, int total) {
+    return '$count lieux visités sur $total';
+  }
+
+  @override
+  String get visitedSaveFailed => 'Échec de l\'enregistrement. Réessayez.';
+
+  @override
+  String get quizReviewTitle => 'Revoir vos réponses';
+
+  @override
+  String quizYourAnswer(String answer) {
+    return 'Votre réponse : $answer';
+  }
+
+  @override
+  String quizCorrectAnswer(String answer) {
+    return 'Bonne réponse : $answer';
+  }
+
+  @override
+  String get visitNotesSearchHint => 'Rechercher dans vos notes';
+
+  @override
+  String get visitNotesNoMatches =>
+      'Aucune note ne correspond à votre recherche.';
 }

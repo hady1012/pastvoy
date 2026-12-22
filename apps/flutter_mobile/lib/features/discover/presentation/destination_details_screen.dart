@@ -303,13 +303,15 @@ class _VisitedButton extends StatelessWidget {
             visited: !visited,
           );
           if (!ok && context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(strings.visitedSaveFailed)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(strings.visitedSaveFailed)));
           }
         },
         icon: Icon(
-          visited ? Icons.check_circle_rounded : Icons.add_location_alt_outlined,
+          visited
+              ? Icons.check_circle_rounded
+              : Icons.add_location_alt_outlined,
         ),
         label: Text(visited ? strings.visitedMarked : strings.visitedToggle),
       ),

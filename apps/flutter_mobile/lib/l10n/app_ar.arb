@@ -285,5 +285,7 @@
   "visitedSaveFailed": "تعذّر الحفظ. حاول مرة أخرى.",
   "quizReviewTitle": "راجع إجاباتك",
   "quizYourAnswer": "إجابتك: {answer}",
-  "quizCorrectAnswer": "الإجابة الصحيحة: {answer}"
+  "quizCorrectAnswer": "الإجابة الصحيحة: {answer}",
+  "visitNotesSearchHint": "ابحث في ملاحظاتك",
+  "visitNotesNoMatches": "لا توجد ملاحظات تطابق بحثك."
 }

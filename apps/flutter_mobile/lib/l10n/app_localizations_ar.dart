@@ -994,4 +994,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareCopied => 'تم النسخ للمشاركة';
+
+  @override
+  String get visitedToggle => 'زرت هذا المكان';
+
+  @override
+  String get visitedMarked => 'تمت الزيارة';
+
+  @override
+  String visitedProgress(int count, int total) {
+    return 'زرت $count من $total أماكن';
+  }
+
+  @override
+  String get visitedSaveFailed => 'تعذّر الحفظ. حاول مرة أخرى.';
+
+  @override
+  String get quizReviewTitle => 'راجع إجاباتك';
+
+  @override
+  String quizYourAnswer(String answer) {
+    return 'إجابتك: $answer';
+  }
+
+  @override
+  String quizCorrectAnswer(String answer) {
+    return 'الإجابة الصحيحة: $answer';
+  }
+
+  @override
+  String get visitNotesSearchHint => 'ابحث في ملاحظاتك';
+
+  @override
+  String get visitNotesNoMatches => 'لا توجد ملاحظات تطابق بحثك.';
 }

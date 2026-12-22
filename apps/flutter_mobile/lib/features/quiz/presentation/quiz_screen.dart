@@ -240,7 +240,9 @@ class _ReviewCard extends StatelessWidget {
               children: [
                 Icon(
                   correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
-                  color: correct ? Colors.green.shade700 : theme.colorScheme.error,
+                  color: correct
+                      ? Colors.green.shade700
+                      : theme.colorScheme.error,
                 ),
                 const SizedBox(width: 10),
                 Expanded(

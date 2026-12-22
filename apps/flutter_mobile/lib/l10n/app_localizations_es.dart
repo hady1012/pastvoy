@@ -994,4 +994,37 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareCopied => 'Copied to share';
+
+  @override
+  String get visitedToggle => 'I\'ve been here';
+
+  @override
+  String get visitedMarked => 'Visited';
+
+  @override
+  String visitedProgress(int count, int total) {
+    return 'Visited $count of $total places';
+  }
+
+  @override
+  String get visitedSaveFailed => 'Couldn\'t save. Try again.';
+
+  @override
+  String get quizReviewTitle => 'Review your answers';
+
+  @override
+  String quizYourAnswer(String answer) {
+    return 'Your answer: $answer';
+  }
+
+  @override
+  String quizCorrectAnswer(String answer) {
+    return 'Correct answer: $answer';
+  }
+
+  @override
+  String get visitNotesSearchHint => 'Search your notes';
+
+  @override
+  String get visitNotesNoMatches => 'No notes match your search.';
 }

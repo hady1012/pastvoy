@@ -1783,6 +1783,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied to share'**
   String get shareCopied;
+
+  /// No description provided for @visitedToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve been here'**
+  String get visitedToggle;
+
+  /// No description provided for @visitedMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited'**
+  String get visitedMarked;
+
+  /// No description provided for @visitedProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited {count} of {total} places'**
+  String visitedProgress(int count, int total);
+
+  /// No description provided for @visitedSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Try again.'**
+  String get visitedSaveFailed;
+
+  /// No description provided for @quizReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your answers'**
+  String get quizReviewTitle;
+
+  /// No description provided for @quizYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer: {answer}'**
+  String quizYourAnswer(String answer);
+
+  /// No description provided for @quizCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {answer}'**
+  String quizCorrectAnswer(String answer);
+
+  /// No description provided for @visitNotesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your notes'**
+  String get visitNotesSearchHint;
+
+  /// No description provided for @visitNotesNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes match your search.'**
+  String get visitNotesNoMatches;
 }
 
 class _AppLocalizationsDelegate

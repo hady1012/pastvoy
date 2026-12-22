@@ -285,5 +285,7 @@
   "visitedSaveFailed": "השמירה נכשלה. נסו שוב.",
   "quizReviewTitle": "סקירת התשובות שלך",
   "quizYourAnswer": "התשובה שלך: {answer}",
-  "quizCorrectAnswer": "התשובה הנכונה: {answer}"
+  "quizCorrectAnswer": "התשובה הנכונה: {answer}",
+  "visitNotesSearchHint": "חיפוש בהערות שלך",
+  "visitNotesNoMatches": "אין הערות שמתאימות לחיפוש."
 }

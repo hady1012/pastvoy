@@ -285,5 +285,7 @@
   "visitedSaveFailed": "Échec de l'enregistrement. Réessayez.",
   "quizReviewTitle": "Revoir vos réponses",
   "quizYourAnswer": "Votre réponse : {answer}",
-  "quizCorrectAnswer": "Bonne réponse : {answer}"
+  "quizCorrectAnswer": "Bonne réponse : {answer}",
+  "visitNotesSearchHint": "Rechercher dans vos notes",
+  "visitNotesNoMatches": "Aucune note ne correspond à votre recherche."
 }

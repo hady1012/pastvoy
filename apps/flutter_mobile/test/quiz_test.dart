@@ -173,7 +173,9 @@ void main() {
     await reveal(tester, review, delta: 200);
     expect(find.byKey(const Key('quiz-review')), findsOneWidget);
     expect(
-      find.text('Your answer: ${questions[2].options[questions[2].correctIndex]}'),
+      find.text(
+        'Your answer: ${questions[2].options[questions[2].correctIndex]}',
+      ),
       findsOneWidget,
     );
     expect(find.byKey(const Key('quiz-new-best')), findsOneWidget);

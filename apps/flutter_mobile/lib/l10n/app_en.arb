@@ -668,5 +668,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "visitNotesSearchHint": "Search your notes",
+  "visitNotesNoMatches": "No notes match your search."
 }
