@@ -273,5 +273,7 @@
   "settingsNarrationSpeedDescription": "مدى سرعة كلام الراوي في الفيلم.",
   "narrationSpeedSlow": "بطيء",
   "narrationSpeedNormal": "عادي",
-  "narrationSpeedFast": "سريع"
+  "narrationSpeedFast": "سريع",
+  "getDirections": "الاتجاهات",
+  "directionsUnavailable": "تعذّر فتح الخرائط على هذا الهاتف."
 }

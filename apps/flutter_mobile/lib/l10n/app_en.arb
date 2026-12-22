@@ -618,5 +618,7 @@
   "settingsNarrationSpeedDescription": "How fast the film narrator speaks.",
   "narrationSpeedSlow": "Slow",
   "narrationSpeedNormal": "Normal",
-  "narrationSpeedFast": "Fast"
+  "narrationSpeedFast": "Fast",
+  "getDirections": "Get directions",
+  "directionsUnavailable": "Couldn't open maps on this phone."
 }

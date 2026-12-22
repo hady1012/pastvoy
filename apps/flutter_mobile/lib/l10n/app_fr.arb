@@ -273,5 +273,7 @@
   "settingsNarrationSpeedDescription": "La vitesse à laquelle parle le narrateur du film.",
   "narrationSpeedSlow": "Lente",
   "narrationSpeedNormal": "Normale",
-  "narrationSpeedFast": "Rapide"
+  "narrationSpeedFast": "Rapide",
+  "getDirections": "Itinéraire",
+  "directionsUnavailable": "Impossible d'ouvrir les cartes sur ce téléphone."
 }

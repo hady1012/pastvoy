@@ -10,6 +10,7 @@ import '../../recently_viewed/presentation/recently_viewed_controller.dart';
 import '../../time_travel/presentation/time_travel_screen.dart';
 import '../../visit_notes/presentation/visit_notes_controller.dart';
 import '../../visit_notes/presentation/visit_notes_widgets.dart';
+import '../data/destination_coordinates.dart';
 import '../domain/destination.dart';
 import 'saved_destinations_controller.dart';
 import 'widgets/destination_artwork.dart';
@@ -23,6 +24,16 @@ class DestinationDetailsScreen extends StatelessWidget {
 
   final Destination destination;
   final ValidatedContentPack? validatedPack;
+
+  Future<void> _openDirections(BuildContext context, GeoPoint point) async {
+    final message = AppLocalizations.of(context).directionsUnavailable;
+    final opened = await ExternalLinkLauncher.open(point.directionsUri);
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
+    }
+  }
 
   void _startPreview(BuildContext context) {
     Navigator.of(context).push(
@@ -178,6 +189,19 @@ class DestinationDetailsScreen extends StatelessWidget {
                             label: Text(localizations.takeMeBack),
                           ),
                         ),
+                        if (DestinationCoordinates.of(destination.id)
+                            case final point?) ...[
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              key: const Key('open-directions'),
+                              onPressed: () => _openDirections(context, point),
+                              icon: const Icon(Icons.directions_rounded),
+                              label: Text(localizations.getDirections),
+                            ),
+                          ),
+                        ],
                         if (quizProgress != null && hasQuiz) ...[
                           const SizedBox(height: 12),
                           SizedBox(

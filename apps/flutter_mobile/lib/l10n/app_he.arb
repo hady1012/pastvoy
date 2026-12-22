@@ -273,5 +273,7 @@
   "settingsNarrationSpeedDescription": "כמה מהר הקריין בסרט מדבר.",
   "narrationSpeedSlow": "איטי",
   "narrationSpeedNormal": "רגיל",
-  "narrationSpeedFast": "מהיר"
+  "narrationSpeedFast": "מהיר",
+  "getDirections": "הוראות הגעה",
+  "directionsUnavailable": "לא ניתן לפתוח מפות בטלפון הזה."
 }
