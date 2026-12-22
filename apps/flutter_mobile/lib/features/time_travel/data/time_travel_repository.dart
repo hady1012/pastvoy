@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../../discover/domain/destination.dart';
+
 /// One historical period of a place: label, narration and, once generated,
 /// an AI-reconstructed 360° panorama.
 class TimeTravelPeriod {
@@ -11,6 +13,7 @@ class TimeTravelPeriod {
     required this.narration,
     this.imageAsset,
     this.model,
+    this.historicImage,
   });
 
   final String id;
@@ -21,6 +24,10 @@ class TimeTravelPeriod {
   /// has been run for this period.
   final String? imageAsset;
   final String? model;
+
+  /// A real historical artwork, model or old photo of the place in (or
+  /// close to) this period, from Wikimedia Commons.
+  final DestinationPhoto? historicImage;
 
   /// Narration is written in English, Hebrew, Arabic and French; the app's
   /// other languages use English.
@@ -169,8 +176,16 @@ class TimeTravelRepository {
   ) {
     final id = json['id'] as String;
     final image = panoramas['$destinationId--$id'] as Map<String, dynamic>?;
+    final historic = json['historicImage'] as Map<String, dynamic>?;
     return TimeTravelPeriod(
       id: id,
+      historicImage: historic == null
+          ? null
+          : DestinationPhoto(
+              commonsFile: historic['commonsFile'] as String,
+              author: historic['author'] as String,
+              license: historic['license'] as String,
+            ),
       labels: (json['label'] as Map<String, dynamic>).map(
         (key, value) => MapEntry(key, value as String),
       ),

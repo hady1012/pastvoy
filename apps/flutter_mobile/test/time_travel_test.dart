@@ -51,6 +51,13 @@ void main() {
       expect(destinationIds, contains(place.destinationId));
       expect(place.periods, hasLength(3), reason: place.destinationId);
       expect(place.periods.last.id, 'today');
+      expect(place.panorama, isNotNull, reason: place.destinationId);
+      // Past periods show something different from today's panorama.
+      expect(
+        place.periods.where((p) => p.historicImage != null),
+        isNotEmpty,
+        reason: place.destinationId,
+      );
       for (final period in place.periods) {
         final english = period.lines('en');
         final hebrew = period.lines('he');
@@ -60,6 +67,10 @@ void main() {
         for (final language in ['ar', 'fr']) {
           expect(period.lines(language), hasLength(english.length));
           expect(period.label(language), isNotEmpty);
+        }
+        if (period.id != 'today' && period.historicImage != null) {
+          expect(period.historicImage!.imageUri.host, 'commons.wikimedia.org');
+          expect(period.historicImage!.author, isNotEmpty);
         }
         // Other app languages fall back to the English narration.
         expect(period.lines('de'), english);

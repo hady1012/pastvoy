@@ -64,9 +64,6 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
         Localizations.localeOf(context).languageCode,
       );
 
-  DestinationPhoto? get _photo =>
-      NetworkMedia.enabled ? widget.destination.photo : null;
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -351,8 +348,13 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
     );
   }
 
-  /// What to show for a period in the film: its AI image, the real panorama
-  /// for "today", or the place's photo.
+  /// The photo for a period: its historical image, else the place's photo.
+  DestinationPhoto? _periodPhoto(TimeTravelPeriod period) {
+    if (!NetworkMedia.enabled) return null;
+    return period.historicImage ?? widget.destination.photo;
+  }
+
+  /// Film backdrop: AI image, else panorama (last period), else period photo.
   Widget _backdrop(int periodIndex, double t) {
     final place = _place!;
     final period = place.periods[periodIndex];
@@ -366,10 +368,11 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
         alignment: Alignment(-1 + 2 * t, 0),
       );
     }
-    final photo = _photo;
+    final photo = _periodPhoto(period);
     if (photo != null) {
       return Image.network(
         photo.imageUri.toString(),
+        key: ValueKey(photo.commonsFile),
         headers: NetworkMedia.headers,
         fit: BoxFit.cover,
         alignment: Alignment(-0.6 + 1.2 * t, 0),
@@ -466,7 +469,9 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
       );
       credit = localizations.aiReconstruction;
       is360 = true;
-    } else if (panorama != null && real != null) {
+    } else if (panorama != null &&
+        real != null &&
+        _selectedPeriod == place.periods.length - 1) {
       view = real.mode == PanoramaMode.sphere
           ? PanoramaViewer(
               key: const ValueKey('panorama-real'),
@@ -482,14 +487,14 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
             );
       credit = localizations.photoCredit(real.credit);
       is360 = real.isFull360;
-    } else if (_photo != null) {
+    } else if (_periodPhoto(period) != null) {
       view = InteractiveViewer(
         key: ValueKey('photo-${period.id}'),
         minScale: 1,
         maxScale: 4,
         child: SizedBox.expand(child: _backdrop(_selectedPeriod, 0.5)),
       );
-      credit = localizations.photoCredit(_photo!.credit);
+      credit = localizations.photoCredit(_periodPhoto(period)!.credit);
     } else {
       view = Stack(
         fit: StackFit.expand,
