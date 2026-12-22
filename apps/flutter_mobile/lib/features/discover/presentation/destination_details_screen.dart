@@ -13,7 +13,6 @@ import '../../visit_notes/presentation/visit_notes_widgets.dart';
 import '../domain/destination.dart';
 import 'saved_destinations_controller.dart';
 import 'widgets/destination_artwork.dart';
-import 'widgets/destination_card.dart';
 
 class DestinationDetailsScreen extends StatelessWidget {
   const DestinationDetailsScreen({

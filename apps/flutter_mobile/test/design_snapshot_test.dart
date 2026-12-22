@@ -22,10 +22,16 @@ Future<void> _loadFonts() async {
   final root = Platform.environment['FLUTTER_ROOT'] ?? '';
   final fonts = Directory('$root/bin/cache/artifacts/material_fonts');
   final roboto = FontLoader('Roboto');
-  for (final name in ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf']) {
+  for (final name in [
+    'Roboto-Regular.ttf',
+    'Roboto-Medium.ttf',
+    'Roboto-Bold.ttf',
+  ]) {
     final file = File('${fonts.path}/$name');
     if (file.existsSync()) {
-      roboto.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
+      roboto.addFont(
+        Future.value(ByteData.sublistView(file.readAsBytesSync())),
+      );
     }
   }
   await roboto.load();
@@ -38,8 +44,9 @@ Future<void> _loadFonts() async {
 }
 
 Future<void> _shot(WidgetTester tester, String name) async {
-  final boundary =
-      tester.renderObject(find.byKey(const Key('shot'))) as RenderRepaintBoundary;
+  final boundary = tester.renderObject(
+    find.byKey(const Key('shot')),
+  ) as RenderRepaintBoundary;
   final bytes = await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 1);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -49,15 +56,20 @@ Future<void> _shot(WidgetTester tester, String name) async {
   const chunk = 900;
   for (var i = 0; i < encoded.length; i += chunk) {
     // ignore: avoid_print
-    print('PASTVOY_SHOT $name ${encoded.substring(i, (i + chunk).clamp(0, encoded.length))}');
+    print(
+      'PASTVOY_SHOT $name ${encoded.substring(i, (i + chunk).clamp(0, encoded.length))}',
+    );
   }
 }
 
-Widget _frame(Widget child) => RepaintBoundary(key: const Key('shot'), child: child);
+Widget _frame(Widget child) =>
+    RepaintBoundary(key: const Key('shot'), child: child);
 
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 10; i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 60)),
+    );
     await tester.pump(const Duration(milliseconds: 100));
   }
 }
@@ -85,8 +97,9 @@ void main() {
     await _settle(tester);
     await _shot(tester, 'details');
 
-    final petra = LocalDestinationRepository.instance.destinations
-        .firstWhere((d) => d.id == 'petra-demo');
+    final petra = LocalDestinationRepository.instance.destinations.firstWhere(
+      (d) => d.id == 'petra-demo',
+    );
     await tester.pumpWidget(
       _frame(
         MaterialApp(
