@@ -954,4 +954,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get timeTravelBadge => 'VOYAGE DANS LE TEMPS 360°';
+
+  @override
+  String get narrationVoice => 'Langue de la narration';
+
+  @override
+  String get narrationSoundOff => 'Couper la narration';
+
+  @override
+  String get narrationSoundOn => 'Activer la narration';
+
+  @override
+  String narrationVoiceMissing(String language) {
+    return 'Ce téléphone n’a pas encore de voix en $language.';
+  }
+
+  @override
+  String get installVoice => 'Installer';
+
+  @override
+  String get view360 => 'Vue à 360°';
 }

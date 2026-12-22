@@ -925,4 +925,24 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get timeTravelBadge => 'מסע בזמן 360°';
+
+  @override
+  String get narrationVoice => 'שפת הקריינות';
+
+  @override
+  String get narrationSoundOff => 'השתקת הקריינות';
+
+  @override
+  String get narrationSoundOn => 'הפעלת הקריינות';
+
+  @override
+  String narrationVoiceMissing(String language) {
+    return 'בטלפון הזה עדיין אין קול ב$language.';
+  }
+
+  @override
+  String get installVoice => 'התקנה';
+
+  @override
+  String get view360 => 'תצפית 360°';
 }
