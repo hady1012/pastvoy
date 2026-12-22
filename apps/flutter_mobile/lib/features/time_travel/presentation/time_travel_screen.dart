@@ -354,8 +354,7 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
     return period.historicImage ?? widget.destination.photo;
   }
 
-  /// What to show for a period in the film: its AI image, the real panorama
-  /// for "today", the period's historical image, or the place's photo.
+  /// Film backdrop: AI image, else panorama (last period), else period photo.
   Widget _backdrop(int periodIndex, double t) {
     final place = _place!;
     final period = place.periods[periodIndex];
