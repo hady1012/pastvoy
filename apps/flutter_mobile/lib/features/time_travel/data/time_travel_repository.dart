@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../../discover/domain/destination.dart';
@@ -14,6 +15,7 @@ class TimeTravelPeriod {
     this.imageAsset,
     this.model,
     this.historicImage,
+    this.recordings = const {},
   });
 
   final String id;
@@ -28,6 +30,26 @@ class TimeTravelPeriod {
   /// A real historical artwork, model or old photo of the place in (or
   /// close to) this period, from Wikimedia Commons.
   final DestinationPhoto? historicImage;
+
+  /// Recorded narration per language: one entry per line, with the text it
+  /// was recorded from (null where a line has no recording).
+  final Map<String, List<NarrationRecording?>> recordings;
+
+  /// The bundled recording of line [index] in [languageCode], if it matches
+  /// the current text; otherwise the phone's voice reads the line.
+  String? recordingFor(String languageCode, int index) {
+    // Same fallback as lines(): English when this language has no text.
+    var language = narrationLanguage(languageCode);
+    if (narration[language] == null) language = 'en';
+    final clips = recordings[language];
+    final lines = narration[language];
+    if (clips == null || lines == null) return null;
+    if (index < 0 || index >= clips.length || index >= lines.length) {
+      return null;
+    }
+    final clip = clips[index];
+    return clip != null && clip.text == lines[index] ? clip.asset : null;
+  }
 
   /// Narration is written in English, Hebrew, Arabic and French; the app's
   /// other languages use English.
@@ -69,6 +91,14 @@ class TimeTravelPeriod {
 enum PanoramaMode { sphere, ring, pan }
 
 /// A real panorama photograph from Wikimedia Commons, loaded at run time.
+/// A bundled recording of one narration line.
+class NarrationRecording {
+  const NarrationRecording({required this.asset, required this.text});
+
+  final String asset;
+  final String text;
+}
+
 class RealPanorama {
   const RealPanorama({
     required this.commonsFile,
@@ -111,6 +141,8 @@ class TimeTravelRepository {
   final AssetBundle _bundle;
 
   static const contentAsset = 'assets/time_travel/time_travel.json';
+  Map<String, dynamic> _recordings = const {};
+
   static const generatedAsset = 'assets/time_travel/generated.json';
 
   /// Destinations that have a time-travel film (kept in step with the JSON by
@@ -138,6 +170,7 @@ class TimeTravelRepository {
     final generated = await _loadJson(generatedAsset);
     final panoramas =
         (generated['panoramas'] as Map<String, dynamic>? ?? const {});
+    _recordings = (generated['narration'] as Map<String, dynamic>? ?? const {});
     return [
       for (final place in content['places'] as List<dynamic>)
         _place(place as Map<String, dynamic>, panoramas),
@@ -189,6 +222,8 @@ class TimeTravelRepository {
   ) {
     final id = json['id'] as String;
     final image = panoramas['$destinationId--$id'] as Map<String, dynamic>?;
+    final recorded =
+        _recordings['$destinationId--$id'] as Map<String, dynamic>? ?? const {};
     final historic = json['historicImage'] as Map<String, dynamic>?;
     return TimeTravelPeriod(
       id: id,
@@ -210,6 +245,18 @@ class TimeTravelRepository {
           ? null
           : 'assets/time_travel/${image['file'] as String}',
       model: image?['model'] as String?,
+      recordings: {
+        for (final entry in recorded.entries)
+          entry.key: [
+            for (final clip in entry.value as List<dynamic>)
+              clip is Map<String, dynamic>
+                  ? NarrationRecording(
+                      asset: 'assets/time_travel/${clip['file'] as String}',
+                      text: clip['text'] as String,
+                    )
+                  : null,
+          ],
+      },
     );
   }
 }
@@ -239,7 +286,12 @@ class NarrationVoice {
     String text,
     String languageCode, {
     double rate = 1.0,
+    String? recording,
   }) async {
+    if (recording != null) {
+      final played = await _play(recording, rate);
+      if (played != null) return played;
+    }
     try {
       final status = await channel.invokeMethod<Object?>('speak', {
         'text': text,
@@ -256,6 +308,32 @@ class NarrationVoice {
       return NarrationOutcome.unavailable;
     } on PlatformException {
       return NarrationOutcome.unavailable;
+    }
+  }
+
+  /// Plays a bundled recording. Returns null when it could not be played,
+  /// so the phone's own voice reads the line instead.
+  Future<NarrationOutcome?> _play(String asset, double rate) async {
+    try {
+      final data = await rootBundle.load(asset);
+      final status = await channel.invokeMethod<Object?>('playRecording', {
+        'bytes': data.buffer.asUint8List(
+          data.offsetInBytes,
+          data.lengthInBytes,
+        ),
+        'rate': rate,
+      });
+      return switch (status) {
+        'done' => NarrationOutcome.spoken,
+        'stopped' => NarrationOutcome.stopped,
+        _ => null,
+      };
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
+    } on FlutterError {
+      return null;
     }
   }
 

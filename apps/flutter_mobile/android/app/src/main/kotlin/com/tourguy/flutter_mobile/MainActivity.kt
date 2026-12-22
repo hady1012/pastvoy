@@ -2,11 +2,15 @@ package com.tourguy.flutter_mobile
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
+import java.io.File
 import java.util.Locale
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -87,9 +91,15 @@ class MainActivity : FlutterActivity() {
                         result,
                     )
                 }
+                "playRecording" -> playRecording(
+                    call.argument<ByteArray>("bytes"),
+                    (call.argument<Double>("rate") ?: 1.0).toFloat(),
+                    result,
+                )
                 "stop" -> {
                     tts?.stop()
                     finishAll("stopped")
+                    stopRecording()
                     result.success(null)
                 }
                 "installVoice" -> {
@@ -205,7 +215,69 @@ class MainActivity : FlutterActivity() {
         waiting.forEach { it.success(status) }
     }
 
+    // Bundled natural-voice recordings of the narration. playRecording()
+    // answers "done" when the line has finished, "stopped" when stop() ended
+    // it, or "unavailable" so the app falls back to the phone's voice.
+    private var player: MediaPlayer? = null
+    private var playerResult: MethodChannel.Result? = null
+
+    private fun playRecording(bytes: ByteArray?, rate: Float, result: MethodChannel.Result) {
+        stopRecording()
+        if (bytes == null || bytes.isEmpty()) {
+            result.success("unavailable")
+            return
+        }
+        try {
+            val file = File(cacheDir, "narration_line.ogg")
+            file.writeBytes(bytes)
+            val media = MediaPlayer()
+            media.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build(),
+            )
+            media.setDataSource(file.absolutePath)
+            media.setOnCompletionListener { endRecording("done") }
+            media.setOnErrorListener { _, _, _ ->
+                endRecording("unavailable")
+                true
+            }
+            media.prepare()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && rate != 1f) {
+                media.playbackParams = media.playbackParams.setSpeed(rate.coerceIn(0.5f, 2f))
+            }
+            player = media
+            playerResult = result
+            media.start()
+        } catch (error: Exception) {
+            player?.release()
+            player = null
+            playerResult = null
+            result.success("unavailable")
+        }
+    }
+
+    private fun endRecording(status: String) {
+        val result = playerResult
+        playerResult = null
+        player?.release()
+        player = null
+        result?.success(status)
+    }
+
+    private fun stopRecording() {
+        if (player == null) return
+        try {
+            player?.stop()
+        } catch (error: IllegalStateException) {
+            // Already stopped.
+        }
+        endRecording("stopped")
+    }
+
     override fun onDestroy() {
+        stopRecording()
         tts?.stop()
         tts?.shutdown()
         finishAll("stopped")

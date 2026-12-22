@@ -231,4 +231,44 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(NarrationVoice.channel, null);
   });
+
+  test('recordings are used only when they match the current line', () {
+    const period = TimeTravelPeriod(
+      id: 'herodian',
+      labels: {'en': 'Herod'},
+      narration: {
+        'en': ['First line.', 'Second line.'],
+      },
+      recordings: {
+        'en': [
+          NarrationRecording(asset: 'a/1.ogg', text: 'First line.'),
+          NarrationRecording(asset: 'a/2.ogg', text: 'Old text.'),
+        ],
+      },
+    );
+    expect(period.recordingFor('en', 0), 'a/1.ogg');
+    expect(period.recordingFor('en', 1), isNull);
+    expect(period.recordingFor('he', 0), 'a/1.ogg');
+    expect(period.recordingFor('en', 5), isNull);
+  });
+
+  test('a recording that cannot play falls back to the phone voice', () async {
+    final calls = <String>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(NarrationVoice.channel, (call) async {
+          calls.add(call.method);
+          return 'done';
+        });
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(NarrationVoice.channel, null),
+    );
+    final outcome = await const NarrationVoice().speak(
+      'hello',
+      'en',
+      recording: 'assets/time_travel/audio/missing.ogg',
+    );
+    expect(outcome, NarrationOutcome.spoken);
+    expect(calls, ['speak']);
+  });
 }

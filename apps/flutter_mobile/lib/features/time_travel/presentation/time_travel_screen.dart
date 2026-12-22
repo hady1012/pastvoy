@@ -33,10 +33,13 @@ class TimeTravelScreen extends StatefulWidget {
 }
 
 class _FilmStep {
-  const _FilmStep(this.periodIndex, this.text);
+  const _FilmStep(this.periodIndex, this.text, this.recording);
 
   final int periodIndex;
   final String text;
+
+  /// Bundled natural-voice recording of [text], if there is one.
+  final String? recording;
 }
 
 class _TimeTravelScreenState extends State<TimeTravelScreen>
@@ -88,7 +91,8 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
 
   List<_FilmStep> _buildSteps(TimeTravelPlace place) => [
     for (var i = 0; i < place.periods.length; i++)
-      for (final line in place.periods[i].lines(_language)) _FilmStep(i, line),
+      for (final (index, line) in place.periods[i].lines(_language).indexed)
+        _FilmStep(i, line, place.periods[i].recordingFor(_language, index)),
   ];
 
   Future<void> _decodeAsset(TimeTravelPeriod period) async {
@@ -162,7 +166,7 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
           ..forward(from: 0);
       }
       await Future.wait([
-        _say(step.text),
+        _say(step.text, recording: step.recording),
         _pause(_readingTime(step.text) * (1 / _rate)),
       ]);
     }
@@ -172,9 +176,14 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
   /// The narration speed chosen in Settings.
   double get _rate => AppSettingsScope.settingsOf(context).narrationRate;
 
-  Future<void> _say(String text) async {
+  Future<void> _say(String text, {String? recording}) async {
     if (_muted) return;
-    final outcome = await widget.voice.speak(text, _language, rate: _rate);
+    final outcome = await widget.voice.speak(
+      text,
+      _language,
+      rate: _rate,
+      recording: recording,
+    );
     if (!mounted) return;
     final missing = outcome == NarrationOutcome.missingLanguage;
     if (missing != _voiceMissing) setState(() => _voiceMissing = missing);

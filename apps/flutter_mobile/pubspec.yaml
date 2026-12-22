@@ -70,6 +70,7 @@ flutter:
     - assets/m3/synthetic-panorama-v1/assets/
     - assets/time_travel/
     - assets/time_travel/images/
+    - assets/time_travel/audio/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
