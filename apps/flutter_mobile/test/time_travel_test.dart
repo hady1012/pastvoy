@@ -45,10 +45,7 @@ void main() {
         .map((destination) => destination.id)
         .toSet();
     // Every place in the app has a film.
-    expect(
-      places.map((place) => place.destinationId).toSet(),
-      destinationIds,
-    );
+    expect(places.map((place) => place.destinationId).toSet(), destinationIds);
     expect(TimeTravelRepository.supportedDestinations, destinationIds);
     for (final place in places) {
       expect(destinationIds, contains(place.destinationId));
