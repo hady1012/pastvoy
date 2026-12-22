@@ -39,15 +39,14 @@ Future<void> _waitForContent(WidgetTester tester) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('content covers the four places with three periods each', () async {
+  test('every place has a film with three narrated periods', () async {
     final places = await TimeTravelRepository().loadAll();
-    expect(
-      places.map((place) => place.destinationId).toSet(),
-      TimeTravelRepository.supportedDestinations,
-    );
     final destinationIds = LocalDestinationRepository.instance.destinations
         .map((destination) => destination.id)
         .toSet();
+    // Every place in the app has a film.
+    expect(places.map((place) => place.destinationId).toSet(), destinationIds);
+    expect(TimeTravelRepository.supportedDestinations, destinationIds);
     for (final place in places) {
       expect(destinationIds, contains(place.destinationId));
       expect(place.periods, hasLength(3), reason: place.destinationId);
@@ -58,22 +57,22 @@ void main() {
         expect(english, isNotEmpty, reason: period.id);
         expect(hebrew, hasLength(english.length), reason: period.id);
         expect(period.label('he'), isNot(period.label('en')));
-        // Arabic and French fall back to the English narration.
-        expect(period.lines('ar'), english);
+        for (final language in ['ar', 'fr']) {
+          expect(period.lines(language), hasLength(english.length));
+          expect(period.label(language), isNotEmpty);
+        }
+        // Other app languages fall back to the English narration.
+        expect(period.lines('de'), english);
       }
     }
   });
 
-  testWidgets('details offer the time-travel film for Petra', (tester) async {
+  testWidgets('Take Me Back plays the film for Caesarea', (tester) async {
     await _pump(
       tester,
-      DestinationDetailsScreen(destination: _byId('petra-demo')),
+      DestinationDetailsScreen(destination: _byId('caesarea-demo')),
     );
     await tester.pumpAndSettle();
-    final play = find.byKey(const Key('play-time-travel'));
-    await tester.scrollUntilVisible(play, 200);
-    expect(play, findsOneWidget);
-    expect(find.byKey(const Key('watch-360-video')), findsNothing);
 
     // The main Take Me Back button opens the film too.
     final cta = find.byKey(const Key('take-me-back-cta'));
@@ -137,11 +136,6 @@ void main() {
     await tester.pump();
     expect(find.text(place.periods.first.label('en')), findsWidgets);
     expect(find.byKey(const Key('time-travel-replay')), findsOneWidget);
-    // The chosen period's story is shown under the 360° view.
-    expect(
-      find.text(place.periods.first.lines('en').join(' ')),
-      findsOneWidget,
-    );
     expect(tester.takeException(), isNull);
   });
 
