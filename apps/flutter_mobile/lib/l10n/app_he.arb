@@ -268,5 +268,10 @@
   "narrationSoundOn": "הפעלת הקריינות",
   "narrationVoiceMissing": "בטלפון הזה עדיין אין קול ב{language}.",
   "installVoice": "התקנה",
-  "view360": "תצפית 360°"
+  "view360": "תצפית 360°",
+  "settingsNarrationSpeed": "מהירות הקריינות",
+  "settingsNarrationSpeedDescription": "כמה מהר הקריין בסרט מדבר.",
+  "narrationSpeedSlow": "איטי",
+  "narrationSpeedNormal": "רגיל",
+  "narrationSpeedFast": "מהיר"
 }

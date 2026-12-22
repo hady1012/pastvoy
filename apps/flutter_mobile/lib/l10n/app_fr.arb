@@ -268,5 +268,10 @@
   "narrationSoundOn": "Activer la narration",
   "narrationVoiceMissing": "Ce téléphone n’a pas encore de voix en {language}.",
   "installVoice": "Installer",
-  "view360": "Vue à 360°"
+  "view360": "Vue à 360°",
+  "settingsNarrationSpeed": "Vitesse de narration",
+  "settingsNarrationSpeedDescription": "La vitesse à laquelle parle le narrateur du film.",
+  "narrationSpeedSlow": "Lente",
+  "narrationSpeedNormal": "Normale",
+  "narrationSpeedFast": "Rapide"
 }

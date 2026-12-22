@@ -613,5 +613,10 @@
   "view360": "360° view",
   "@view360": {
     "description": "Badge on a full 360 panorama."
-  }
+  },
+  "settingsNarrationSpeed": "Narration speed",
+  "settingsNarrationSpeedDescription": "How fast the film narrator speaks.",
+  "narrationSpeedSlow": "Slow",
+  "narrationSpeedNormal": "Normal",
+  "narrationSpeedFast": "Fast"
 }

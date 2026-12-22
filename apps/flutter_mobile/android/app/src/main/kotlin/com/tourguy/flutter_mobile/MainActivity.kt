@@ -61,6 +61,7 @@ class MainActivity : FlutterActivity() {
                     speak(
                         call.argument<String>("text") ?: "",
                         call.argument<String>("language") ?: "en",
+                        (call.argument<Double>("rate") ?: 1.0).toFloat(),
                         result,
                     )
                 }
@@ -115,7 +116,12 @@ class MainActivity : FlutterActivity() {
         else -> listOf(Locale.US, Locale.UK, Locale.ENGLISH)
     }
 
-    private fun speak(text: String, language: String, result: MethodChannel.Result) {
+    private fun speak(
+        text: String,
+        language: String,
+        rate: Float,
+        result: MethodChannel.Result,
+    ) {
         val engine = tts
         if (!ttsReady || engine == null || text.isBlank()) {
             result.success("unavailable")
@@ -130,7 +136,7 @@ class MainActivity : FlutterActivity() {
         }
         bestVoiceFor(engine, language)?.let { engine.voice = it }
         // Slightly slower and calmer than the default reads more naturally.
-        engine.setSpeechRate(0.92f)
+        engine.setSpeechRate(0.92f * rate.coerceIn(0.5f, 2f))
         engine.setPitch(1.0f)
         val id = "pastvoy-${nextUtterance++}"
         pending[id] = result

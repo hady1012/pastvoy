@@ -274,6 +274,22 @@ void main() {
       expect(find.byKey(const Key('ask-tourguy-answer')), findsOneWidget);
     });
   });
+
+  test('narration speed is saved and bad values fall back to normal', () {
+    expect(const AppSettings().narrationSpeed, 100);
+    expect(AppSettings.fromMap({'narration_speed': 125}).narrationRate, 1.25);
+    expect(AppSettings.fromMap({'narration_speed': 300}).narrationSpeed, 100);
+  });
+
+  testWidgets('Settings changes the narration speed', (tester) async {
+    final store = MemorySettingsStore();
+    final controller = AppSettingsController(store: store);
+    await _openSettings(tester, controller);
+
+    await _tapVisible(tester, find.text('Slow'));
+    expect(controller.settings.narrationSpeed, 75);
+    expect(store.stored?['narration_speed'], 75);
+  });
 }
 
 class _ThrowingStore implements AppSettingsStore {

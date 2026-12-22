@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/media/network_media.dart';
+import '../../../core/settings/app_settings.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../discover/domain/destination.dart';
 import '../../experience/presentation/widgets/panorama_viewer.dart';
@@ -156,17 +157,24 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
       if (newPeriod) {
         final lines = _steps.where((s) => s.periodIndex == step.periodIndex);
         _camera
-          ..duration = _readingTime(lines.map((s) => s.text).join(' ')) * 1.15
+          ..duration =
+              _readingTime(lines.map((s) => s.text).join(' ')) * (1.15 / _rate)
           ..forward(from: 0);
       }
-      await Future.wait([_say(step.text), _pause(_readingTime(step.text))]);
+      await Future.wait([
+        _say(step.text),
+        _pause(_readingTime(step.text) * (1 / _rate)),
+      ]);
     }
     if (mounted && run == _run) _explore(_place!.periods.length - 1);
   }
 
+  /// The narration speed chosen in Settings.
+  double get _rate => AppSettingsScope.settingsOf(context).narrationRate;
+
   Future<void> _say(String text) async {
     if (_muted) return;
-    final outcome = await widget.voice.speak(text, _language);
+    final outcome = await widget.voice.speak(text, _language, rate: _rate);
     if (!mounted) return;
     final missing = outcome == NarrationOutcome.missingLanguage;
     if (missing != _voiceMissing) setState(() => _voiceMissing = missing);
@@ -419,7 +427,8 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
               children: [
                 _PeriodChip(label: period.label(_language)),
                 const SizedBox(height: 14),
-                if (step != null)
+                if (step != null &&
+                    AppSettingsScope.settingsOf(context).captionsEnabled)
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 400),
                     child: Text(

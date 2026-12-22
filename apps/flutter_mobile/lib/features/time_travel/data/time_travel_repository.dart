@@ -221,11 +221,17 @@ class NarrationVoice {
 
   static const channel = MethodChannel('pastvoy/narration');
 
-  Future<NarrationOutcome> speak(String text, String languageCode) async {
+  /// [rate] 1.0 is the normal speed; 0.75 is slower, 1.25 faster.
+  Future<NarrationOutcome> speak(
+    String text,
+    String languageCode, {
+    double rate = 1.0,
+  }) async {
     try {
       final status = await channel.invokeMethod<Object?>('speak', {
         'text': text,
         'language': languageCode,
+        'rate': rate,
       });
       return switch (status) {
         'done' || true => NarrationOutcome.spoken,

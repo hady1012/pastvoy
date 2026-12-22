@@ -186,6 +186,43 @@ class SettingsScreen extends StatelessWidget {
                             value: current.transcriptByDefault,
                             onChanged: appController?.setTranscriptByDefault,
                           ),
+                          const Divider(height: 1),
+                          ListTile(
+                            leading: const Icon(Icons.speed_rounded),
+                            title: Text(strings.settingsNarrationSpeed),
+                            subtitle: Text(
+                              strings.settingsNarrationSpeedDescription,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                            child: SegmentedButton<int>(
+                              key: const Key('settings-narration-speed'),
+                              showSelectedIcon: false,
+                              segments: [
+                                ButtonSegment(
+                                  value: 75,
+                                  label: Text(strings.narrationSpeedSlow),
+                                ),
+                                ButtonSegment(
+                                  value: 100,
+                                  label: Text(strings.narrationSpeedNormal),
+                                ),
+                                ButtonSegment(
+                                  value: 125,
+                                  label: Text(strings.narrationSpeedFast),
+                                ),
+                              ],
+                              selected: {current.narrationSpeed},
+                              onSelectionChanged: appController == null
+                                  ? null
+                                  : (value) => unawaited(
+                                      appController.setNarrationSpeed(
+                                        value.single,
+                                      ),
+                                    ),
+                            ),
+                          ),
                         ],
                       ),
                       _SectionHeader(strings.settingsMotionSection),

@@ -12,7 +12,12 @@ class AppSettings {
     this.reducedMotion = false,
     this.themeMode = ThemeMode.system,
     this.autoLockSeconds = defaultAutoLockSeconds,
+    this.narrationSpeed = defaultNarrationSpeed,
   });
+
+  /// Narration speed choices, in percent of the normal speaking rate.
+  static const narrationSpeedOptions = [75, 100, 125];
+  static const defaultNarrationSpeed = 100;
 
   /// Auto-lock choices offered in Settings. 0 means auto-lock is off, which
   /// is the default; people who want it can choose a delay in Settings.
@@ -25,6 +30,10 @@ class AppSettings {
   final bool reducedMotion;
   final ThemeMode themeMode;
   final int autoLockSeconds;
+  final int narrationSpeed;
+
+  /// The speaking rate as a multiplier (1.0 is normal).
+  double get narrationRate => narrationSpeed / 100;
 
   bool get autoLockEnabled => autoLockSeconds > 0;
 
@@ -37,6 +46,7 @@ class AppSettings {
     bool? reducedMotion,
     ThemeMode? themeMode,
     int? autoLockSeconds,
+    int? narrationSpeed,
   }) => AppSettings(
     captionsEnabled: captionsEnabled ?? this.captionsEnabled,
     narrationAutoplay: narrationAutoplay ?? this.narrationAutoplay,
@@ -44,6 +54,7 @@ class AppSettings {
     reducedMotion: reducedMotion ?? this.reducedMotion,
     themeMode: themeMode ?? this.themeMode,
     autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
+    narrationSpeed: narrationSpeed ?? this.narrationSpeed,
   );
 
   static const _captionsKey = 'captions';
@@ -52,6 +63,7 @@ class AppSettings {
   static const _reducedMotionKey = 'reduced_motion';
   static const _themeKey = 'theme_mode';
   static const _autoLockKey = 'auto_lock_seconds';
+  static const _narrationSpeedKey = 'narration_speed';
 
   Map<String, Object> toMap() => {
     _captionsKey: captionsEnabled,
@@ -60,6 +72,7 @@ class AppSettings {
     _reducedMotionKey: reducedMotion,
     _themeKey: themeMode.name,
     _autoLockKey: autoLockSeconds,
+    _narrationSpeedKey: narrationSpeed,
   };
 
   /// Unknown or malformed values fall back to defaults instead of failing.
@@ -75,6 +88,7 @@ class AppSettings {
         .where((mode) => mode.name == themeName)
         .firstOrNull;
     final autoLock = map[_autoLockKey];
+    final speed = map[_narrationSpeedKey];
     return AppSettings(
       captionsEnabled: readBool(_captionsKey, defaults.captionsEnabled),
       narrationAutoplay: readBool(_autoplayKey, defaults.narrationAutoplay),
@@ -87,6 +101,9 @@ class AppSettings {
       autoLockSeconds: autoLock is int && autoLockOptions.contains(autoLock)
           ? autoLock
           : defaults.autoLockSeconds,
+      narrationSpeed: speed is int && narrationSpeedOptions.contains(speed)
+          ? speed
+          : defaults.narrationSpeed,
     );
   }
 
@@ -97,6 +114,7 @@ class AppSettings {
     _reducedMotionKey,
     _themeKey,
     _autoLockKey,
+    _narrationSpeedKey,
   ];
 
   @override
@@ -107,7 +125,8 @@ class AppSettings {
       other.transcriptByDefault == transcriptByDefault &&
       other.reducedMotion == reducedMotion &&
       other.themeMode == themeMode &&
-      other.autoLockSeconds == autoLockSeconds;
+      other.autoLockSeconds == autoLockSeconds &&
+      other.narrationSpeed == narrationSpeed;
 
   @override
   int get hashCode => Object.hash(
@@ -117,6 +136,7 @@ class AppSettings {
     reducedMotion,
     themeMode,
     autoLockSeconds,
+    narrationSpeed,
   );
 }
 
@@ -140,7 +160,8 @@ class SharedPreferencesSettingsStore implements AppSettingsStore {
     for (final key in AppSettings.storageKeys) {
       final Object? stored = switch (key) {
         'theme_mode' => await _preferences.getString('$_prefix$key'),
-        'auto_lock_seconds' => await _preferences.getInt('$_prefix$key'),
+        'auto_lock_seconds' ||
+        'narration_speed' => await _preferences.getInt('$_prefix$key'),
         _ => await _preferences.getBool('$_prefix$key'),
       };
       if (stored != null) values[key] = stored;
@@ -225,6 +246,13 @@ class AppSettingsController extends ChangeNotifier {
       throw ArgumentError.value(value, 'value', 'Unsupported auto-lock time');
     }
     return update(_settings.copyWith(autoLockSeconds: value));
+  }
+
+  Future<void> setNarrationSpeed(int value) {
+    if (!AppSettings.narrationSpeedOptions.contains(value)) {
+      throw ArgumentError.value(value, 'value', 'Unsupported narration speed');
+    }
+    return update(_settings.copyWith(narrationSpeed: value));
   }
 }
 
