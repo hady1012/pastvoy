@@ -11,7 +11,11 @@
             "en": "Herod’s harbour city · c. 10 BCE",
             "he": "עיר הנמל של הורדוס · כ־10 לפנה״ס",
             "ar": "مدينة ميناء هيرودس · نحو 10 ق.م",
-            "fr": "La ville portuaire d’Hérode · vers 10 av. J.-C."
+            "fr": "La ville portuaire d’Hérode · vers 10 av. J.-C.",
+            "es": "Ciudad portuaria de Herodes · c. 10 a. C.",
+            "de": "Herodes' Hafenstadt · um 10 v. Chr.",
+            "it": "La città portuale di Erode · c. 10 a.C.",
+            "pt": "A cidade portuária de Herodes · c. 10 a.C."
           },
           "prompt": "Caesarea Maritima around 10 BCE: the new Herodian harbour Sebastos with breakwaters and a lighthouse, white limestone temple to Augustus, Roman ships, Mediterranean sea.",
           "narration": {
@@ -30,6 +34,22 @@
             "fr": [
               "Le roi Hérode a bâti Césarée entre environ 22 et 10 av. J.-C. et l’a nommée en l’honneur de l’empereur Auguste.",
               "Son port artificiel, Sébastos, était l’un des plus grands du monde romain, construit avec un béton qui durcissait sous l’eau."
+            ],
+            "es": [
+              "El rey Herodes construyó Cesarea entre aproximadamente el 22 y el 10 a. C. y le dio el nombre del emperador Augusto.",
+              "Su puerto artificial, Sebastos, fue uno de los mayores del mundo romano, hecho con un hormigón que se endurecía bajo el agua."
+            ],
+            "de": [
+              "König Herodes baute Caesarea etwa zwischen 22 und 10 v. Chr. und benannte es nach Kaiser Augustus.",
+              "Sein künstlicher Hafen Sebastos war einer der größten der römischen Welt, gebaut mit Beton, der unter Wasser aushärtete."
+            ],
+            "it": [
+              "Il re Erode costruì Cesarea tra il 22 e il 10 a.C. circa e le diede il nome dell'imperatore Augusto.",
+              "Il suo porto artificiale, Sebastos, era uno dei più grandi del mondo romano, costruito con un calcestruzzo che si induriva sott'acqua."
+            ],
+            "pt": [
+              "O rei Herodes construiu Cesareia entre cerca de 22 e 10 a.C. e deu-lhe o nome do imperador Augusto.",
+              "O seu porto artificial, Sebastos, foi um dos maiores do mundo romano, feito com um concreto que endurecia debaixo de água."
             ]
           },
           "historicImage": {
@@ -44,7 +64,11 @@
             "en": "Crusader city · 13th century",
             "he": "העיר הצלבנית · המאה ה־13",
             "ar": "مدينة صليبية · القرن الثالث عشر",
-            "fr": "Cité croisée · XIIIe siècle"
+            "fr": "Cité croisée · XIIIe siècle",
+            "es": "Ciudad cruzada · siglo XIII",
+            "de": "Kreuzfahrerstadt · 13. Jahrhundert",
+            "it": "Città crociata · XIII secolo",
+            "pt": "Cidade cruzada · século XIII"
           },
           "prompt": "Caesarea in the 13th century: Crusader stone walls with a deep moat and gatehouse, a small medieval town inside, knights and townspeople, the sea beyond.",
           "narration": {
@@ -63,6 +87,22 @@
             "fr": [
               "Au Moyen Âge, les croisés tenaient Césarée, et en 1251 le roi de France Louis IX a reconstruit ses remparts et ses douves.",
               "En 1265, le sultan mamelouk Baybars a pris la ville et détruit ses défenses."
+            ],
+            "es": [
+              "En la Edad Media los cruzados ocuparon Cesarea, y en 1251 el rey Luis IX de Francia reconstruyó sus murallas y su foso.",
+              "En 1265 el sultán mameluco Baibars conquistó la ciudad y destruyó sus defensas."
+            ],
+            "de": [
+              "Im Mittelalter hielten die Kreuzfahrer Caesarea, und 1251 ließ König Ludwig IX. von Frankreich Mauern und Graben neu errichten.",
+              "1265 eroberte der Mamlukensultan Baibars die Stadt und zerstörte ihre Befestigungen."
+            ],
+            "it": [
+              "Nel Medioevo i crociati tennero Cesarea, e nel 1251 il re Luigi IX di Francia ne ricostruì le mura e il fossato.",
+              "Nel 1265 il sultano mamelucco Baybars conquistò la città e ne distrusse le difese."
+            ],
+            "pt": [
+              "Na Idade Média os cruzados ocuparam Cesareia, e em 1251 o rei Luís IX de França reconstruiu as suas muralhas e o fosso.",
+              "Em 1265 o sultão mameluco Baibars conquistou a cidade e destruiu as suas defesas."
             ]
           },
           "historicImage": {
@@ -77,7 +117,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Caesarea National Park today: the restored Roman theatre facing the sea, the hippodrome, Crusader walls, visitors, bright Mediterranean light.",
           "narration": {
@@ -96,6 +140,22 @@
             "fr": [
               "Aujourd’hui, on peut visiter le théâtre romain restauré, l’hippodrome et l’aqueduc sur la plage.",
               "Césarée est aujourd’hui un parc national. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Hoy puedes recorrer el teatro romano restaurado, el hipódromo y el acueducto junto a la playa.",
+              "Cesarea es un parque nacional de Israel. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Heute kannst du durch das restaurierte römische Theater, das Hippodrom und das Aquädukt am Strand gehen.",
+              "Caesarea ist ein israelischer Nationalpark. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Oggi puoi camminare nel teatro romano restaurato, nell'ippodromo e lungo l'acquedotto sulla spiaggia.",
+              "Cesarea è un parco nazionale israeliano. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Hoje você pode caminhar pelo teatro romano restaurado, pelo hipódromo e pelo aqueduto na praia.",
+              "Cesareia é um parque nacional de Israel. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -116,7 +176,11 @@
             "en": "Nabataean capital · 1st century CE",
             "he": "בירת הנבטים · המאה ה־1 לספירה",
             "ar": "عاصمة الأنباط · القرن الأول الميلادي",
-            "fr": "Capitale nabatéenne · Ier siècle"
+            "fr": "Capitale nabatéenne · Ier siècle",
+            "es": "Capital nabatea · siglo I d. C.",
+            "de": "Hauptstadt der Nabatäer · 1. Jahrhundert n. Chr.",
+            "it": "Capitale nabatea · I secolo d.C.",
+            "pt": "Capital nabateia · século I d.C."
           },
           "prompt": "Petra, Jordan, in the 1st century CE: the newly carved rose-red facade of Al-Khazneh (the Treasury) at the end of the narrow Siq gorge, Nabataean traders, camels and incense caravans, sandstone cliffs.",
           "narration": {
@@ -135,6 +199,22 @@
             "fr": [
               "Pétra était la capitale des Nabatéens, des marchands arabes qui contrôlaient les routes de l’encens et des épices.",
               "Au Ier siècle de notre ère, ils ont taillé Al-Khazneh, le Trésor, directement dans la falaise de grès, sans doute comme tombeau royal."
+            ],
+            "es": [
+              "Petra fue la capital de los nabateos, comerciantes árabes que controlaban las rutas del incienso y las especias.",
+              "En el siglo I d. C. tallaron Al-Khazneh, el Tesoro, directamente en el acantilado de arenisca, probablemente como tumba real."
+            ],
+            "de": [
+              "Petra war die Hauptstadt der Nabatäer, arabischer Händler, die die Weihrauch- und Gewürzrouten kontrollierten.",
+              "Im 1. Jahrhundert n. Chr. meißelten sie Al-Khazneh, das Schatzhaus, direkt in die Sandsteinwand, wahrscheinlich als Königsgrab."
+            ],
+            "it": [
+              "Petra era la capitale dei Nabatei, mercanti arabi che controllavano le vie dell'incenso e delle spezie.",
+              "Nel I secolo d.C. scolpirono Al-Khazneh, il Tesoro, direttamente nella parete di arenaria, probabilmente come tomba reale."
+            ],
+            "pt": [
+              "Petra foi a capital dos nabateus, comerciantes árabes que controlavam as rotas do incenso e das especiarias.",
+              "No século I d.C. esculpiram Al-Khazneh, o Tesouro, diretamente na falésia de arenito, provavelmente como túmulo real."
             ]
           },
           "historicImage": {
@@ -149,7 +229,11 @@
             "en": "Byzantine city · 6th century CE",
             "he": "העיר הביזנטית · המאה ה־6 לספירה",
             "ar": "المدينة البيزنطية · القرن السادس الميلادي",
-            "fr": "Cité byzantine · VIe siècle"
+            "fr": "Cité byzantine · VIe siècle",
+            "es": "Ciudad bizantina · siglo VI d. C.",
+            "de": "Byzantinische Stadt · 6. Jahrhundert n. Chr.",
+            "it": "Città bizantina · VI secolo d.C.",
+            "pt": "Cidade bizantina · século VI d.C."
           },
           "prompt": "Petra, Jordan, in the 6th century CE: weathered Nabataean rock-cut facades, a small Byzantine church with mosaic floors, townspeople, quieter streets after earthquake damage.",
           "narration": {
@@ -168,6 +252,22 @@
             "fr": [
               "En 106, l’Empire romain a annexé le royaume nabatéen, et Pétra est entrée dans la province d’Arabie.",
               "Après un grand séisme en 363, la ville a décliné lentement, mais à l’époque byzantine on y bâtissait encore des églises aux riches mosaïques."
+            ],
+            "es": [
+              "En el año 106 d. C. el Imperio romano se anexionó el reino nabateo, y Petra pasó a formar parte de la provincia de Arabia.",
+              "Tras un gran terremoto en el 363 d. C. la ciudad decayó poco a poco, pero en época bizantina aún se construyeron aquí iglesias con ricos mosaicos."
+            ],
+            "de": [
+              "106 n. Chr. gliederte das Römische Reich das Nabatäerreich ein, und Petra wurde Teil der Provinz Arabia.",
+              "Nach einem schweren Erdbeben 363 n. Chr. verfiel die Stadt langsam, doch in byzantinischer Zeit entstanden hier noch Kirchen mit reichen Mosaiken."
+            ],
+            "it": [
+              "Nel 106 d.C. l'Impero romano annesse il regno nabateo, e Petra entrò a far parte della provincia d'Arabia.",
+              "Dopo un grande terremoto nel 363 d.C. la città decadde lentamente, ma in epoca bizantina vi si costruirono ancora chiese con ricchi mosaici."
+            ],
+            "pt": [
+              "Em 106 d.C. o Império Romano anexou o reino nabateu, e Petra passou a fazer parte da província da Arábia.",
+              "Depois de um grande terremoto em 363 d.C. a cidade decaiu aos poucos, mas na época bizantina ainda se construíram aqui igrejas com ricos mosaicos."
             ]
           },
           "historicImage": {
@@ -182,7 +282,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Petra, Jordan, today: Al-Khazneh (the Treasury) seen from the end of the Siq, visitors, Bedouin guides with camels, warm afternoon light on the pink sandstone.",
           "narration": {
@@ -201,6 +305,22 @@
             "fr": [
               "Pendant des siècles, Pétra n’était connue que des Bédouins, jusqu’à l’arrivée du voyageur suisse Johann Ludwig Burckhardt en 1812.",
               "Depuis 1985, Pétra est inscrite au patrimoine mondial de l’UNESCO. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Durante siglos Petra fue conocida sobre todo por los beduinos de la zona, hasta que el viajero suizo Johann Ludwig Burckhardt llegó en 1812.",
+              "Desde 1985 Petra es Patrimonio de la Humanidad de la UNESCO. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Jahrhundertelang kannten Petra fast nur die örtlichen Beduinen, bis der Schweizer Reisende Johann Ludwig Burckhardt 1812 dorthin kam.",
+              "Seit 1985 ist Petra UNESCO-Welterbe. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Per secoli Petra fu conosciuta quasi solo dai beduini del luogo, finché il viaggiatore svizzero Johann Ludwig Burckhardt la raggiunse nel 1812.",
+              "Dal 1985 Petra è Patrimonio dell'umanità UNESCO. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Durante séculos Petra foi conhecida sobretudo pelos beduínos locais, até que o viajante suíço Johann Ludwig Burckhardt lá chegou em 1812.",
+              "Desde 1985 Petra é Patrimônio Mundial da UNESCO. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -221,7 +341,11 @@
             "en": "Inauguration · 80 CE",
             "he": "חנוכת האמפיתאטרון · 80 לספירה",
             "ar": "الافتتاح · 80 م",
-            "fr": "Inauguration · 80 apr. J.-C."
+            "fr": "Inauguration · 80 apr. J.-C.",
+            "es": "Inauguración · 80 d. C.",
+            "de": "Einweihung · 80 n. Chr.",
+            "it": "Inaugurazione · 80 d.C.",
+            "pt": "Inauguração · 80 d.C."
           },
           "prompt": "Rome in 80 CE, inside the newly completed Flavian Amphitheatre (Colosseum): bright travertine arches, painted stucco, the velarium sun awning, crowds of Romans in togas filling the tiers, sand arena.",
           "narration": {
@@ -240,6 +364,22 @@
             "fr": [
               "L’empereur Vespasien a lancé la construction de l’amphithéâtre flavien vers 70, et son fils Titus l’a achevé.",
               "Il a été inauguré en 80 par cent jours de jeux et pouvait accueillir environ cinquante mille spectateurs."
+            ],
+            "es": [
+              "El emperador Vespasiano empezó a construir el Anfiteatro Flavio hacia el año 70 d. C., y su hijo Tito lo terminó.",
+              "Se inauguró en el 80 d. C. con cien días de juegos y podía acoger a unos cincuenta mil espectadores."
+            ],
+            "de": [
+              "Kaiser Vespasian begann um 70 n. Chr. mit dem Bau des Flavischen Amphitheaters, und sein Sohn Titus vollendete es.",
+              "Es wurde 80 n. Chr. mit hundert Tagen Spielen eröffnet und bot Platz für etwa fünfzigtausend Zuschauer."
+            ],
+            "it": [
+              "L'imperatore Vespasiano iniziò a costruire l'Anfiteatro Flavio intorno al 70 d.C., e suo figlio Tito lo completò.",
+              "Fu inaugurato nell'80 d.C. con cento giorni di giochi e poteva ospitare circa cinquantamila spettatori."
+            ],
+            "pt": [
+              "O imperador Vespasiano começou a construir o Anfiteatro Flaviano por volta de 70 d.C., e o seu filho Tito o concluiu.",
+              "Foi inaugurado em 80 d.C. com cem dias de jogos e podia receber cerca de cinquenta mil espectadores."
             ]
           },
           "historicImage": {
@@ -254,7 +394,11 @@
             "en": "Middle Ages · 14th century",
             "he": "ימי הביניים · המאה ה־14",
             "ar": "العصور الوسطى · القرن الرابع عشر",
-            "fr": "Moyen Âge · XIVe siècle"
+            "fr": "Moyen Âge · XIVe siècle",
+            "es": "Edad Media · siglo XIV",
+            "de": "Mittelalter · 14. Jahrhundert",
+            "it": "Medioevo · XIV secolo",
+            "pt": "Idade Média · século XIV"
           },
           "prompt": "Rome in the 14th century: the Colosseum partly collapsed and overgrown with plants, makeshift medieval houses and workshops built into its arches, people carting away stone blocks.",
           "narration": {
@@ -273,6 +417,22 @@
             "fr": [
               "Après la chute de l’Empire romain d’Occident, les jeux ont cessé et l’arène a servi d’habitations, d’ateliers et même de forteresse.",
               "Un séisme en 1349 a fait tomber une partie du mur extérieur, et ses pierres ont été réutilisées dans toute la ville."
+            ],
+            "es": [
+              "Tras la caída del Imperio romano de Occidente cesaron los juegos, y la arena se usó como vivienda, taller e incluso fortaleza.",
+              "Un terremoto en 1349 derribó parte del muro exterior, y su piedra se reutilizó en edificios de toda Roma."
+            ],
+            "de": [
+              "Nach dem Fall des Weströmischen Reiches endeten die Spiele, und die Arena diente als Wohnraum, Werkstatt und sogar als Festung.",
+              "Ein Erdbeben 1349 brachte einen Teil der Außenmauer zum Einsturz, und ihre Steine wurden für Gebäude in ganz Rom wiederverwendet."
+            ],
+            "it": [
+              "Dopo la caduta dell'Impero romano d'Occidente i giochi cessarono, e l'arena fu usata per abitazioni, botteghe e perfino come fortezza.",
+              "Un terremoto nel 1349 fece crollare parte del muro esterno, e le sue pietre furono riutilizzate in edifici di tutta Roma."
+            ],
+            "pt": [
+              "Depois da queda do Império Romano do Ocidente os jogos acabaram, e a arena foi usada como moradia, oficina e até fortaleza.",
+              "Um terremoto em 1349 derrubou parte da muralha externa, e as suas pedras foram reutilizadas em edifícios por toda Roma."
             ]
           },
           "historicImage": {
@@ -287,7 +447,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Rome today: inside the Colosseum, exposed underground hypogeum corridors, partial reconstructed arena floor, tourists on the walkways, blue sky.",
           "narration": {
@@ -306,6 +470,22 @@
             "fr": [
               "Aujourd’hui on peut voir l’hypogée, les couloirs souterrains où attendaient animaux et gladiateurs avant d’entrer dans l’arène.",
               "Le Colisée fait partie du centre historique de Rome, inscrit au patrimoine mondial de l’UNESCO. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Hoy puedes ver el hipogeo, los pasadizos subterráneos donde esperaban los animales y los gladiadores antes de salir a la arena.",
+              "El Coliseo forma parte del centro histórico de Roma, Patrimonio de la Humanidad de la UNESCO. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Heute kannst du das Hypogäum sehen, die unterirdischen Gänge, in denen Tiere und Gladiatoren auf ihren Auftritt in der Arena warteten.",
+              "Das Kolosseum gehört zur Altstadt von Rom, einem UNESCO-Welterbe. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Oggi puoi vedere l'ipogeo, i passaggi sotterranei dove animali e gladiatori aspettavano prima di entrare nell'arena.",
+              "Il Colosseo fa parte del centro storico di Roma, Patrimonio dell'umanità UNESCO. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Hoje você pode ver o hipogeu, as passagens subterrâneas onde animais e gladiadores esperavam antes de entrar na arena.",
+              "O Coliseu faz parte do centro histórico de Roma, Patrimônio Mundial da UNESCO. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -326,7 +506,11 @@
             "en": "Second Temple period · 1st century CE",
             "he": "ימי בית שני · המאה ה־1 לספירה",
             "ar": "فترة الهيكل الثاني · القرن الأول الميلادي",
-            "fr": "Époque du Second Temple · Ier siècle"
+            "fr": "Époque du Second Temple · Ier siècle",
+            "es": "Período del Segundo Templo · siglo I d. C.",
+            "de": "Zeit des Zweiten Tempels · 1. Jahrhundert n. Chr.",
+            "it": "Periodo del Secondo Tempio · I secolo d.C.",
+            "pt": "Período do Segundo Templo · século I d.C."
           },
           "prompt": "Jerusalem in the early 1st century CE: the vast Herodian Temple Mount platform with the Second Temple, stone houses on the hills, city walls, pilgrims and markets, olive trees, warm light.",
           "narration": {
@@ -345,6 +529,22 @@
             "fr": [
               "Vers 20 av. J.-C., le roi Hérode a fortement agrandi l’esplanade du mont du Temple et reconstruit le Second Temple.",
               "En 70, pendant la révolte juive contre Rome, les troupes romaines ont détruit le Temple."
+            ],
+            "es": [
+              "Hacia el 20 a. C. el rey Herodes amplió mucho la explanada del Monte del Templo y reconstruyó el Segundo Templo.",
+              "En el año 70 d. C., durante la revuelta judía contra Roma, las tropas romanas destruyeron el Templo."
+            ],
+            "de": [
+              "Um 20 v. Chr. vergrößerte König Herodes die Plattform des Tempelbergs stark und baute den Zweiten Tempel neu.",
+              "70 n. Chr., während des jüdischen Aufstands gegen Rom, zerstörten römische Truppen den Tempel."
+            ],
+            "it": [
+              "Intorno al 20 a.C. il re Erode ampliò molto la spianata del Monte del Tempio e ricostruì il Secondo Tempio.",
+              "Nel 70 d.C., durante la rivolta ebraica contro Roma, le truppe romane distrussero il Tempio."
+            ],
+            "pt": [
+              "Por volta de 20 a.C. o rei Herodes ampliou muito a esplanada do Monte do Templo e reconstruiu o Segundo Templo.",
+              "Em 70 d.C., durante a revolta judaica contra Roma, as tropas romanas destruíram o Templo."
             ]
           },
           "historicImage": {
@@ -359,7 +559,11 @@
             "en": "Ottoman period · 16th century",
             "he": "התקופה העות׳מאנית · המאה ה־16",
             "ar": "العهد العثماني · القرن السادس عشر",
-            "fr": "Époque ottomane · XVIe siècle"
+            "fr": "Époque ottomane · XVIe siècle",
+            "es": "Período otomano · siglo XVI",
+            "de": "Osmanische Zeit · 16. Jahrhundert",
+            "it": "Periodo ottomano · XVI secolo",
+            "pt": "Período otomano · século XVI"
           },
           "prompt": "Jerusalem in the 16th century: freshly built Ottoman stone city walls and gates, the golden Dome of the Rock, domed stone houses, merchants and travellers on donkeys, olive groves outside the walls.",
           "narration": {
@@ -378,6 +582,22 @@
             "fr": [
               "Le Dôme du Rocher a été achevé en 691 sous le calife omeyyade Abd al-Malik.",
               "Entre 1537 et 1541, le sultan ottoman Soliman le Magnifique a reconstruit les remparts qui entourent toujours la Vieille Ville."
+            ],
+            "es": [
+              "La Cúpula de la Roca se terminó en el 691 d. C. bajo el califa omeya Abd al-Malik.",
+              "Entre 1537 y 1541 el sultán otomano Solimán el Magnífico reconstruyó las murallas que aún rodean la Ciudad Vieja."
+            ],
+            "de": [
+              "Der Felsendom wurde 691 n. Chr. unter dem umayyadischen Kalifen Abd al-Malik vollendet.",
+              "Zwischen 1537 und 1541 baute der osmanische Sultan Süleyman der Prächtige die Stadtmauern neu, die die Altstadt bis heute umgeben."
+            ],
+            "it": [
+              "La Cupola della Roccia fu completata nel 691 d.C. sotto il califfo omayyade Abd al-Malik.",
+              "Tra il 1537 e il 1541 il sultano ottomano Solimano il Magnifico ricostruì le mura che ancora circondano la Città Vecchia."
+            ],
+            "pt": [
+              "A Cúpula da Rocha foi concluída em 691 d.C. sob o califa omíada Abd al-Malik.",
+              "Entre 1537 e 1541 o sultão otomano Solimão, o Magnífico, reconstruiu as muralhas que ainda cercam a Cidade Velha."
             ]
           },
           "historicImage": {
@@ -392,7 +612,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Jerusalem Old City today: view over the stone rooftops toward the Dome of the Rock and church domes, the Ottoman walls, visitors in narrow lanes, golden evening light.",
           "narration": {
@@ -411,6 +635,22 @@
             "fr": [
               "À l’intérieur des remparts se trouvent des lieux saints pour les juifs, les chrétiens et les musulmans, comme le mur des Lamentations, le Saint-Sépulcre et le Dôme du Rocher.",
               "La Vieille Ville et ses remparts sont inscrits au patrimoine mondial de l’UNESCO. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Dentro de las murallas hay lugares sagrados para judíos, cristianos y musulmanes, como el Muro de las Lamentaciones, la Iglesia del Santo Sepulcro y la Cúpula de la Roca.",
+              "La Ciudad Vieja y sus murallas son Patrimonio de la Humanidad de la UNESCO. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Innerhalb der Mauern liegen Orte, die Juden, Christen und Muslimen heilig sind, etwa die Klagemauer, die Grabeskirche und der Felsendom.",
+              "Die Altstadt und ihre Mauern sind UNESCO-Welterbe. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Dentro le mura ci sono luoghi sacri per ebrei, cristiani e musulmani, come il Muro Occidentale, la Basilica del Santo Sepolcro e la Cupola della Roccia.",
+              "La Città Vecchia e le sue mura sono Patrimonio dell'umanità UNESCO. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Dentro das muralhas há lugares sagrados para judeus, cristãos e muçulmanos, como o Muro das Lamentações, a Igreja do Santo Sepulcro e a Cúpula da Rocha.",
+              "A Cidade Velha e as suas muralhas são Patrimônio Mundial da UNESCO. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -431,7 +671,11 @@
             "en": "Old Kingdom · c. 2560 BCE",
             "he": "הממלכה הקדומה · כ־2560 לפנה״ס",
             "ar": "الدولة القديمة · نحو 2560 ق.م",
-            "fr": "Ancien Empire · vers 2560 av. J.-C."
+            "fr": "Ancien Empire · vers 2560 av. J.-C.",
+            "es": "Imperio Antiguo · c. 2560 a. C.",
+            "de": "Altes Reich · um 2560 v. Chr.",
+            "it": "Antico Regno · c. 2560 a.C.",
+            "pt": "Império Antigo · c. 2560 a.C."
           },
           "prompt": "Giza plateau, Egypt, around 2560 BCE: the Great Pyramid of Khufu newly finished with smooth gleaming white limestone casing, workers, ramps, boats on the Nile floodplain, desert light.",
           "narration": {
@@ -450,6 +694,22 @@
             "fr": [
               "La Grande Pyramide a été construite pour le pharaon Khéops, de la IVe dynastie, vers 2560 av. J.-C.",
               "Une fois achevée, elle mesurait environ 146 mètres et était couverte d’un calcaire blanc et lisse qui brillait au soleil."
+            ],
+            "es": [
+              "La Gran Pirámide se construyó para el faraón Keops, de la IV dinastía, hacia el 2560 a. C.",
+              "Al terminarse medía unos 146 metros y estaba cubierta de piedra caliza blanca y lisa que brillaba al sol."
+            ],
+            "de": [
+              "Die Große Pyramide wurde um 2560 v. Chr. für den Pharao Cheops aus der 4. Dynastie gebaut.",
+              "Fertig war sie etwa 146 Meter hoch und mit glattem weißem Kalkstein verkleidet, der in der Sonne glänzte."
+            ],
+            "it": [
+              "La Grande Piramide fu costruita per il faraone Cheope della IV dinastia, intorno al 2560 a.C.",
+              "Una volta finita era alta circa 146 metri e rivestita di liscio calcare bianco che brillava al sole."
+            ],
+            "pt": [
+              "A Grande Pirâmide foi construída para o faraó Quéops, da IV dinastia, por volta de 2560 a.C.",
+              "Quando ficou pronta tinha cerca de 146 metros de altura e era revestida de calcário branco e liso que brilhava ao sol."
             ]
           }
         },
@@ -459,7 +719,11 @@
             "en": "Middle Ages · 14th century",
             "he": "ימי הביניים · המאה ה־14",
             "ar": "العصور الوسطى · القرن الرابع عشر",
-            "fr": "Moyen Âge · XIVe siècle"
+            "fr": "Moyen Âge · XIVe siècle",
+            "es": "Edad Media · siglo XIV",
+            "de": "Mittelalter · 14. Jahrhundert",
+            "it": "Medioevo · XIV secolo",
+            "pt": "Idade Média · século XIV"
           },
           "prompt": "Giza, Egypt, in the 14th century: the pyramids with their white casing partly stripped, exposing stepped core blocks, workers loading stones onto carts for Cairo, the Sphinx half buried in sand.",
           "narration": {
@@ -478,6 +742,22 @@
             "fr": [
               "Khéphren, fils de Khéops, puis Mykérinos ont bâti les deux autres grandes pyramides, et le Sphinx a sans doute été sculpté sous Khéphren.",
               "Après un fort séisme en 1303, une grande partie du revêtement blanc a servi à bâtir Le Caire, révélant les gradins visibles aujourd’hui."
+            ],
+            "es": [
+              "Kefrén, hijo de Keops, y después Micerino construyeron las otras dos grandes pirámides, y la Gran Esfinge probablemente se talló en tiempos de Kefrén.",
+              "Tras un fuerte terremoto en 1303, gran parte del revestimiento blanco se llevó para construir El Cairo, y quedaron a la vista los bloques escalonados que vemos hoy."
+            ],
+            "de": [
+              "Cheops' Sohn Chephren und später Mykerinos bauten die beiden anderen großen Pyramiden, und die Große Sphinx entstand wahrscheinlich unter Chephren.",
+              "Nach einem starken Erdbeben 1303 wurde ein Großteil der weißen Verkleidung zum Bau von Kairo abgetragen, sodass die Stufenblöcke sichtbar wurden, die wir heute sehen."
+            ],
+            "it": [
+              "Chefren, figlio di Cheope, e poi Micerino costruirono le altre due grandi piramidi, e la Grande Sfinge fu probabilmente scolpita all'epoca di Chefren.",
+              "Dopo un forte terremoto nel 1303, gran parte del rivestimento bianco fu portata via per costruire Il Cairo, rivelando i blocchi a gradoni che vediamo oggi."
+            ],
+            "pt": [
+              "Quéfren, filho de Quéops, e depois Miquerinos construíram as outras duas grandes pirâmides, e a Grande Esfinge foi provavelmente esculpida na época de Quéfren.",
+              "Depois de um forte terremoto em 1303, grande parte do revestimento branco foi levada para construir o Cairo, revelando os blocos em degraus que vemos hoje."
             ]
           },
           "historicImage": {
@@ -492,7 +772,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Giza plateau today: the three pyramids and the Great Sphinx, visitors and camels, the edge of modern Cairo on the horizon, clear desert sky.",
           "narration": {
@@ -511,6 +795,22 @@
             "fr": [
               "Pendant environ 3 800 ans, la Grande Pyramide a été la plus haute construction humaine.",
               "C’est la seule des Sept Merveilles du monde antique encore debout. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Durante unos 3.800 años la Gran Pirámide fue la estructura más alta construida por el ser humano.",
+              "Es la única de las Siete Maravillas del Mundo Antiguo que sigue en pie. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Rund 3.800 Jahre lang war die Große Pyramide das höchste Bauwerk der Menschheit.",
+              "Sie ist das einzige der Sieben Weltwunder der Antike, das noch steht. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Per circa 3.800 anni la Grande Piramide fu la struttura più alta costruita dall'uomo.",
+              "È l'unica delle Sette meraviglie del mondo antico ancora in piedi. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Durante cerca de 3.800 anos a Grande Pirâmide foi a estrutura mais alta construída pelo ser humano.",
+              "É a única das Sete Maravilhas do Mundo Antigo ainda de pé. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -531,7 +831,11 @@
             "en": "Roman Gerasa · 2nd century CE",
             "he": "גרסה הרומית · המאה ה־2 לספירה",
             "ar": "جرش الرومانية · القرن الثاني الميلادي",
-            "fr": "Gérasa romaine · IIe siècle"
+            "fr": "Gérasa romaine · IIe siècle",
+            "es": "Gerasa romana · siglo II d. C.",
+            "de": "Römisches Gerasa · 2. Jahrhundert n. Chr.",
+            "it": "Gerasa romana · II secolo d.C.",
+            "pt": "Gerasa romana · século II d.C."
           },
           "prompt": "Gerasa (Jerash), Jordan, in the 2nd century CE: the new oval plaza ringed by Ionic columns, colonnaded main street, Hadrian's Arch, temples, Roman citizens and merchants.",
           "narration": {
@@ -550,6 +854,22 @@
             "fr": [
               "Gérasa faisait partie des villes de la Décapole et s’est enrichie sous la domination romaine.",
               "En 129 et 130, l’empereur Hadrien l’a visitée, et un grand arc a été bâti pour l’accueillir."
+            ],
+            "es": [
+              "Gerasa fue una de las ciudades de la Decápolis y se enriqueció bajo el dominio romano.",
+              "En los años 129 y 130 d. C. la visitó el emperador Adriano, y se construyó un gran arco para recibirlo."
+            ],
+            "de": [
+              "Gerasa war eine der Städte der Dekapolis und wurde unter römischer Herrschaft reich.",
+              "129 und 130 n. Chr. besuchte Kaiser Hadrian die Stadt, und zu seinem Empfang wurde ein großer Bogen gebaut."
+            ],
+            "it": [
+              "Gerasa era una delle città della Decapoli e si arricchì sotto il dominio romano.",
+              "Nel 129 e 130 d.C. la visitò l'imperatore Adriano, e per accoglierlo fu costruito un grande arco."
+            ],
+            "pt": [
+              "Gerasa foi uma das cidades da Decápole e enriqueceu sob o domínio romano.",
+              "Em 129 e 130 d.C. o imperador Adriano a visitou, e um grande arco foi construído para recebê-lo."
             ]
           },
           "historicImage": {
@@ -564,7 +884,11 @@
             "en": "Byzantine city · 6th century",
             "he": "העיר הביזנטית · המאה ה־6",
             "ar": "المدينة البيزنطية · القرن السادس",
-            "fr": "Cité byzantine · VIe siècle"
+            "fr": "Cité byzantine · VIe siècle",
+            "es": "Ciudad bizantina · siglo VI",
+            "de": "Byzantinische Stadt · 6. Jahrhundert",
+            "it": "Città bizantina · VI secolo",
+            "pt": "Cidade bizantina · século VI"
           },
           "prompt": "Jerash in the 6th century: Byzantine churches with mosaic floors built among older Roman columns, townspeople, clergy, quieter streets.",
           "narration": {
@@ -583,6 +907,22 @@
             "fr": [
               "À l’époque byzantine, plus d’une douzaine d’églises aux sols de mosaïque y ont été construites.",
               "Un violent séisme en 749 a détruit une grande partie de la ville, qui s’est lentement vidée."
+            ],
+            "es": [
+              "En época bizantina se construyeron en la ciudad más de una docena de iglesias con suelos de mosaico.",
+              "Un fuerte terremoto en el año 749 destruyó gran parte de la ciudad, que se fue vaciando poco a poco."
+            ],
+            "de": [
+              "In byzantinischer Zeit entstanden in der Stadt mehr als ein Dutzend Kirchen mit Mosaikböden.",
+              "Ein starkes Erdbeben 749 zerstörte große Teile der Stadt, die sich danach langsam leerte."
+            ],
+            "it": [
+              "In epoca bizantina in città furono costruite più di una dozzina di chiese con pavimenti a mosaico.",
+              "Un forte terremoto nel 749 distrusse gran parte della città, che si svuotò lentamente."
+            ],
+            "pt": [
+              "Na época bizantina foram construídas na cidade mais de uma dúzia de igrejas com pisos de mosaico.",
+              "Um forte terremoto em 749 destruiu grande parte da cidade, que foi se esvaziando aos poucos."
             ]
           },
           "historicImage": {
@@ -597,7 +937,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Jerash today: the oval plaza and long colonnaded street, theatre and Temple of Artemis columns, visitors, golden afternoon light.",
           "narration": {
@@ -616,6 +960,22 @@
             "fr": [
               "Sa rue à colonnades, sa place ovale et ses théâtres comptent parmi les vestiges romains les mieux conservés du Moyen-Orient.",
               "Chaque été, le festival de Jerash ramène musique et théâtre sur ses scènes antiques. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Su calle con columnas, su plaza ovalada y sus teatros están entre los restos romanos mejor conservados de Oriente Próximo.",
+              "Cada verano, el Festival de Jerash devuelve la música y el teatro a sus escenarios antiguos. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Die Säulenstraße, der ovale Platz und die Theater gehören zu den am besten erhaltenen römischen Resten im Nahen Osten.",
+              "Jeden Sommer bringt das Jerash-Festival Musik und Theater zurück auf die antiken Bühnen. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "La sua via colonnata, la piazza ovale e i teatri sono tra i resti romani meglio conservati del Medio Oriente.",
+              "Ogni estate il Festival di Jerash riporta musica e teatro sui suoi antichi palcoscenici. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "A sua rua com colunas, a praça oval e os teatros estão entre os vestígios romanos mais bem preservados do Oriente Médio.",
+              "Todo verão, o Festival de Jerash traz música e teatro de volta aos seus palcos antigos. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -636,7 +996,11 @@
             "en": "Golden age · 5th century BCE",
             "he": "תור הזהב · המאה ה־5 לפנה״ס",
             "ar": "العصر الذهبي · القرن الخامس ق.م",
-            "fr": "L’âge d’or · Ve siècle av. J.-C."
+            "fr": "L’âge d’or · Ve siècle av. J.-C.",
+            "es": "Edad de oro · siglo V a. C.",
+            "de": "Goldenes Zeitalter · 5. Jahrhundert v. Chr.",
+            "it": "Età d'oro · V secolo a.C.",
+            "pt": "Idade de ouro · século V a.C."
           },
           "prompt": "The Acropolis of Athens around 430 BCE: the newly finished Parthenon with painted sculptures, the Propylaea gateway, the bronze statue of Athena Promachos, Athenian citizens in procession.",
           "narration": {
@@ -655,6 +1019,22 @@
             "fr": [
               "Après les guerres médiques, l’homme d’État Périclès a lancé un grand programme de construction sur l’Acropole.",
               "Le Parthénon, bâti entre 447 et 432 av. J.-C., honorait Athéna, la déesse protectrice de la cité."
+            ],
+            "es": [
+              "Tras las guerras médicas, el estadista Pericles dirigió un gran programa de construcción en la Acrópolis.",
+              "El Partenón, construido entre el 447 y el 432 a. C., honraba a Atenea, la diosa protectora de la ciudad."
+            ],
+            "de": [
+              "Nach den Perserkriegen leitete der Staatsmann Perikles ein großes Bauprogramm auf der Akropolis.",
+              "Der Parthenon, erbaut zwischen 447 und 432 v. Chr., ehrte Athene, die Schutzgöttin der Stadt."
+            ],
+            "it": [
+              "Dopo le guerre persiane, lo statista Pericle guidò un grande programma di costruzioni sull'Acropoli.",
+              "Il Partenone, costruito tra il 447 e il 432 a.C., onorava Atena, la dea protettrice della città."
+            ],
+            "pt": [
+              "Depois das Guerras Médicas, o estadista Péricles liderou um grande programa de construções na Acrópole.",
+              "O Partenon, construído entre 447 e 432 a.C., homenageava Atena, a deusa protetora da cidade."
             ]
           },
           "historicImage": {
@@ -669,7 +1049,11 @@
             "en": "Ottoman Athens · 17th century",
             "he": "אתונה העות׳מאנית · המאה ה־17",
             "ar": "أثينا العثمانية · القرن السابع عشر",
-            "fr": "Athènes ottomane · XVIIe siècle"
+            "fr": "Athènes ottomane · XVIIe siècle",
+            "es": "Atenas otomana · siglo XVII",
+            "de": "Osmanisches Athen · 17. Jahrhundert",
+            "it": "Atene ottomana · XVII secolo",
+            "pt": "Atenas otomana · século XVII"
           },
           "prompt": "The Acropolis in the 17th century: the Parthenon used as a mosque with a small minaret, Ottoman houses and garrison on the hill, smoke on the horizon.",
           "narration": {
@@ -688,6 +1072,22 @@
             "fr": [
               "Au fil des siècles, le Parthénon est devenu une église, puis une mosquée sous les Ottomans.",
               "En 1687, un boulet vénitien a touché la poudre entreposée à l’intérieur, et une énorme explosion en a détruit le centre."
+            ],
+            "es": [
+              "Con los siglos el Partenón se convirtió en iglesia y después, bajo los otomanos, en mezquita.",
+              "En 1687 una bala de cañón veneciana alcanzó la pólvora guardada dentro, y una enorme explosión destruyó su centro."
+            ],
+            "de": [
+              "Im Lauf der Jahrhunderte wurde der Parthenon eine Kirche und später, unter den Osmanen, eine Moschee.",
+              "1687 traf eine venezianische Kanonenkugel das darin gelagerte Schießpulver, und eine gewaltige Explosion zerstörte seine Mitte."
+            ],
+            "it": [
+              "Nel corso dei secoli il Partenone divenne una chiesa e poi, sotto gli Ottomani, una moschea.",
+              "Nel 1687 una palla di cannone veneziana colpì la polvere da sparo custodita all'interno, e un'enorme esplosione ne distrusse il centro."
+            ],
+            "pt": [
+              "Ao longo dos séculos o Partenon tornou-se igreja e depois, sob os otomanos, mesquita.",
+              "Em 1687 uma bala de canhão veneziana atingiu a pólvora guardada lá dentro, e uma enorme explosão destruiu o seu centro."
             ]
           },
           "historicImage": {
@@ -702,7 +1102,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "The Acropolis today: the Parthenon with restoration scaffolding and cranes, the Erechtheion caryatids, visitors, view over modern Athens.",
           "narration": {
@@ -721,6 +1125,22 @@
             "fr": [
               "Depuis 1975, des spécialistes restaurent les monuments avec soin, pierre par pierre.",
               "L’Acropole est inscrite au patrimoine mondial de l’UNESCO. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Desde 1975 los expertos restauran los monumentos con cuidado, piedra a piedra.",
+              "La Acrópolis es Patrimonio de la Humanidad de la UNESCO. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Seit 1975 restaurieren Fachleute die Denkmäler sorgfältig, Stein für Stein.",
+              "Die Akropolis ist UNESCO-Welterbe. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Dal 1975 gli esperti restaurano con cura i monumenti, pietra dopo pietra.",
+              "L'Acropoli è Patrimonio dell'umanità UNESCO. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Desde 1975 especialistas restauram os monumentos com cuidado, pedra por pedra.",
+              "A Acrópole é Patrimônio Mundial da UNESCO. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -741,7 +1161,11 @@
             "en": "Roman town · 79 CE",
             "he": "העיר הרומית · 79 לספירה",
             "ar": "مدينة رومانية · 79 م",
-            "fr": "Ville romaine · 79 apr. J.-C."
+            "fr": "Ville romaine · 79 apr. J.-C.",
+            "es": "Ciudad romana · 79 d. C.",
+            "de": "Römische Stadt · 79 n. Chr.",
+            "it": "Città romana · 79 d.C.",
+            "pt": "Cidade romana · 79 d.C."
           },
           "prompt": "Pompeii in 79 CE: a lively forum with temples and painted shops, stepping stones across paved streets, townspeople, Mount Vesuvius in the background under a clear sky.",
           "narration": {
@@ -760,6 +1184,22 @@
             "fr": [
               "Pompéi était une ville romaine animée de plusieurs milliers d’habitants, près de la baie de Naples.",
               "En 79, le Vésuve est entré en éruption et l’a ensevelie sous des mètres de cendres et de pierre ponce."
+            ],
+            "es": [
+              "Pompeya era una animada ciudad romana de miles de habitantes cerca de la bahía de Nápoles.",
+              "En el 79 d. C. el Vesubio entró en erupción y la sepultó bajo metros de ceniza y piedra pómez."
+            ],
+            "de": [
+              "Pompeji war eine lebhafte römische Stadt mit Tausenden Einwohnern nahe dem Golf von Neapel.",
+              "79 n. Chr. brach der Vesuv aus und begrub sie unter meterhoher Asche und Bims."
+            ],
+            "it": [
+              "Pompei era una vivace città romana di migliaia di abitanti vicino al Golfo di Napoli.",
+              "Nel 79 d.C. il Vesuvio eruttò e la seppellì sotto metri di cenere e pomice."
+            ],
+            "pt": [
+              "Pompeia era uma movimentada cidade romana com milhares de habitantes perto da baía de Nápoles.",
+              "Em 79 d.C. o Vesúvio entrou em erupção e a soterrou sob metros de cinza e pedra-pomes."
             ]
           },
           "historicImage": {
@@ -774,7 +1214,11 @@
             "en": "Rediscovery · 18th century",
             "he": "הגילוי מחדש · המאה ה־18",
             "ar": "إعادة الاكتشاف · القرن الثامن عشر",
-            "fr": "Redécouverte · XVIIIe siècle"
+            "fr": "Redécouverte · XVIIIe siècle",
+            "es": "Redescubrimiento · siglo XVIII",
+            "de": "Wiederentdeckung · 18. Jahrhundert",
+            "it": "Riscoperta · XVIII secolo",
+            "pt": "Redescoberta · século XVIII"
           },
           "prompt": "Pompeii in the 18th century: early excavations, workers with shovels uncovering frescoed walls from the ash, gentlemen visitors in period dress, Vesuvius smoking.",
           "narration": {
@@ -793,6 +1237,22 @@
             "fr": [
               "Pendant des siècles, Pompéi est restée oubliée sous la terre.",
               "Les fouilles ont commencé en 1748 et ont révélé rues, maisons et fresques presque intactes."
+            ],
+            "es": [
+              "Durante siglos Pompeya quedó olvidada bajo tierra.",
+              "Las excavaciones comenzaron en 1748 y sacaron a la luz calles, casas y pinturas casi tal como quedaron."
+            ],
+            "de": [
+              "Jahrhundertelang lag Pompeji vergessen unter der Erde.",
+              "1748 begannen die Ausgrabungen und legten Straßen, Häuser und Malereien fast so frei, wie sie zurückgelassen worden waren."
+            ],
+            "it": [
+              "Per secoli Pompei rimase dimenticata sotto terra.",
+              "Gli scavi iniziarono nel 1748 e riportarono alla luce strade, case e dipinti quasi come erano stati lasciati."
+            ],
+            "pt": [
+              "Durante séculos Pompeia ficou esquecida debaixo da terra.",
+              "As escavações começaram em 1748 e revelaram ruas, casas e pinturas quase como tinham sido deixadas."
             ]
           },
           "historicImage": {
@@ -807,7 +1267,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Pompeii today: excavated streets and the forum with Vesuvius behind, visitors, archaeologists at work, warm light.",
           "narration": {
@@ -826,6 +1290,22 @@
             "fr": [
               "Les archéologues fouillent toujours ici et font encore de nouvelles découvertes.",
               "Pompéi est inscrite au patrimoine mondial de l’UNESCO. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Los arqueólogos siguen excavando aquí y haciendo nuevos descubrimientos.",
+              "Pompeya es Patrimonio de la Humanidad de la UNESCO. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Archäologen graben hier noch immer und machen neue Entdeckungen.",
+              "Pompeji ist UNESCO-Welterbe. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Gli archeologi scavano ancora qui e continuano a fare nuove scoperte.",
+              "Pompei è Patrimonio dell'umanità UNESCO. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Os arqueólogos ainda escavam aqui e continuam a fazer novas descobertas.",
+              "Pompeia é Patrimônio Mundial da UNESCO. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -846,7 +1326,11 @@
             "en": "Raising the stones · c. 2500 BCE",
             "he": "הקמת האבנים · כ־2500 לפנה״ס",
             "ar": "رفع الحجارة · نحو 2500 ق.م",
-            "fr": "L’érection des pierres · vers 2500 av. J.-C."
+            "fr": "L’érection des pierres · vers 2500 av. J.-C.",
+            "es": "Se levantan las piedras · c. 2500 a. C.",
+            "de": "Die Steine werden aufgerichtet · um 2500 v. Chr.",
+            "it": "Si innalzano le pietre · c. 2500 a.C.",
+            "pt": "Erguem-se as pedras · c. 2500 a.C."
           },
           "prompt": "Stonehenge around 2500 BCE: Neolithic people raising giant sarsen stones with ropes and timber, the circular earthwork bank and ditch, grassland, dramatic sky.",
           "narration": {
@@ -865,6 +1349,22 @@
             "fr": [
               "Stonehenge a commencé comme un enclos circulaire de terre vers 3000 av. J.-C.",
               "Vers 2500 av. J.-C., les grandes pierres de sarsen ont été dressées, alignées sur le lever du soleil du solstice d’été et le coucher du solstice d’hiver."
+            ],
+            "es": [
+              "Stonehenge empezó como un recinto circular de tierra hacia el 3000 a. C.",
+              "Hacia el 2500 a. C. se levantaron las grandes piedras sarsen, alineadas con la salida del sol en pleno verano y la puesta del sol en pleno invierno."
+            ],
+            "de": [
+              "Stonehenge begann um 3000 v. Chr. als kreisförmige Erdanlage.",
+              "Um 2500 v. Chr. wurden die großen Sarsensteine aufgestellt, ausgerichtet auf den Sonnenaufgang im Hochsommer und den Sonnenuntergang im Mittwinter."
+            ],
+            "it": [
+              "Stonehenge nacque come un terrapieno circolare intorno al 3000 a.C.",
+              "Intorno al 2500 a.C. furono innalzate le grandi pietre sarsen, allineate con l'alba di mezza estate e il tramonto di mezzo inverno."
+            ],
+            "pt": [
+              "Stonehenge começou como um recinto circular de terra por volta de 3000 a.C.",
+              "Por volta de 2500 a.C. foram erguidas as grandes pedras sarsen, alinhadas com o nascer do sol no auge do verão e o pôr do sol no auge do inverno."
             ]
           },
           "historicImage": {
@@ -879,7 +1379,11 @@
             "en": "Bronze Age · c. 1500 BCE",
             "he": "תקופת הברונזה · כ־1500 לפנה״ס",
             "ar": "العصر البرونزي · نحو 1500 ق.م",
-            "fr": "Âge du bronze · vers 1500 av. J.-C."
+            "fr": "Âge du bronze · vers 1500 av. J.-C.",
+            "es": "Edad del Bronce · c. 1500 a. C.",
+            "de": "Bronzezeit · um 1500 v. Chr.",
+            "it": "Età del bronzo · c. 1500 a.C.",
+            "pt": "Idade do Bronze · c. 1500 a.C."
           },
           "prompt": "Stonehenge around 1500 BCE: the completed stone circle, round burial mounds on the surrounding plain, Bronze Age people gathering at sunset.",
           "narration": {
@@ -898,6 +1402,22 @@
             "fr": [
               "Au cours des siècles suivants, les pierres ont été réorganisées et des centaines de tumulus ont été bâtis autour.",
               "On débat encore de sa fonction : temple, calendrier ou lieu pour honorer les morts."
+            ],
+            "es": [
+              "En los siglos siguientes las piedras se reorganizaron, y se construyeron cientos de túmulos funerarios cerca.",
+              "Todavía se discute por qué se construyó: un templo, un calendario o un lugar para honrar a los muertos."
+            ],
+            "de": [
+              "In den folgenden Jahrhunderten wurden die Steine umgestellt, und in der Nähe entstanden Hunderte Grabhügel.",
+              "Warum es gebaut wurde, ist noch umstritten: als Tempel, als Kalender oder als Ort zur Ehrung der Toten."
+            ],
+            "it": [
+              "Nei secoli seguenti le pietre furono risistemate, e nelle vicinanze sorsero centinaia di tumuli funerari.",
+              "Perché sia stato costruito è ancora discusso: un tempio, un calendario o un luogo per onorare i morti."
+            ],
+            "pt": [
+              "Nos séculos seguintes as pedras foram reorganizadas, e centenas de túmulos foram construídos ali perto.",
+              "Ainda se discute por que foi construído: um templo, um calendário ou um lugar para honrar os mortos."
             ]
           },
           "historicImage": {
@@ -912,7 +1432,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Stonehenge today: the stone circle on Salisbury Plain at sunrise, visitors on the path around it, green grass, wide sky.",
           "narration": {
@@ -931,6 +1455,22 @@
             "fr": [
               "Depuis 1986, Stonehenge et le site voisin d’Avebury sont inscrits au patrimoine mondial de l’UNESCO.",
               "Des milliers de personnes s’y rassemblent chaque année au solstice d’été. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Desde 1986 Stonehenge y la cercana Avebury son Patrimonio de la Humanidad de la UNESCO.",
+              "Miles de personas se reúnen aquí cada año en el solsticio de verano. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Seit 1986 sind Stonehenge und das nahe Avebury UNESCO-Welterbe.",
+              "Jedes Jahr zur Sommersonnenwende versammeln sich hier Tausende Menschen. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Dal 1986 Stonehenge e la vicina Avebury sono Patrimonio dell'umanità UNESCO.",
+              "Ogni anno migliaia di persone si riuniscono qui per il solstizio d'estate. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Desde 1986 Stonehenge e a vizinha Avebury são Patrimônio Mundial da UNESCO.",
+              "Milhares de pessoas se reúnem aqui todos os anos no solstício de verão. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -951,7 +1491,11 @@
             "en": "Inca estate · 15th century",
             "he": "האחוזה האינקאית · המאה ה־15",
             "ar": "ضيعة الإنكا · القرن الخامس عشر",
-            "fr": "Domaine inca · XVe siècle"
+            "fr": "Domaine inca · XVe siècle",
+            "es": "Finca inca · siglo XV",
+            "de": "Inka-Landgut · 15. Jahrhundert",
+            "it": "Tenuta inca · XV secolo",
+            "pt": "Propriedade inca · século XV"
           },
           "prompt": "Machu Picchu around 1460: the Inca citadel newly built with thatched roofs, farming terraces, llamas, Inca people in woven clothing, Huayna Picchu peak and clouds.",
           "narration": {
@@ -970,6 +1514,22 @@
             "fr": [
               "Le Machu Picchu a été construit vers 1450 pour l’empereur inca Pachacutec, sans doute comme domaine royal.",
               "Ses murs de pierre s’ajustent si parfaitement qu’aucun mortier n’était nécessaire."
+            ],
+            "es": [
+              "Machu Picchu se construyó hacia 1450 para el emperador inca Pachacútec, probablemente como finca real.",
+              "Sus muros de piedra encajan tan bien que no hizo falta argamasa."
+            ],
+            "de": [
+              "Machu Picchu wurde um 1450 für den Inka-Herrscher Pachacútec gebaut, wahrscheinlich als königliches Landgut.",
+              "Seine Steinmauern passen so genau zusammen, dass kein Mörtel nötig war."
+            ],
+            "it": [
+              "Machu Picchu fu costruita intorno al 1450 per l'imperatore inca Pachacútec, probabilmente come tenuta reale.",
+              "I suoi muri di pietra combaciano così bene che non serviva la malta."
+            ],
+            "pt": [
+              "Machu Picchu foi construída por volta de 1450 para o imperador inca Pachacútec, provavelmente como propriedade real.",
+              "Os seus muros de pedra se encaixam tão bem que não foi preciso argamassa."
             ]
           }
         },
@@ -979,7 +1539,11 @@
             "en": "Hidden in the forest · 17th century",
             "he": "מוסתרת ביער · המאה ה־17",
             "ar": "مخفية في الغابة · القرن السابع عشر",
-            "fr": "Cachée dans la forêt · XVIIe siècle"
+            "fr": "Cachée dans la forêt · XVIIe siècle",
+            "es": "Oculta en el bosque · siglo XVII",
+            "de": "Im Wald verborgen · 17. Jahrhundert",
+            "it": "Nascosta nella foresta · XVII secolo",
+            "pt": "Escondida na floresta · século XVII"
           },
           "prompt": "Machu Picchu in the 17th century: abandoned stone ruins overgrown by cloud forest, vines and moss on the walls, mist, no people.",
           "narration": {
@@ -998,6 +1562,22 @@
             "fr": [
               "Il a été abandonné vers l’époque de la conquête espagnole, et la forêt l’a recouvert.",
               "Les Espagnols ne l’ont jamais trouvé, et il a ainsi échappé à la destruction."
+            ],
+            "es": [
+              "Fue abandonada hacia la época de la conquista española, y el bosque creció sobre ella.",
+              "Los españoles nunca la encontraron, así que se salvó de la destrucción."
+            ],
+            "de": [
+              "Um die Zeit der spanischen Eroberung wurde es verlassen, und der Wald wuchs darüber.",
+              "Die Spanier fanden es nie, deshalb entging es der Zerstörung."
+            ],
+            "it": [
+              "Fu abbandonata all'epoca della conquista spagnola, e la foresta la ricoprì.",
+              "Gli Spagnoli non la trovarono mai, così sfuggì alla distruzione."
+            ],
+            "pt": [
+              "Foi abandonada por volta da época da conquista espanhola, e a floresta cresceu sobre ela.",
+              "Os espanhóis nunca a encontraram, por isso escapou da destruição."
             ]
           },
           "historicImage": {
@@ -1012,7 +1592,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Machu Picchu today: the classic view over the stone citadel with Huayna Picchu behind, visitors on the terraces, morning mist lifting.",
           "narration": {
@@ -1031,6 +1615,22 @@
             "fr": [
               "En 1911, l’explorateur Hiram Bingham l’a fait connaître au monde entier.",
               "Depuis 1983, le Machu Picchu est inscrit au patrimoine mondial de l’UNESCO. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "En 1911 el explorador Hiram Bingham la dio a conocer al mundo.",
+              "Desde 1983 Machu Picchu es Patrimonio de la Humanidad de la UNESCO. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "1911 machte der Forscher Hiram Bingham es weltweit bekannt.",
+              "Seit 1983 ist Machu Picchu UNESCO-Welterbe. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Nel 1911 l'esploratore Hiram Bingham la fece conoscere al mondo.",
+              "Dal 1983 Machu Picchu è Patrimonio dell'umanità UNESCO. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Em 1911 o explorador Hiram Bingham a deu a conhecer ao mundo.",
+              "Desde 1983 Machu Picchu é Patrimônio Mundial da UNESCO. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -1051,7 +1651,11 @@
             "en": "Khmer capital · 12th century",
             "he": "בירת החמרים · המאה ה־12",
             "ar": "عاصمة الخمير · القرن الثاني عشر",
-            "fr": "Capitale khmère · XIIe siècle"
+            "fr": "Capitale khmère · XIIe siècle",
+            "es": "Capital jemer · siglo XII",
+            "de": "Khmer-Hauptstadt · 12. Jahrhundert",
+            "it": "Capitale khmer · XII secolo",
+            "pt": "Capital khmer · século XII"
           },
           "prompt": "Angkor Wat in the 12th century: the newly built temple with gilded lotus towers reflected in the moat, Khmer court procession with elephants and parasols, tropical light.",
           "narration": {
@@ -1070,6 +1674,22 @@
             "fr": [
               "Le roi Suryavarman II a fait construire Angkor Vat au début du XIIe siècle comme temple hindou dédié à Vishnou.",
               "Ses cinq tours représentent le mont Meru, la demeure des dieux."
+            ],
+            "es": [
+              "El rey Suryavarman II construyó Angkor Wat a principios del siglo XII como templo hindú dedicado a Visnú.",
+              "Sus cinco torres representan el monte Meru, la morada de los dioses."
+            ],
+            "de": [
+              "König Suryavarman II. baute Angkor Wat Anfang des 12. Jahrhunderts als hinduistischen Tempel für Vishnu.",
+              "Seine fünf Türme stellen den Berg Meru dar, den Sitz der Götter."
+            ],
+            "it": [
+              "Il re Suryavarman II costruì Angkor Wat all'inizio del XII secolo come tempio indù dedicato a Visnù.",
+              "Le sue cinque torri rappresentano il monte Meru, la dimora degli dèi."
+            ],
+            "pt": [
+              "O rei Suryavarman II construiu Angkor Wat no início do século XII como templo hindu dedicado a Vishnu.",
+              "As suas cinco torres representam o monte Meru, a morada dos deuses."
             ]
           },
           "historicImage": {
@@ -1084,7 +1704,11 @@
             "en": "Buddhist temple · 16th century",
             "he": "מקדש בודהיסטי · המאה ה־16",
             "ar": "معبد بوذي · القرن السادس عشر",
-            "fr": "Temple bouddhiste · XVIe siècle"
+            "fr": "Temple bouddhiste · XVIe siècle",
+            "es": "Templo budista · siglo XVI",
+            "de": "Buddhistischer Tempel · 16. Jahrhundert",
+            "it": "Tempio buddista · XVI secolo",
+            "pt": "Templo budista · século XVI"
           },
           "prompt": "Angkor Wat in the 16th century: Buddhist monks in saffron robes walking the causeway, weathered stone towers, offerings and incense, palm trees.",
           "narration": {
@@ -1103,6 +1727,22 @@
             "fr": [
               "Avec le temps, Angkor Vat est devenu un temple bouddhiste, et des moines l’utilisent depuis.",
               "C’est le plus grand monument religieux du monde."
+            ],
+            "es": [
+              "Con el tiempo Angkor Wat se convirtió en templo budista, y los monjes lo usan desde entonces.",
+              "Es el mayor monumento religioso del mundo."
+            ],
+            "de": [
+              "Mit der Zeit wurde Angkor Wat ein buddhistischer Tempel, den Mönche seitdem nutzen.",
+              "Es ist das größte religiöse Bauwerk der Welt."
+            ],
+            "it": [
+              "Col tempo Angkor Wat divenne un tempio buddista, e da allora i monaci lo usano.",
+              "È il più grande monumento religioso del mondo."
+            ],
+            "pt": [
+              "Com o tempo Angkor Wat tornou-se um templo budista, e os monges o usam desde então.",
+              "É o maior monumento religioso do mundo."
             ]
           },
           "historicImage": {
@@ -1117,7 +1757,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "Angkor Wat today at sunrise: the five towers reflected in the lotus pond, visitors with cameras, pink and orange sky.",
           "narration": {
@@ -1136,6 +1780,22 @@
             "fr": [
               "Angkor Vat figure sur le drapeau national du Cambodge.",
               "Angkor est inscrit au patrimoine mondial de l’UNESCO. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Angkor Wat aparece en la bandera nacional de Camboya.",
+              "Angkor es Patrimonio de la Humanidad de la UNESCO. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Angkor Wat ist auf der Nationalflagge Kambodschas abgebildet.",
+              "Angkor ist UNESCO-Welterbe. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Angkor Wat compare sulla bandiera nazionale della Cambogia.",
+              "Angkor è Patrimonio dell'umanità UNESCO. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Angkor Wat aparece na bandeira nacional do Camboja.",
+              "Angkor é Patrimônio Mundial da UNESCO. Olhe ao redor e troque de época."
             ]
           }
         }
@@ -1156,7 +1816,11 @@
             "en": "First emperor · 3rd century BCE",
             "he": "הקיסר הראשון · המאה ה־3 לפנה״ס",
             "ar": "الإمبراطور الأول · القرن الثالث ق.م",
-            "fr": "Le premier empereur · IIIe siècle av. J.-C."
+            "fr": "Le premier empereur · IIIe siècle av. J.-C.",
+            "es": "Primer emperador · siglo III a. C.",
+            "de": "Der erste Kaiser · 3. Jahrhundert v. Chr.",
+            "it": "Il primo imperatore · III secolo a.C.",
+            "pt": "O primeiro imperador · século III a.C."
           },
           "prompt": "Northern China around 210 BCE: workers building a rammed-earth wall across hills, wooden frames, soldiers of the Qin dynasty, dusty steppe light.",
           "narration": {
@@ -1175,6 +1839,22 @@
             "fr": [
               "Vers 221 av. J.-C., Qin Shi Huang, premier empereur de Chine, a relié d’anciens murs en une longue ligne de défense.",
               "Beaucoup de ces premiers murs étaient en terre damée."
+            ],
+            "es": [
+              "Hacia el 221 a. C., Qin Shi Huang, el primer emperador de China, unió murallas más antiguas en una larga defensa.",
+              "Muchas de esas primeras murallas eran de tierra apisonada."
+            ],
+            "de": [
+              "Um 221 v. Chr. verband Qin Shi Huang, der erste Kaiser Chinas, ältere Mauern zu einer langen Verteidigungslinie.",
+              "Viele dieser frühen Mauern bestanden aus gestampfter Erde."
+            ],
+            "it": [
+              "Intorno al 221 a.C. Qin Shi Huang, il primo imperatore della Cina, unì mura più antiche in un'unica lunga difesa.",
+              "Molte di quelle prime mura erano di terra battuta."
+            ],
+            "pt": [
+              "Por volta de 221 a.C., Qin Shi Huang, o primeiro imperador da China, ligou muralhas mais antigas numa longa defesa.",
+              "Muitas dessas primeiras muralhas eram de terra batida."
             ]
           }
         },
@@ -1184,7 +1864,11 @@
             "en": "Ming dynasty · 16th century",
             "he": "שושלת מינג · המאה ה־16",
             "ar": "سلالة مينغ · القرن السادس عشر",
-            "fr": "Dynastie Ming · XVIe siècle"
+            "fr": "Dynastie Ming · XVIe siècle",
+            "es": "Dinastía Ming · siglo XVI",
+            "de": "Ming-Dynastie · 16. Jahrhundert",
+            "it": "Dinastia Ming · XVI secolo",
+            "pt": "Dinastia Ming · século XVI"
           },
           "prompt": "The Great Wall in the 16th century: freshly built Ming brick ramparts and watchtowers on mountain ridges, soldiers lighting a smoke signal, banners.",
           "narration": {
@@ -1203,6 +1887,22 @@
             "fr": [
               "L’essentiel du mur visible aujourd’hui a été bâti par la dynastie Ming, en brique et en pierre.",
               "Les tours de guet envoyaient des signaux de fumée et de feu pour prévenir des raids venus du nord."
+            ],
+            "es": [
+              "La mayor parte de la muralla que se ve hoy la construyó la dinastía Ming, con ladrillo y piedra.",
+              "Las torres de vigilancia enviaban señales de humo y fuego para avisar de ataques desde el norte."
+            ],
+            "de": [
+              "Der größte Teil der heute sichtbaren Mauer wurde von der Ming-Dynastie aus Ziegeln und Stein gebaut.",
+              "Wachtürme gaben Rauch- und Feuersignale, um vor Überfällen aus dem Norden zu warnen."
+            ],
+            "it": [
+              "Gran parte della muraglia che si vede oggi fu costruita dalla dinastia Ming, in mattoni e pietra.",
+              "Le torri di guardia mandavano segnali di fumo e fuoco per avvisare delle incursioni da nord."
+            ],
+            "pt": [
+              "A maior parte da muralha que se vê hoje foi construída pela dinastia Ming, em tijolo e pedra.",
+              "As torres de vigia enviavam sinais de fumaça e fogo para avisar de ataques vindos do norte."
             ]
           },
           "historicImage": {
@@ -1217,7 +1917,11 @@
             "en": "Today",
             "he": "היום",
             "ar": "اليوم",
-            "fr": "Aujourd’hui"
+            "fr": "Aujourd’hui",
+            "es": "Hoy",
+            "de": "Heute",
+            "it": "Oggi",
+            "pt": "Hoje"
           },
           "prompt": "The Great Wall at Jinshanling today: the wall winding over green ridges, restored and ruined towers, hikers, autumn colours.",
           "narration": {
@@ -1236,6 +1940,22 @@
             "fr": [
               "Avec toutes ses branches, la muraille s’étend sur plus de vingt mille kilomètres.",
               "La Grande Muraille est inscrite au patrimoine mondial de l’UNESCO. Regardez autour de vous et passez d’une époque à l’autre."
+            ],
+            "es": [
+              "Contando todos sus ramales, la muralla tiene más de veinte mil kilómetros.",
+              "La Gran Muralla es Patrimonio de la Humanidad de la UNESCO. Mira alrededor y cambia de época."
+            ],
+            "de": [
+              "Mit allen Abzweigungen ist die Mauer mehr als zwanzigtausend Kilometer lang.",
+              "Die Große Mauer ist UNESCO-Welterbe. Sieh dich um und wechsle zwischen den Epochen."
+            ],
+            "it": [
+              "Contando tutte le diramazioni, la muraglia è lunga più di ventimila chilometri.",
+              "La Grande Muraglia è Patrimonio dell'umanità UNESCO. Guardati intorno e cambia epoca."
+            ],
+            "pt": [
+              "Contando todos os seus ramais, a muralha tem mais de vinte mil quilômetros.",
+              "A Grande Muralha é Patrimônio Mundial da UNESCO. Olhe ao redor e troque de época."
             ]
           }
         }

@@ -31,7 +31,16 @@ class TimeTravelPeriod {
 
   /// Narration is written in English, Hebrew, Arabic and French; the app's
   /// other languages use English.
-  static const narrationLanguages = {'en', 'he', 'ar', 'fr'};
+  static const narrationLanguages = {
+    'en',
+    'he',
+    'ar',
+    'fr',
+    'es',
+    'de',
+    'it',
+    'pt',
+  };
 
   /// Each narration language, named in its own language.
   static const languageNames = {
@@ -39,6 +48,10 @@ class TimeTravelPeriod {
     'en': 'English',
     'ar': 'العربية',
     'fr': 'Français',
+    'es': 'Español',
+    'de': 'Deutsch',
+    'it': 'Italiano',
+    'pt': 'Português',
   };
 
   static String narrationLanguage(String languageCode) =>

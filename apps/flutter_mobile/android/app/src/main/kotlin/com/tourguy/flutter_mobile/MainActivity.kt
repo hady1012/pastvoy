@@ -135,6 +135,10 @@ class MainActivity : FlutterActivity() {
         "he" -> listOf(Locale("he", "IL"), Locale("iw", "IL"), Locale("he"), Locale("iw"))
         "ar" -> listOf(Locale("ar"), Locale("ar", "EG"), Locale("ar", "SA"))
         "fr" -> listOf(Locale.FRANCE, Locale.FRENCH)
+        "es" -> listOf(Locale("es", "ES"), Locale("es", "US"), Locale("es"))
+        "de" -> listOf(Locale.GERMANY, Locale.GERMAN)
+        "it" -> listOf(Locale.ITALY, Locale.ITALIAN)
+        "pt" -> listOf(Locale("pt", "BR"), Locale("pt", "PT"), Locale("pt"))
         else -> listOf(Locale.US, Locale.UK, Locale.ENGLISH)
     }
 

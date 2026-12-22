@@ -64,7 +64,7 @@ void main() {
         expect(english, isNotEmpty, reason: period.id);
         expect(hebrew, hasLength(english.length), reason: period.id);
         expect(period.label('he'), isNot(period.label('en')));
-        for (final language in ['ar', 'fr']) {
+        for (final language in ['ar', 'fr', 'es', 'de', 'it', 'pt']) {
           expect(period.lines(language), hasLength(english.length));
           expect(period.label(language), isNotEmpty);
         }
@@ -72,8 +72,9 @@ void main() {
           expect(period.historicImage!.imageUri.host, 'commons.wikimedia.org');
           expect(period.historicImage!.author, isNotEmpty);
         }
-        // Other app languages fall back to the English narration.
-        expect(period.lines('de'), english);
+        expect(period.lines('es'), isNot(english), reason: period.id);
+        // Languages without narration fall back to English.
+        expect(period.lines('ja'), english);
       }
     }
   });
