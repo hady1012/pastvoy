@@ -262,5 +262,11 @@
   "aiReconstruction": "إعادة بناء بالذكاء الاصطناعي",
   "panoramaNotGenerated": "لم يتم إنشاء صورة 360° لهذه الحقبة بعد.",
   "dragToLookAround": "اسحب للنظر حولك",
-  "timeTravelBadge": "سفر عبر الزمن 360°"
+  "timeTravelBadge": "سفر عبر الزمن 360°",
+  "narrationVoice": "لغة السرد",
+  "narrationSoundOff": "إيقاف صوت السرد",
+  "narrationSoundOn": "تشغيل صوت السرد",
+  "narrationVoiceMissing": "لا يوجد في هذا الهاتف صوت باللغة {language} بعد.",
+  "installVoice": "تثبيت",
+  "view360": "مشهد 360°"
 }

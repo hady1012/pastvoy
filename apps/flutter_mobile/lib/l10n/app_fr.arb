@@ -262,5 +262,11 @@
   "aiReconstruction": "Reconstitution par IA",
   "panoramaNotGenerated": "L’image à 360° de cette époque n’a pas encore été générée.",
   "dragToLookAround": "Faites glisser pour regarder autour",
-  "timeTravelBadge": "VOYAGE DANS LE TEMPS 360°"
+  "timeTravelBadge": "VOYAGE DANS LE TEMPS 360°",
+  "narrationVoice": "Langue de la narration",
+  "narrationSoundOff": "Couper la narration",
+  "narrationSoundOn": "Activer la narration",
+  "narrationVoiceMissing": "Ce téléphone n’a pas encore de voix en {language}.",
+  "installVoice": "Installer",
+  "view360": "Vue à 360°"
 }

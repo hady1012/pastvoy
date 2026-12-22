@@ -157,13 +157,65 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('missing voice offers install; voice language can change', (
+    tester,
+  ) async {
+    var installs = 0;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      NarrationVoice.channel,
+      (call) async {
+        if (call.method == 'speak') return 'missing_language';
+        if (call.method == 'installVoice') {
+          installs++;
+          return true;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        NarrationVoice.channel,
+        null,
+      ),
+    );
+    await _pump(tester, TimeTravelScreen(destination: _byId('petra-demo')));
+    await _waitForContent(tester);
+    await tester.pump();
+    final install = find.byKey(const Key('time-travel-install-voice'));
+    expect(install, findsOneWidget);
+    await tester.tap(install);
+    await tester.pump();
+    expect(installs, 1);
+
+    final place = await tester.runAsync(
+      () => TimeTravelRepository().forDestination('petra-demo'),
+    );
+    await tester.tap(find.byKey(const Key('time-travel-voice-language')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('voice-language-he')).last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text(place!.periods.first.lines('he').first), findsOneWidget);
+
+    // Muting hides the missing-voice prompt.
+    await tester.tap(find.byKey(const Key('time-travel-mute')));
+    await tester.pump();
+    expect(install, findsNothing);
+    await tester.tap(find.byKey(const Key('time-travel-close')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   test('narration voice reports false when no voice is available', () async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           NarrationVoice.channel,
           (call) async => throw PlatformException(code: 'none'),
         );
-    expect(await const NarrationVoice().speak('hello', 'en'), isFalse);
+    expect(
+      await const NarrationVoice().speak('hello', 'en'),
+      NarrationOutcome.unavailable,
+    );
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(NarrationVoice.channel, null);
   });

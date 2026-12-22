@@ -89,7 +89,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Caesarea Amphitheater (53330987674).jpg",
+        "author": "Mustang Joe",
+        "license": "CC0",
+        "mode": "pan"
+      }
     },
     {
       "destinationId": "petra-demo",
@@ -178,7 +184,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Panorama of the Monastery in Petra August 2013.jpg",
+        "author": "Tflanagan (WMF)",
+        "license": "CC BY-SA 3.0",
+        "mode": "pan"
+      }
     },
     {
       "destinationId": "colosseum-demo",
@@ -267,7 +279,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Colosseum – Panorama (Greg Zaal and Rico Cilliers via Poly Haven).jpg",
+        "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+        "license": "CC0",
+        "mode": "sphere"
+      }
     },
     {
       "destinationId": "jerusalem-demo",
@@ -356,7 +374,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Jerusalem panorama from Mount of Olives.jpg",
+        "author": "Daniel Case",
+        "license": "CC BY-SA 3.0",
+        "mode": "pan"
+      }
     },
     {
       "destinationId": "giza-pyramids",
@@ -445,7 +469,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Giza pyramid complex - 360.jpg",
+        "author": "kallerna",
+        "license": "CC BY-SA 3.0",
+        "mode": "ring"
+      }
     },
     {
       "destinationId": "jerash-ruins",
@@ -534,7 +564,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Jerash Oval Forum 0778 panorama.jpg",
+        "author": "Dosseman",
+        "license": "CC BY-SA 4.0",
+        "mode": "pan"
+      }
     },
     {
       "destinationId": "acropolis-athens",
@@ -623,7 +659,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Athens-acropolis-east-end-2023-05-panorama.jpg",
+        "author": "Fuzheado",
+        "license": "CC BY-SA 4.0",
+        "mode": "sphere"
+      }
     },
     {
       "destinationId": "pompeii-ruins",
@@ -712,7 +754,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Pompeii Forum Panorama.jpg",
+        "author": "Gaiusiulianus",
+        "license": "Public domain",
+        "mode": "pan"
+      }
     },
     {
       "destinationId": "stonehenge",
@@ -801,7 +849,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Stonehenge panorama.jpg",
+        "author": "Derek Jensen",
+        "license": "CC BY 2.0",
+        "mode": "pan"
+      }
     },
     {
       "destinationId": "machu-picchu",
@@ -890,7 +944,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Panorama Machu picchu 1.jpg",
+        "author": "Ivan Mlinaric",
+        "license": "CC BY 2.0",
+        "mode": "pan"
+      }
     },
     {
       "destinationId": "angkor-wat",
@@ -979,7 +1039,13 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Angkor Wat Panorama View.jpg",
+        "author": "KhalidAlzeyoudi",
+        "license": "CC0",
+        "mode": "pan"
+      }
     },
     {
       "destinationId": "great-wall",
@@ -1068,8 +1134,15 @@
             ]
           }
         }
-      ]
+      ],
+      "panorama": {
+        "commonsFile": "Mutianyu – Panorama (Greg Zaal via Poly Haven).jpg",
+        "author": "Greg Zaal (Poly Haven)",
+        "license": "CC0",
+        "mode": "sphere"
+      }
     }
   ],
-  "style": "Photorealistic 360-degree equirectangular panorama (2:1, full spherical view, seamless left and right edges), eye-level camera, natural daylight, historically careful reconstruction, cinematic detail. No text, no captions, no watermark, no frame, no modern objects unless the scene is present day."
+  "style": "Photorealistic 360-degree equirectangular panorama (2:1, full spherical view, seamless left and right edges), eye-level camera, natural daylight, historically careful reconstruction, cinematic detail. No text, no captions, no watermark, no frame, no modern objects unless the scene is present day.",
+  "panoramaNote": "Real panoramas from Wikimedia Commons, loaded at run time. mode: sphere = full 360x180 equirectangular; ring = full 360 horizontal; pan = wide panorama."
 }
