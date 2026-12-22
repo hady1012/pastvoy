@@ -26,6 +26,14 @@ class TimeTravelPeriod {
   /// other languages use English.
   static const narrationLanguages = {'en', 'he', 'ar', 'fr'};
 
+  /// Each narration language, named in its own language.
+  static const languageNames = {
+    'he': 'עברית',
+    'en': 'English',
+    'ar': 'العربية',
+    'fr': 'Français',
+  };
+
   static String narrationLanguage(String languageCode) =>
       narrationLanguages.contains(languageCode) ? languageCode : 'en';
 
@@ -36,11 +44,45 @@ class TimeTravelPeriod {
       narration[narrationLanguage(languageCode)] ?? narration['en'] ?? const [];
 }
 
+/// How a real panorama is shown: a full 360°×180° sphere, a full 360° ring
+/// you can turn around in, or a wide panorama you pan across.
+enum PanoramaMode { sphere, ring, pan }
+
+/// A real panorama photograph from Wikimedia Commons, loaded at run time.
+class RealPanorama {
+  const RealPanorama({
+    required this.commonsFile,
+    required this.author,
+    required this.license,
+    required this.mode,
+  });
+
+  final String commonsFile;
+  final String author;
+  final String license;
+  final PanoramaMode mode;
+
+  bool get isFull360 => mode != PanoramaMode.pan;
+
+  Uri get imageUri => Uri.https(
+    'commons.wikimedia.org',
+    '/wiki/Special:FilePath/$commonsFile',
+    {'width': '3840'},
+  );
+
+  String get credit => '$author · $license · Wikimedia Commons';
+}
+
 class TimeTravelPlace {
-  const TimeTravelPlace({required this.destinationId, required this.periods});
+  const TimeTravelPlace({
+    required this.destinationId,
+    required this.periods,
+    this.panorama,
+  });
 
   final String destinationId;
   final List<TimeTravelPeriod> periods;
+  final RealPanorama? panorama;
 }
 
 class TimeTravelRepository {
@@ -102,8 +144,17 @@ class TimeTravelRepository {
     Map<String, dynamic> panoramas,
   ) {
     final destinationId = json['destinationId'] as String;
+    final panorama = json['panorama'] as Map<String, dynamic>?;
     return TimeTravelPlace(
       destinationId: destinationId,
+      panorama: panorama == null
+          ? null
+          : RealPanorama(
+              commonsFile: panorama['commonsFile'] as String,
+              author: panorama['author'] as String,
+              license: panorama['license'] as String,
+              mode: PanoramaMode.values.byName(panorama['mode'] as String),
+            ),
       periods: [
         for (final raw in json['periods'] as List<dynamic>)
           _period(destinationId, raw as Map<String, dynamic>, panoramas),
@@ -135,21 +186,49 @@ class TimeTravelRepository {
   }
 }
 
+/// What happened to one narrated sentence.
+enum NarrationOutcome {
+  spoken,
+
+  /// The phone has no voice for this language (it can be installed).
+  missingLanguage,
+
+  /// No speech engine here (tests, desktop) or it failed.
+  unavailable,
+  stopped,
+}
+
 /// Speaks narration with the phone's own text-to-speech voice (Android).
-/// Elsewhere, and in tests, [speak] returns false at once and the film
-/// simply shows the subtitles for a reading-length pause.
+/// Elsewhere, and in tests, [speak] returns at once and the film simply
+/// shows the subtitles for a reading-length pause.
 class NarrationVoice {
   const NarrationVoice();
 
   static const channel = MethodChannel('pastvoy/narration');
 
-  Future<bool> speak(String text, String languageCode) async {
+  Future<NarrationOutcome> speak(String text, String languageCode) async {
     try {
-      final done = await channel.invokeMethod<bool>('speak', {
+      final status = await channel.invokeMethod<Object?>('speak', {
         'text': text,
         'language': languageCode,
       });
-      return done ?? false;
+      return switch (status) {
+        'done' || true => NarrationOutcome.spoken,
+        'missing_language' => NarrationOutcome.missingLanguage,
+        'stopped' => NarrationOutcome.stopped,
+        _ => NarrationOutcome.unavailable,
+      };
+    } on MissingPluginException {
+      return NarrationOutcome.unavailable;
+    } on PlatformException {
+      return NarrationOutcome.unavailable;
+    }
+  }
+
+  /// Opens the phone's screen for downloading text-to-speech voices.
+  Future<bool> openVoiceInstaller() async {
+    try {
+      return await channel.invokeMethod<bool>('installVoice') ?? false;
     } on MissingPluginException {
       return false;
     } on PlatformException {

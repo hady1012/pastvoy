@@ -45,23 +45,39 @@ class MainActivity : FlutterActivity() {
     }
 
     // Spoken narration for the time-travel film, with the phone's own voice.
-    // speak() answers true when the sentence has finished, false if it could
-    // not be spoken (no voice for that language, or stopped).
+    // speak() answers "done" when the sentence has finished, or why it could
+    // not be spoken: "missing_language" (no voice installed for it),
+    // "unavailable" (no speech engine) or "stopped".
+    private val waitingForEngine = mutableListOf<() -> Unit>()
+
     private fun configureNarration(flutterEngine: FlutterEngine) {
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             "pastvoy/narration",
         ).setMethodCallHandler { call, result ->
             when (call.method) {
-                "speak" -> speak(
-                    call.argument<String>("text") ?: "",
-                    call.argument<String>("language") ?: "en",
-                    result,
-                )
+                "speak" -> whenEngineReady {
+                    speak(
+                        call.argument<String>("text") ?: "",
+                        call.argument<String>("language") ?: "en",
+                        result,
+                    )
+                }
                 "stop" -> {
                     tts?.stop()
-                    finishAll(false)
+                    finishAll("stopped")
                     result.success(null)
+                }
+                "installVoice" -> {
+                    try {
+                        startActivity(
+                            Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                        result.success(true)
+                    } catch (error: ActivityNotFoundException) {
+                        result.success(false)
+                    }
                 }
                 else -> result.notImplemented()
             }
@@ -70,27 +86,45 @@ class MainActivity : FlutterActivity() {
             ttsReady = status == TextToSpeech.SUCCESS
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {}
-                override fun onDone(utteranceId: String?) = finish(utteranceId, true)
+                override fun onDone(utteranceId: String?) = finish(utteranceId, "done")
                 @Deprecated("Deprecated in Java")
-                override fun onError(utteranceId: String?) = finish(utteranceId, false)
+                override fun onError(utteranceId: String?) = finish(utteranceId, "unavailable")
                 override fun onStop(utteranceId: String?, interrupted: Boolean) =
-                    finish(utteranceId, false)
+                    finish(utteranceId, "stopped")
             })
+            engineStarted = true
+            val waiting = waitingForEngine.toList()
+            waitingForEngine.clear()
+            runOnUiThread { waiting.forEach { it() } }
         }
+    }
+
+    private var engineStarted = false
+
+    /** The engine starts asynchronously; the first sentence waits for it. */
+    private fun whenEngineReady(action: () -> Unit) {
+        if (engineStarted) action() else waitingForEngine.add(action)
+    }
+
+    private fun localeFor(language: String): List<Locale> = when (language) {
+        // Android has used both "he" and the older "iw" for Hebrew.
+        "he" -> listOf(Locale("he", "IL"), Locale("iw", "IL"), Locale("he"), Locale("iw"))
+        "ar" -> listOf(Locale("ar"), Locale("ar", "EG"), Locale("ar", "SA"))
+        "fr" -> listOf(Locale.FRANCE, Locale.FRENCH)
+        else -> listOf(Locale.US, Locale.UK, Locale.ENGLISH)
     }
 
     private fun speak(text: String, language: String, result: MethodChannel.Result) {
         val engine = tts
         if (!ttsReady || engine == null || text.isBlank()) {
-            result.success(false)
+            result.success("unavailable")
             return
         }
-        val locale = Locale.forLanguageTag(if (language == "he") "iw" else language)
-        val available = engine.setLanguage(locale)
-        if (available == TextToSpeech.LANG_MISSING_DATA ||
-            available == TextToSpeech.LANG_NOT_SUPPORTED
-        ) {
-            result.success(false)
+        val locale = localeFor(language).firstOrNull { candidate ->
+            engine.isLanguageAvailable(candidate) >= TextToSpeech.LANG_AVAILABLE
+        }
+        if (locale == null || engine.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
+            result.success("missing_language")
             return
         }
         val id = "pastvoy-${nextUtterance++}"
@@ -98,20 +132,20 @@ class MainActivity : FlutterActivity() {
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), id)
     }
 
-    private fun finish(utteranceId: String?, done: Boolean) {
-        runOnUiThread { pending.remove(utteranceId)?.success(done) }
+    private fun finish(utteranceId: String?, status: String) {
+        runOnUiThread { pending.remove(utteranceId)?.success(status) }
     }
 
-    private fun finishAll(done: Boolean) {
+    private fun finishAll(status: String) {
         val waiting = pending.values.toList()
         pending.clear()
-        waiting.forEach { it.success(done) }
+        waiting.forEach { it.success(status) }
     }
 
     override fun onDestroy() {
         tts?.stop()
         tts?.shutdown()
-        finishAll(false)
+        finishAll("stopped")
         super.onDestroy()
     }
 }

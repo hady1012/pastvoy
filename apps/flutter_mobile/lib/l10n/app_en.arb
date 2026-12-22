@@ -584,5 +584,34 @@
   "timeTravelBadge": "TIME TRAVEL 360°",
   "@timeTravelBadge": {
     "description": "Badge on cards of places with a time-travel film."
+  },
+  "narrationVoice": "Narration language",
+  "@narrationVoice": {
+    "description": "Opens the narration language menu in the film."
+  },
+  "narrationSoundOff": "Turn narration off",
+  "@narrationSoundOff": {
+    "description": "Mutes the spoken narration."
+  },
+  "narrationSoundOn": "Turn narration on",
+  "@narrationSoundOn": {
+    "description": "Unmutes the spoken narration."
+  },
+  "narrationVoiceMissing": "This phone has no {language} voice yet.",
+  "@narrationVoiceMissing": {
+    "description": "Shown when text-to-speech lacks the narration language.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "installVoice": "Install",
+  "@installVoice": {
+    "description": "Opens the phone's voice download screen."
+  },
+  "view360": "360° view",
+  "@view360": {
+    "description": "Badge on a full 360 panorama."
   }
 }

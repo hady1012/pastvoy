@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,9 +12,9 @@ import '../../experience/presentation/widgets/panorama_viewer.dart';
 import '../../timeline/domain/timeline_selection_controller.dart';
 import '../data/time_travel_repository.dart';
 
-/// A short film through a place's history (slow camera moves over each
-/// period, with spoken narration and subtitles) that ends in an interactive
-/// 360° view where the visitor switches between the periods.
+/// Take Me Back: a short film through a place's history (slow camera moves,
+/// spoken narration and subtitles) that ends in a 360° view of the real
+/// place, where the visitor switches between the periods.
 class TimeTravelScreen extends StatefulWidget {
   const TimeTravelScreen({
     required this.destination,
@@ -45,16 +46,26 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
   bool _exploring = false;
   int _run = 0;
   int _selectedPeriod = 0;
+  String? _voiceLanguage;
+  bool _muted = false;
+  bool _voiceMissing = false;
   final Map<String, ui.Image> _images = {};
+  ui.Image? _panorama;
   CameraOrientation _orientation = CameraOrientation.initial;
   late final AnimationController _camera = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 8),
   );
 
-  String get _language => TimeTravelPeriod.narrationLanguage(
-    Localizations.localeOf(context).languageCode,
-  );
+  /// The narration language: the visitor's choice, else the app language.
+  String get _language =>
+      _voiceLanguage ??
+      TimeTravelPeriod.narrationLanguage(
+        Localizations.localeOf(context).languageCode,
+      );
+
+  DestinationPhoto? get _photo =>
+      NetworkMedia.enabled ? widget.destination.photo : null;
 
   @override
   void didChangeDependencies() {
@@ -68,19 +79,21 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
     if (!mounted || place == null) return;
     setState(() {
       _place = place;
-      _steps = [
-        for (var i = 0; i < place.periods.length; i++)
-          for (final line in place.periods[i].lines(_language))
-            _FilmStep(i, line),
-      ];
+      _steps = _buildSteps(place);
     });
     for (final period in place.periods) {
-      unawaited(_decode(period));
+      unawaited(_decodeAsset(period));
     }
+    unawaited(_loadPanorama(place));
     unawaited(_playFilm());
   }
 
-  Future<void> _decode(TimeTravelPeriod period) async {
+  List<_FilmStep> _buildSteps(TimeTravelPlace place) => [
+    for (var i = 0; i < place.periods.length; i++)
+      for (final line in place.periods[i].lines(_language)) _FilmStep(i, line),
+  ];
+
+  Future<void> _decodeAsset(TimeTravelPeriod period) async {
     final asset = period.imageAsset;
     if (asset == null) return;
     try {
@@ -93,12 +106,47 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
       }
       setState(() => _images[period.id] = frame.image);
     } on Object {
-      // Missing or unreadable image: the illustrated fallback is shown.
+      // Missing or unreadable image: the real photo is shown instead.
+    }
+  }
+
+  /// Loads the real panorama photograph so the 360° view can use it.
+  Future<void> _loadPanorama(TimeTravelPlace place) async {
+    final panorama = place.panorama;
+    if (panorama == null || !NetworkMedia.enabled) return;
+    final completer = Completer<ui.Image>();
+    final stream = NetworkImage(
+      panorama.imageUri.toString(),
+      headers: NetworkMedia.headers,
+    ).resolve(ImageConfiguration.empty);
+    late final ImageStreamListener listener;
+    listener = ImageStreamListener(
+      (info, _) {
+        if (!completer.isCompleted) completer.complete(info.image.clone());
+        info.image.dispose();
+        stream.removeListener(listener);
+      },
+      onError: (error, stackTrace) {
+        if (!completer.isCompleted) completer.completeError(error);
+        stream.removeListener(listener);
+      },
+    );
+    stream.addListener(listener);
+    try {
+      final image = await completer.future;
+      if (!mounted) {
+        image.dispose();
+        return;
+      }
+      setState(() => _panorama = image);
+    } on Object {
+      // No network: the 360° step falls back to the photo.
     }
   }
 
   Future<void> _playFilm() async {
     final run = ++_run;
+    unawaited(widget.voice.stop());
     setState(() {
       _exploring = false;
       _step = 0;
@@ -114,12 +162,17 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
           ..duration = _readingTime(lines.map((s) => s.text).join(' ')) * 1.15
           ..forward(from: 0);
       }
-      await Future.wait([
-        widget.voice.speak(step.text, _language),
-        _pause(_readingTime(step.text)),
-      ]);
+      await Future.wait([_say(step.text), _pause(_readingTime(step.text))]);
     }
     if (mounted && run == _run) _explore(_place!.periods.length - 1);
+  }
+
+  Future<void> _say(String text) async {
+    if (_muted) return;
+    final outcome = await widget.voice.speak(text, _language);
+    if (!mounted) return;
+    final missing = outcome == NarrationOutcome.missingLanguage;
+    if (missing != _voiceMissing) setState(() => _voiceMissing = missing);
   }
 
   Timer? _pauseTimer;
@@ -162,6 +215,22 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
     });
   }
 
+  void _chooseVoice(String language) {
+    final place = _place;
+    if (place == null) return;
+    setState(() {
+      _voiceLanguage = language;
+      _voiceMissing = false;
+      _steps = _buildSteps(place);
+    });
+    unawaited(_playFilm());
+  }
+
+  void _toggleMute() {
+    setState(() => _muted = !_muted);
+    if (_muted) unawaited(widget.voice.stop());
+  }
+
   @override
   void dispose() {
     _run++;
@@ -171,6 +240,7 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
     for (final image in _images.values) {
       image.dispose();
     }
+    _panorama?.dispose();
     super.dispose();
   }
 
@@ -186,69 +256,135 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
       ),
       child: Scaffold(
         backgroundColor: Colors.black,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          foregroundColor: Colors.white,
-          title: Text(widget.destination.name),
-          leading: IconButton(
-            key: const Key('time-travel-close'),
-            tooltip: localizations.closeFilm,
-            icon: const Icon(Icons.close_rounded),
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          actions: [
-            if (place != null && !_exploring)
-              TextButton.icon(
-                key: const Key('time-travel-skip'),
-                onPressed: () => _explore(place.periods.length - 1),
-                icon: const Icon(Icons.threesixty_rounded),
-                label: Text(localizations.skipToPanorama),
-              ),
-            if (place != null && _exploring)
-              TextButton.icon(
-                key: const Key('time-travel-replay'),
-                onPressed: () => unawaited(_playFilm()),
-                icon: const Icon(Icons.replay_rounded),
-                label: Text(localizations.replayFilm),
-              ),
-          ],
-        ),
-        extendBodyBehindAppBar: true,
         body: place == null
             ? const Center(child: CircularProgressIndicator())
-            : _exploring
-            ? _buildExplore(place, localizations)
-            : _buildFilm(place, localizations),
+            : Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (_exploring)
+                    _buildExplore(place, localizations)
+                  else
+                    _buildFilm(place, localizations),
+                  SafeArea(child: _buildTopBar(place, localizations)),
+                ],
+              ),
       ),
     );
   }
 
-  /// The place's real photo, used for periods without an AI reconstruction.
-  DestinationPhoto? get _photo =>
-      NetworkMedia.enabled ? widget.destination.photo : null;
-
-  Widget _photoImage(DestinationPhoto photo, Alignment alignment) {
-    return Image.network(
-      photo.imageUri.toString(),
-      headers: NetworkMedia.headers,
-      fit: BoxFit.cover,
-      alignment: alignment,
-      gaplessPlayback: true,
-      errorBuilder: (context, error, stackTrace) =>
-          _Fallback(accent: widget.destination.accent),
+  Widget _buildTopBar(TimeTravelPlace place, AppLocalizations localizations) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!_exploring) ...[
+            _StoryProgress(count: _steps.length, current: _step),
+            const SizedBox(height: 10),
+          ],
+          Row(
+            children: [
+              _GlassIconButton(
+                key: const Key('time-travel-close'),
+                tooltip: localizations.closeFilm,
+                icon: Icons.close_rounded,
+                onPressed: () => Navigator.of(context).maybePop(),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  widget.destination.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    shadows: [Shadow(blurRadius: 8)],
+                  ),
+                ),
+              ),
+              _GlassIconButton(
+                key: const Key('time-travel-mute'),
+                tooltip: _muted
+                    ? localizations.narrationSoundOn
+                    : localizations.narrationSoundOff,
+                icon: _muted
+                    ? Icons.volume_off_rounded
+                    : Icons.volume_up_rounded,
+                onPressed: _toggleMute,
+              ),
+              const SizedBox(width: 8),
+              _VoiceLanguageButton(
+                selected: _language,
+                tooltip: localizations.narrationVoice,
+                onSelected: _chooseVoice,
+              ),
+            ],
+          ),
+          if (_voiceMissing && !_muted) ...[
+            const SizedBox(height: 10),
+            _Glass(
+              child: Row(
+                children: [
+                  const Icon(Icons.record_voice_over_rounded, size: 20),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      localizations.narrationVoiceMissing(
+                        TimeTravelPeriod.languageNames[_language] ?? _language,
+                      ),
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  ),
+                  TextButton(
+                    key: const Key('time-travel-install-voice'),
+                    onPressed: () => widget.voice.openVoiceInstaller(),
+                    child: Text(localizations.installVoice),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 
-  String? _badgeFor(ui.Image? image, AppLocalizations localizations) {
-    if (image != null) return localizations.aiReconstruction;
+  /// What to show for a period in the film: its AI image, the real panorama
+  /// for "today", or the place's photo.
+  Widget _backdrop(int periodIndex, double t) {
+    final place = _place!;
+    final period = place.periods[periodIndex];
+    final image = _images[period.id];
+    final isToday = periodIndex == place.periods.length - 1;
+    final panorama = _panorama;
+    if (image != null || (isToday && panorama != null)) {
+      return RawImage(
+        image: image ?? panorama,
+        fit: BoxFit.cover,
+        alignment: Alignment(-1 + 2 * t, 0),
+      );
+    }
     final photo = _photo;
-    return photo == null ? null : localizations.photoCredit(photo.credit);
+    if (photo != null) {
+      return Image.network(
+        photo.imageUri.toString(),
+        headers: NetworkMedia.headers,
+        fit: BoxFit.cover,
+        alignment: Alignment(-0.6 + 1.2 * t, 0),
+        gaplessPlayback: true,
+        errorBuilder: (context, error, stackTrace) =>
+            _Fallback(accent: widget.destination.accent),
+      );
+    }
+    return _Fallback(accent: widget.destination.accent);
   }
 
   Widget _buildFilm(TimeTravelPlace place, AppLocalizations localizations) {
     final step = _steps.isEmpty ? null : _steps[_step];
-    final period = place.periods[step?.periodIndex ?? 0];
-    final image = _images[period.id];
+    final periodIndex = step?.periodIndex ?? 0;
+    final period = place.periods[periodIndex];
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -260,74 +396,51 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
               animation: _camera,
               builder: (context, _) {
                 final t = Curves.easeInOut.transform(_camera.value);
-                final photo = _photo;
-                if (image == null && photo != null) {
-                  return ClipRect(
-                    child: Transform.scale(
-                      scale: 1.05 + 0.12 * t,
-                      child: _photoImage(photo, Alignment(-0.6 + 1.2 * t, 0)),
-                    ),
-                  );
-                }
-                return image == null
-                    ? _Fallback(accent: widget.destination.accent)
-                    : ClipRect(
-                        child: Transform.scale(
-                          scale: 1.08 + 0.08 * t,
-                          child: RawImage(
-                            image: image,
-                            fit: BoxFit.cover,
-                            alignment: Alignment(-1 + 2 * t, 0),
-                          ),
-                        ),
-                      );
+                return ClipRect(
+                  child: Transform.scale(
+                    scale: 1.06 + 0.1 * t,
+                    child: _backdrop(periodIndex, t),
+                  ),
+                );
               },
             ),
           ),
         ),
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              stops: [0, 0.25, 0.6, 1],
-              colors: [
-                Color(0xAA000000),
-                Color(0x00000000),
-                Color(0x00000000),
-                Color(0xDD000000),
-              ],
-            ),
-          ),
-        ),
+        const _Scrim(),
         SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 60, 20, 28),
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                _StoryProgress(count: _steps.length, current: _step),
+                _PeriodChip(label: period.label(_language)),
                 const SizedBox(height: 14),
-                _PeriodTitle(
-                  label: period.label(_language),
-                  badge: _badgeFor(image, localizations),
-                ),
-                const Spacer(),
                 if (step != null)
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 400),
                     child: Text(
                       step.text,
-                      key: ValueKey(_step),
+                      key: ValueKey('$_language-$_step'),
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 20,
+                        fontSize: 21,
                         height: 1.35,
-                        fontWeight: FontWeight.w600,
-                        shadows: [Shadow(blurRadius: 10)],
+                        fontWeight: FontWeight.w700,
+                        shadows: [Shadow(blurRadius: 12)],
                       ),
                     ),
                   ),
+                const SizedBox(height: 18),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: _GlassPill(
+                    key: const Key('time-travel-skip'),
+                    icon: Icons.threesixty_rounded,
+                    label: localizations.skipToPanorama,
+                    onPressed: () => _explore(place.periods.length - 1),
+                  ),
+                ),
               ],
             ),
           ),
@@ -338,76 +451,136 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
 
   Widget _buildExplore(TimeTravelPlace place, AppLocalizations localizations) {
     final period = place.periods[_selectedPeriod];
-    final image = _images[period.id];
+    final aiImage = _images[period.id];
+    final panorama = _panorama;
+    final real = place.panorama;
+    final Widget view;
+    final String? credit;
+    var is360 = false;
+    if (aiImage != null) {
+      view = PanoramaViewer(
+        key: ValueKey('panorama-ai-${period.id}'),
+        image: aiImage,
+        orientation: _orientation,
+        onOrientationChanged: (value) => setState(() => _orientation = value),
+      );
+      credit = localizations.aiReconstruction;
+      is360 = true;
+    } else if (panorama != null && real != null) {
+      view = real.mode == PanoramaMode.sphere
+          ? PanoramaViewer(
+              key: const ValueKey('panorama-real'),
+              image: panorama,
+              orientation: _orientation,
+              onOrientationChanged: (value) =>
+                  setState(() => _orientation = value),
+            )
+          : _WidePanorama(
+              key: const ValueKey('panorama-wide'),
+              image: panorama,
+              wraps: real.mode == PanoramaMode.ring,
+            );
+      credit = localizations.photoCredit(real.credit);
+      is360 = real.isFull360;
+    } else if (_photo != null) {
+      view = InteractiveViewer(
+        key: ValueKey('photo-${period.id}'),
+        minScale: 1,
+        maxScale: 4,
+        child: SizedBox.expand(child: _backdrop(_selectedPeriod, 0.5)),
+      );
+      credit = localizations.photoCredit(_photo!.credit);
+    } else {
+      view = Stack(
+        fit: StackFit.expand,
+        children: [
+          _Fallback(accent: widget.destination.accent),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Text(
+                localizations.panoramaNotGenerated,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 16),
+              ),
+            ),
+          ),
+        ],
+      );
+      credit = null;
+    }
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (image != null)
-          PanoramaViewer(
-            key: ValueKey('panorama-${period.id}'),
-            image: image,
-            orientation: _orientation,
-            onOrientationChanged: (value) =>
-                setState(() => _orientation = value),
-          )
-        else if (_photo != null)
-          InteractiveViewer(
-            key: ValueKey('photo-${period.id}'),
-            minScale: 1,
-            maxScale: 4,
-            child: SizedBox.expand(
-              child: _photoImage(_photo!, Alignment.center),
-            ),
-          )
-        else
-          Stack(
-            fit: StackFit.expand,
-            children: [
-              _Fallback(accent: widget.destination.accent),
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Text(
-                    localizations.panoramaNotGenerated,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
-              ),
-            ],
-          ),
+        view,
+        const IgnorePointer(child: _Scrim(light: true)),
         SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 64, 16, 20),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                _PeriodTitle(
-                  label: period.label(_language),
-                  badge: _badgeFor(image, localizations),
-                ),
-                if (image != null || _photo != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    localizations.dragToLookAround,
-                    style: const TextStyle(color: Colors.white70),
-                  ),
-                ],
-                const Spacer(),
                 Wrap(
                   spacing: 8,
-                  runSpacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    for (var i = 0; i < place.periods.length; i++)
-                      ChoiceChip(
-                        key: Key('time-travel-period-${place.periods[i].id}'),
-                        label: Text(place.periods[i].label(_language)),
-                        selected: i == _selectedPeriod,
-                        onSelected: (_) => setState(() {
-                          _selectedPeriod = i;
-                          _orientation = CameraOrientation.initial;
-                        }),
+                    _PeriodChip(label: period.label(_language)),
+                    if (is360)
+                      _PeriodChip(
+                        label: localizations.view360,
+                        icon: Icons.threesixty_rounded,
                       ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  localizations.dragToLookAround,
+                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                ),
+                const SizedBox(height: 14),
+                _Glass(
+                  padding: const EdgeInsets.all(6),
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < place.periods.length; i++)
+                        Expanded(
+                          child: _PeriodTab(
+                            key: Key(
+                              'time-travel-period-${place.periods[i].id}',
+                            ),
+                            label: place.periods[i].label(_language),
+                            selected: i == _selectedPeriod,
+                            onTap: () => setState(() {
+                              _selectedPeriod = i;
+                              _orientation = CameraOrientation.initial;
+                            }),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        credit ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white60,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
+                    _GlassPill(
+                      key: const Key('time-travel-replay'),
+                      icon: Icons.replay_rounded,
+                      label: localizations.replayFilm,
+                      onPressed: () => unawaited(_playFilm()),
+                    ),
                   ],
                 ),
               ],
@@ -417,6 +590,90 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
       ],
     );
   }
+}
+
+/// A wide panorama you drag sideways; a full 360° ring wraps around.
+class _WidePanorama extends StatefulWidget {
+  const _WidePanorama({required this.image, required this.wraps, super.key});
+
+  final ui.Image image;
+  final bool wraps;
+
+  @override
+  State<_WidePanorama> createState() => _WidePanoramaState();
+}
+
+class _WidePanoramaState extends State<_WidePanorama> {
+  double _offset = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final height = constraints.maxHeight;
+        final width = widget.image.width * height / widget.image.height;
+        final maxOffset = (width - constraints.maxWidth).clamp(0.0, width);
+        return GestureDetector(
+          dragStartBehavior: DragStartBehavior.down,
+          onHorizontalDragUpdate: (details) => setState(() {
+            _offset -= details.delta.dx;
+            if (!widget.wraps) _offset = _offset.clamp(0.0, maxOffset);
+          }),
+          child: ClipRect(
+            child: CustomPaint(
+              size: Size.infinite,
+              painter: _WidePanoramaPainter(
+                image: widget.image,
+                offset: _offset,
+                drawWidth: width,
+                wraps: widget.wraps,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _WidePanoramaPainter extends CustomPainter {
+  const _WidePanoramaPainter({
+    required this.image,
+    required this.offset,
+    required this.drawWidth,
+    required this.wraps,
+  });
+
+  final ui.Image image;
+  final double offset;
+  final double drawWidth;
+  final bool wraps;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final source = Rect.fromLTWH(
+      0,
+      0,
+      image.width.toDouble(),
+      image.height.toDouble(),
+    );
+    final paint = Paint()..filterQuality = FilterQuality.medium;
+    var start = -(wraps ? offset % drawWidth : offset);
+    if (wraps && start > 0) start -= drawWidth;
+    for (var x = start; x < size.width; x += drawWidth) {
+      canvas.drawImageRect(
+        image,
+        source,
+        Rect.fromLTWH(x, 0, drawWidth, size.height),
+        paint,
+      );
+      if (!wraps) break;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_WidePanoramaPainter old) =>
+      old.offset != offset || old.image != image || old.drawWidth != drawWidth;
 }
 
 /// Story-style progress: one thin bar per narrated sentence.
@@ -448,61 +705,248 @@ class _StoryProgress extends StatelessWidget {
   }
 }
 
-class _PeriodTitle extends StatelessWidget {
-  const _PeriodTitle({required this.label, this.badge});
+/// Frosted glass surface used for the floating controls.
+class _Glass extends StatelessWidget {
+  const _Glass({
+    required this.child,
+    this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+    this.radius = 22,
+  });
 
-  final String label;
-  final String? badge;
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final double radius;
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 6,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        DecoratedBox(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        child: DecoratedBox(
           decoration: BoxDecoration(
-            color: Colors.black54,
-            borderRadius: BorderRadius.circular(99),
+            color: Colors.white.withAlpha(30),
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(color: Colors.white.withAlpha(46)),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: Padding(padding: padding, child: child),
+        ),
+      ),
+    );
+  }
+}
+
+class _GlassIconButton extends StatelessWidget {
+  const _GlassIconButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+    super.key,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Glass(
+      padding: EdgeInsets.zero,
+      radius: 99,
+      child: IconButton(
+        tooltip: tooltip,
+        icon: Icon(icon, color: Colors.white),
+        onPressed: onPressed,
+      ),
+    );
+  }
+}
+
+class _GlassPill extends StatelessWidget {
+  const _GlassPill({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    super.key,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Glass(
+      padding: EdgeInsets.zero,
+      radius: 99,
+      child: TextButton.icon(
+        style: TextButton.styleFrom(
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        ),
+        onPressed: onPressed,
+        icon: Icon(icon, size: 18),
+        label: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+      ),
+    );
+  }
+}
+
+class _VoiceLanguageButton extends StatelessWidget {
+  const _VoiceLanguageButton({
+    required this.selected,
+    required this.tooltip,
+    required this.onSelected,
+  });
+
+  final String selected;
+  final String tooltip;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Glass(
+      padding: EdgeInsets.zero,
+      radius: 99,
+      child: PopupMenuButton<String>(
+        key: const Key('time-travel-voice-language'),
+        tooltip: tooltip,
+        initialValue: selected,
+        onSelected: onSelected,
+        itemBuilder: (context) => [
+          for (final entry in TimeTravelPeriod.languageNames.entries)
+            PopupMenuItem(
+              key: Key('voice-language-${entry.key}'),
+              value: entry.key,
+              child: Text(entry.value),
+            ),
+        ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.record_voice_over_rounded,
+                size: 18,
+                color: Colors.white,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                selected.toUpperCase(),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PeriodChip extends StatelessWidget {
+  const _PeriodChip({required this.label, this.icon});
+
+  final String label;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Glass(
+      radius: 99,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 15, color: Colors.white),
+            const SizedBox(width: 5),
+          ],
+          Flexible(
             child: Text(
               label,
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w800,
+                fontSize: 13,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PeriodTab extends StatelessWidget {
+  const _PeriodTab({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    super.key,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? Colors.white : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: selected ? Colors.black : Colors.white,
+              fontSize: 11.5,
+              fontWeight: FontWeight.w800,
+              height: 1.2,
             ),
           ),
         ),
-        if (badge != null)
-          DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.white54),
-              borderRadius: BorderRadius.circular(99),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.auto_awesome_rounded,
-                    size: 14,
-                    color: Colors.white,
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    badge!,
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
+      ),
+    );
+  }
+}
+
+class _Scrim extends StatelessWidget {
+  const _Scrim({this.light = false});
+
+  final bool light;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: const [0, 0.22, 0.55, 1],
+          colors: [
+            const Color(0x99000000),
+            const Color(0x00000000),
+            const Color(0x00000000),
+            Color(light ? 0xB3000000 : 0xE6000000),
+          ],
+        ),
+      ),
     );
   }
 }

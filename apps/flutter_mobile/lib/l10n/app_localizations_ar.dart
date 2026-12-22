@@ -941,4 +941,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get timeTravelBadge => 'سفر عبر الزمن 360°';
+
+  @override
+  String get narrationVoice => 'لغة السرد';
+
+  @override
+  String get narrationSoundOff => 'إيقاف صوت السرد';
+
+  @override
+  String get narrationSoundOn => 'تشغيل صوت السرد';
+
+  @override
+  String narrationVoiceMissing(String language) {
+    return 'لا يوجد في هذا الهاتف صوت باللغة $language بعد.';
+  }
+
+  @override
+  String get installVoice => 'تثبيت';
+
+  @override
+  String get view360 => 'مشهد 360°';
 }

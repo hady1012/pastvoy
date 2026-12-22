@@ -262,5 +262,11 @@
   "aiReconstruction": "שחזור AI",
   "panoramaNotGenerated": "תמונת ה־360° של התקופה הזו עוד לא נוצרה.",
   "dragToLookAround": "גררו כדי להסתכל מסביב",
-  "timeTravelBadge": "מסע בזמן 360°"
+  "timeTravelBadge": "מסע בזמן 360°",
+  "narrationVoice": "שפת הקריינות",
+  "narrationSoundOff": "השתקת הקריינות",
+  "narrationSoundOn": "הפעלת הקריינות",
+  "narrationVoiceMissing": "בטלפון הזה עדיין אין קול ב{language}.",
+  "installVoice": "התקנה",
+  "view360": "תצפית 360°"
 }

@@ -1687,6 +1687,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TIME TRAVEL 360°'**
   String get timeTravelBadge;
+
+  /// Opens the narration language menu in the film.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration language'**
+  String get narrationVoice;
+
+  /// Mutes the spoken narration.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn narration off'**
+  String get narrationSoundOff;
+
+  /// Unmutes the spoken narration.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn narration on'**
+  String get narrationSoundOn;
+
+  /// Shown when text-to-speech lacks the narration language.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no {language} voice yet.'**
+  String narrationVoiceMissing(String language);
+
+  /// Opens the phone's voice download screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get installVoice;
+
+  /// Badge on a full 360 panorama.
+  ///
+  /// In en, this message translates to:
+  /// **'360° view'**
+  String get view360;
 }
 
 class _AppLocalizationsDelegate

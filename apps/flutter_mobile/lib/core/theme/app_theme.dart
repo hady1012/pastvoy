@@ -4,7 +4,7 @@ abstract final class AppColors {
   static const ink = Color(0xFF16211D);
   static const forest = Color(0xFF17463C);
   static const moss = Color(0xFF4F786A);
-  static const parchment = Color(0xFFF5EFE4);
+  static const parchment = Color(0xFFF7F6F2);
   static const amber = Color(0xFFD08A2E);
   static const clay = Color(0xFF9A5632);
   static const surface = Color(0xFFFFFCF7);
