@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
 import java.util.Locale
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -127,9 +128,39 @@ class MainActivity : FlutterActivity() {
             result.success("missing_language")
             return
         }
+        bestVoiceFor(engine, language)?.let { engine.voice = it }
+        // Slightly slower and calmer than the default reads more naturally.
+        engine.setSpeechRate(0.92f)
+        engine.setPitch(1.0f)
         val id = "pastvoy-${nextUtterance++}"
         pending[id] = result
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), id)
+    }
+
+    /**
+     * The most natural installed voice for the language: Google's neural
+     * voices report the highest quality, and online ("network") voices are
+     * usually the most lifelike, so they win when the phone is online.
+     */
+    private fun bestVoiceFor(engine: TextToSpeech, language: String): Voice? {
+        val codes = if (language == "he") setOf("he", "iw") else setOf(language)
+        val voices = try {
+            engine.voices
+        } catch (error: Exception) {
+            null
+        } ?: return null
+        return voices
+            .filter { it.locale.language in codes }
+            .filterNot {
+                it.features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
+            }
+            .maxWithOrNull(
+                compareBy<Voice>(
+                    { it.quality },
+                    { if (it.isNetworkConnectionRequired) 1 else 0 },
+                    { -it.latency },
+                ),
+            )
     }
 
     private fun finish(utteranceId: String?, status: String) {
