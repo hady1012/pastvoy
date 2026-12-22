@@ -11,6 +11,7 @@ class DestinationArtwork extends StatelessWidget {
     required this.destination,
     this.height = 180,
     this.showCredit = true,
+    this.showPlaceholderLabel = true,
     super.key,
   });
 
@@ -19,6 +20,9 @@ class DestinationArtwork extends StatelessWidget {
 
   /// Shows the photographer and licence over the photo once it has loaded.
   final bool showCredit;
+
+  /// Labels the offline illustration as a placeholder (off on cards).
+  final bool showPlaceholderLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +42,7 @@ class DestinationArtwork extends StatelessWidget {
             _IllustratedArtwork(
               destination: destination,
               height: height,
-              showLabel: photo == null,
+              showLabel: photo == null && showPlaceholderLabel,
             ),
             if (photo != null) _Photo(photo: photo, showCredit: showCredit),
           ],
@@ -53,6 +57,9 @@ class _Photo extends StatelessWidget {
 
   final DestinationPhoto photo;
   final bool showCredit;
+
+  /// Labels the offline illustration as a placeholder (off on cards).
+  final bool showPlaceholderLabel;
 
   @override
   Widget build(BuildContext context) {

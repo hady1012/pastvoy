@@ -19,10 +19,19 @@ class DestinationCard extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
     final theme = Theme.of(context);
     // Full-bleed photo card: the place's name and location sit on the image.
-    return Material(
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x26000000),
+            blurRadius: 24,
+            offset: Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Material(
       color: destination.accent,
-      elevation: 6,
-      shadowColor: Colors.black38,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -36,6 +45,7 @@ class DestinationCard extends StatelessWidget {
                   destination: destination,
                   height: 250,
                   showCredit: false,
+                  showPlaceholderLabel: false,
                 ),
               ),
               const Positioned.fill(
@@ -127,6 +137,7 @@ class DestinationCard extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }
