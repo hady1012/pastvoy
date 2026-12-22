@@ -299,7 +299,6 @@ void main() {
     await openCaesareaDetails(tester);
 
     expect(find.text('Caesarea'), findsWidgets);
-    expect(find.text('About this profile'), findsOneWidget);
     expect(find.text('Roman and Byzantine periods'), findsOneWidget);
     expect(find.byKey(const Key('take-me-back-cta')), findsOneWidget);
   });

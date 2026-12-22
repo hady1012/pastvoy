@@ -134,13 +134,6 @@ class DestinationDetailsScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const DemoContentBadge(),
-                        const SizedBox(height: 18),
-                        Text(
-                          destination.name,
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ),
-                        const SizedBox(height: 12),
                         Wrap(
                           spacing: 12,
                           runSpacing: 8,
@@ -168,12 +161,7 @@ class DestinationDetailsScreen extends StatelessWidget {
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],
-                        const SizedBox(height: 26),
-                        Text(
-                          localizations.aboutThisProfile,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 22),
                         Text(
                           destination.summary,
                           style: Theme.of(context).textTheme.bodyLarge,
