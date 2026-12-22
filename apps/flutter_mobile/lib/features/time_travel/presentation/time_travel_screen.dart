@@ -361,7 +361,9 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
             key: ValueKey('photo-${period.id}'),
             minScale: 1,
             maxScale: 4,
-            child: SizedBox.expand(child: _photoImage(_photo!, Alignment.center)),
+            child: SizedBox.expand(
+              child: _photoImage(_photo!, Alignment.center),
+            ),
           )
         else
           Stack(
