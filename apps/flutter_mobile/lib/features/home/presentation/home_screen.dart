@@ -239,6 +239,7 @@ class _Hero extends StatelessWidget {
                 destination: backdrop,
                 height: 420,
                 showCredit: false,
+                showPlaceholderLabel: false,
               ),
             ),
           ),
