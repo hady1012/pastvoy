@@ -113,6 +113,20 @@ void main() {
     });
   });
 
+  test('the session remembers each answer for the review', () {
+    final questions = LocalQuizRepository.instance.questionsFor(
+      'caesarea-demo',
+    );
+    final session = QuizSession(questions);
+    final wrong = (questions[0].correctIndex + 1) % questions[0].options.length;
+    session.answer(wrong);
+    session.next();
+    session.answer(questions[1].correctIndex);
+    expect(session.answers, [wrong, questions[1].correctIndex, null]);
+    session.restart();
+    expect(session.answers, [null, null, null]);
+  });
+
   testWidgets('quiz journey from destination details stores a best score', (
     tester,
   ) async {
@@ -154,6 +168,14 @@ void main() {
     }
 
     expect(find.text('You scored 3 out of 3'), findsOneWidget);
+    // The review lists every question with the chosen answer.
+    final review = find.byKey(const Key('quiz-review-2'));
+    await reveal(tester, review, delta: 200);
+    expect(find.byKey(const Key('quiz-review')), findsOneWidget);
+    expect(
+      find.text('Your answer: ${questions[2].options[questions[2].correctIndex]}'),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('quiz-new-best')), findsOneWidget);
     expect(store.values[QuizProgressController.storageKey], contains('3'));
 

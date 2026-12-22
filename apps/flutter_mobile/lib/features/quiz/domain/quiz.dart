@@ -21,9 +21,12 @@ class QuizQuestion {
 /// Flow per question: [answer] once, then [next]. Answering twice or moving
 /// on before answering is ignored, so double taps cannot inflate the score.
 class QuizSession {
-  QuizSession(this.questions) : assert(questions.isNotEmpty);
+  QuizSession(this.questions)
+    : assert(questions.isNotEmpty),
+      _answers = List<int?>.filled(questions.length, null);
 
   final List<QuizQuestion> questions;
+  final List<int?> _answers;
   int _index = 0;
   int _score = 0;
   int? _selected;
@@ -33,6 +36,10 @@ class QuizSession {
   int get score => _score;
   int get total => questions.length;
   int? get selected => _selected;
+
+  /// The option chosen for each question so far (`null` = not answered),
+  /// for reviewing answers at the end.
+  List<int?> get answers => List.unmodifiable(_answers);
   bool get answered => _selected != null;
   bool get finished => _finished;
   bool get isLastQuestion => _index == questions.length - 1;
@@ -45,6 +52,7 @@ class QuizSession {
     if (_finished || answered) return false;
     if (optionIndex < 0 || optionIndex >= current.options.length) return false;
     _selected = optionIndex;
+    _answers[_index] = optionIndex;
     if (optionIndex == current.correctIndex) _score++;
     return true;
   }
@@ -65,5 +73,6 @@ class QuizSession {
     _score = 0;
     _selected = null;
     _finished = false;
+    _answers.fillRange(0, _answers.length, null);
   }
 }

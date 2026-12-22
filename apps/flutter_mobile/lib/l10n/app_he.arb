@@ -282,5 +282,8 @@
   "visitedToggle": "הייתי כאן",
   "visitedMarked": "ביקרתי",
   "visitedProgress": "ביקרת ב-{count} מתוך {total} מקומות",
-  "visitedSaveFailed": "השמירה נכשלה. נסו שוב."
+  "visitedSaveFailed": "השמירה נכשלה. נסו שוב.",
+  "quizReviewTitle": "סקירת התשובות שלך",
+  "quizYourAnswer": "התשובה שלך: {answer}",
+  "quizCorrectAnswer": "התשובה הנכונה: {answer}"
 }

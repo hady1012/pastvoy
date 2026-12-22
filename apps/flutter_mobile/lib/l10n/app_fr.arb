@@ -282,5 +282,8 @@
   "visitedToggle": "J'y suis allé",
   "visitedMarked": "Visité",
   "visitedProgress": "{count} lieux visités sur {total}",
-  "visitedSaveFailed": "Échec de l'enregistrement. Réessayez."
+  "visitedSaveFailed": "Échec de l'enregistrement. Réessayez.",
+  "quizReviewTitle": "Revoir vos réponses",
+  "quizYourAnswer": "Votre réponse : {answer}",
+  "quizCorrectAnswer": "Bonne réponse : {answer}"
 }

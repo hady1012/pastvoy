@@ -651,5 +651,22 @@
         "type": "int"
       }
     }
+  },
+  "quizReviewTitle": "Review your answers",
+  "quizYourAnswer": "Your answer: {answer}",
+  "quizCorrectAnswer": "Correct answer: {answer}",
+  "@quizYourAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "@quizCorrectAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
   }
 }

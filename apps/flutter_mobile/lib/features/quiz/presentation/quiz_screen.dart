@@ -183,7 +183,20 @@ class _QuizScreenState extends State<QuizScreen> {
           textAlign: TextAlign.center,
         ),
       ],
-      const SizedBox(height: 28),
+      const SizedBox(height: 24),
+      Text(
+        strings.quizReviewTitle,
+        key: const Key('quiz-review'),
+        style: theme.textTheme.titleMedium,
+      ),
+      const SizedBox(height: 8),
+      for (var i = 0; i < _session.total; i++)
+        _ReviewCard(
+          key: Key('quiz-review-$i'),
+          question: _session.questions[i],
+          chosen: _session.answers[i],
+        ),
+      const SizedBox(height: 20),
       FilledButton.icon(
         key: const Key('quiz-restart'),
         onPressed: _restart,
@@ -200,6 +213,63 @@ class _QuizScreenState extends State<QuizScreen> {
 }
 
 enum _OptionState { idle, correct, wrong }
+
+/// One question in the end-of-quiz review: the user's answer, the correct
+/// one when they differ, and the explanation.
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({required this.question, required this.chosen, super.key});
+
+  final QuizQuestion question;
+  final int? chosen;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final correct = chosen == question.correctIndex;
+    final answer = chosen == null ? '-' : question.options[chosen!];
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                  color: correct ? Colors.green.shade700 : theme.colorScheme.error,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    question.prompt,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(strings.quizYourAnswer(answer)),
+            if (!correct)
+              Text(
+                strings.quizCorrectAnswer(
+                  question.options[question.correctIndex],
+                ),
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            if (question.explanation.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(question.explanation, style: theme.textTheme.bodySmall),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class _OptionButton extends StatelessWidget {
   const _OptionButton({

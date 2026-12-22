@@ -282,5 +282,8 @@
   "visitedToggle": "زرت هذا المكان",
   "visitedMarked": "تمت الزيارة",
   "visitedProgress": "زرت {count} من {total} أماكن",
-  "visitedSaveFailed": "تعذّر الحفظ. حاول مرة أخرى."
+  "visitedSaveFailed": "تعذّر الحفظ. حاول مرة أخرى.",
+  "quizReviewTitle": "راجع إجاباتك",
+  "quizYourAnswer": "إجابتك: {answer}",
+  "quizCorrectAnswer": "الإجابة الصحيحة: {answer}"
 }
