@@ -53,6 +53,12 @@ jobs:
           mkdir -p evidence
           set -o pipefail
           flutter test --no-pub --coverage --reporter expanded | tee evidence/flutter-test.txt
+      - name: Render design snapshots (ci branches only)
+        if: startsWith(github.ref, 'refs/heads/ci/')
+        continue-on-error: true
+        env:
+          PASTVOY_SHOTS: '1'
+        run: flutter test --no-pub test/design_snapshot_test.dart --reporter expanded
       - name: Build Android debug APK
         run: |
           set -o pipefail
