@@ -278,5 +278,9 @@
   "directionsUnavailable": "Impossible d'ouvrir les cartes sur ce téléphone.",
   "shareDestination": "Partager",
   "shareDestinationText": "Découvrez {name} à {location} avec PastVoy. {link}",
-  "shareCopied": "Copié pour partager"
+  "shareCopied": "Copié pour partager",
+  "visitedToggle": "J'y suis allé",
+  "visitedMarked": "Visité",
+  "visitedProgress": "{count} lieux visités sur {total}",
+  "visitedSaveFailed": "Échec de l'enregistrement. Réessayez."
 }

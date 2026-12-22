@@ -278,5 +278,9 @@
   "directionsUnavailable": "לא ניתן לפתוח מפות בטלפון הזה.",
   "shareDestination": "שיתוף",
   "shareDestinationText": "גלו את {name} ב{location} עם PastVoy. {link}",
-  "shareCopied": "הועתק לשיתוף"
+  "shareCopied": "הועתק לשיתוף",
+  "visitedToggle": "הייתי כאן",
+  "visitedMarked": "ביקרתי",
+  "visitedProgress": "ביקרת ב-{count} מתוך {total} מקומות",
+  "visitedSaveFailed": "השמירה נכשלה. נסו שוב."
 }

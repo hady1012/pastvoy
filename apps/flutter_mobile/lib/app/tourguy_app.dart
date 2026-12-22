@@ -21,6 +21,7 @@ import '../features/onboarding/presentation/onboarding_controller.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/quiz/presentation/quiz_progress_controller.dart';
 import '../features/recently_viewed/presentation/recently_viewed_controller.dart';
+import '../features/visited/presentation/visited_places_controller.dart';
 import '../features/settings/presentation/settings_controller.dart';
 import '../features/visit_notes/presentation/visit_notes_controller.dart';
 import '../l10n/app_localizations.dart';
@@ -84,6 +85,7 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
   OnboardingController? _onboarding;
   VisitNotesController? _visitNotes;
   RecentlyViewedController? _recentlyViewed;
+  VisitedPlacesController? _visitedPlaces;
 
   @override
   void initState() {
@@ -130,6 +132,8 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
       unawaited(_visitNotes!.load());
       _recentlyViewed = RecentlyViewedController(preferences);
       unawaited(_recentlyViewed!.load());
+      _visitedPlaces = VisitedPlacesController(preferences);
+      unawaited(_visitedPlaces!.load());
       if (widget.enableOnboarding) {
         _onboarding = OnboardingController(preferences);
         unawaited(_onboarding!.load());
@@ -192,6 +196,7 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
     _onboarding?.dispose();
     _visitNotes?.dispose();
     _recentlyViewed?.dispose();
+    _visitedPlaces?.dispose();
     if (_ownsLocale) _localeController.dispose();
     if (_ownsAppSettings) _appSettingsController.dispose();
     if (_ownsAuth) _authController.dispose();
@@ -298,6 +303,10 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
     final recentlyViewed = _recentlyViewed;
     if (recentlyViewed != null) {
       scoped = RecentlyViewedScope(controller: recentlyViewed, child: scoped);
+    }
+    final visitedPlaces = _visitedPlaces;
+    if (visitedPlaces != null) {
+      scoped = VisitedPlacesScope(controller: visitedPlaces, child: scoped);
     }
     return scoped;
   }

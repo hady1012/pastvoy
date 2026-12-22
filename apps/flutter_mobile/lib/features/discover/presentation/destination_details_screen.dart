@@ -10,6 +10,7 @@ import '../../quiz/presentation/quiz_screen.dart';
 import '../../recently_viewed/presentation/recently_viewed_controller.dart';
 import '../../time_travel/presentation/time_travel_screen.dart';
 import '../../visit_notes/presentation/visit_notes_controller.dart';
+import '../../visited/presentation/visited_places_controller.dart';
 import '../../visit_notes/presentation/visit_notes_widgets.dart';
 import '../data/destination_coordinates.dart';
 import '../domain/destination.dart';
@@ -85,6 +86,7 @@ class DestinationDetailsScreen extends StatelessWidget {
     final hasQuiz = LocalQuizRepository.instance.hasQuiz(destination.id);
     final bestScore = quizProgress?.bestScore(destination.id);
     final visitNotes = VisitNotesScope.maybeOf(context);
+    final visited = VisitedPlacesScope.maybeOf(context);
     final isSaved = saved?.contains(destination.id) ?? false;
     return RecordRecentVisit(
       destinationId: destination.id,
@@ -253,6 +255,13 @@ class DestinationDetailsScreen extends StatelessWidget {
                             ),
                           ],
                         ],
+                        if (visited != null) ...[
+                          const SizedBox(height: 12),
+                          _VisitedButton(
+                            destinationId: destination.id,
+                            controller: visited,
+                          ),
+                        ],
                         if (visitNotes != null) ...[
                           const SizedBox(height: 26),
                           VisitNoteCard(
@@ -268,6 +277,41 @@ class DestinationDetailsScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// "I've been here" toggle for the places the user has visited.
+class _VisitedButton extends StatelessWidget {
+  const _VisitedButton({required this.destinationId, required this.controller});
+
+  final String destinationId;
+  final VisitedPlacesController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final visited = controller.isVisited(destinationId);
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        key: const Key('toggle-visited'),
+        onPressed: () async {
+          final ok = await controller.setVisited(
+            destinationId,
+            visited: !visited,
+          );
+          if (!ok && context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(strings.visitedSaveFailed)),
+            );
+          }
+        },
+        icon: Icon(
+          visited ? Icons.check_circle_rounded : Icons.add_location_alt_outlined,
+        ),
+        label: Text(visited ? strings.visitedMarked : strings.visitedToggle),
       ),
     );
   }

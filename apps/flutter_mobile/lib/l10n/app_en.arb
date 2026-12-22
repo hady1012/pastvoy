@@ -637,5 +637,19 @@
       }
     }
   },
-  "shareCopied": "Copied to share"
+  "shareCopied": "Copied to share",
+  "visitedToggle": "I've been here",
+  "visitedMarked": "Visited",
+  "visitedProgress": "Visited {count} of {total} places",
+  "visitedSaveFailed": "Couldn't save. Try again.",
+  "@visitedProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -278,5 +278,9 @@
   "directionsUnavailable": "تعذّر فتح الخرائط على هذا الهاتف.",
   "shareDestination": "مشاركة",
   "shareDestinationText": "اكتشف {name} في {location} مع PastVoy. {link}",
-  "shareCopied": "تم النسخ للمشاركة"
+  "shareCopied": "تم النسخ للمشاركة",
+  "visitedToggle": "زرت هذا المكان",
+  "visitedMarked": "تمت الزيارة",
+  "visitedProgress": "زرت {count} من {total} أماكن",
+  "visitedSaveFailed": "تعذّر الحفظ. حاول مرة أخرى."
 }

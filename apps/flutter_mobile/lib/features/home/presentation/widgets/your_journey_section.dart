@@ -7,6 +7,7 @@ import '../../../experience/data/bundled_content_pack_repository.dart';
 import '../../../recently_viewed/presentation/recently_viewed_controller.dart';
 import '../../../visit_notes/presentation/visit_notes_controller.dart';
 import '../../../visit_notes/presentation/visit_notes_widgets.dart';
+import '../../../visited/presentation/visited_places_controller.dart';
 
 /// Home section with the user's personal history: recently viewed
 /// destinations and the visit notes entry point.
@@ -24,7 +25,10 @@ class YourJourneySection extends StatelessWidget {
   Widget build(BuildContext context) {
     final notes = VisitNotesScope.maybeOf(context);
     final recent = RecentlyViewedScope.maybeOf(context);
-    if (notes == null && recent == null) return const SizedBox.shrink();
+    final visited = VisitedPlacesScope.maybeOf(context);
+    if (notes == null && recent == null && visited == null) {
+      return const SizedBox.shrink();
+    }
     final strings = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final catalog = {for (final item in repository.destinations) item.id: item};
@@ -40,6 +44,27 @@ class YourJourneySection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(strings.yourJourneyTitle, style: theme.textTheme.titleLarge),
+            if (visited != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                strings.visitedProgress(
+                  visited.count,
+                  repository.destinations.length,
+                ),
+                key: const Key('visited-progress'),
+                style: theme.textTheme.titleSmall,
+              ),
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: repository.destinations.isEmpty
+                      ? 0
+                      : visited.count / repository.destinations.length,
+                  minHeight: 8,
+                ),
+              ),
+            ],
             if (recent != null) ...[
               const SizedBox(height: 12),
               Row(
