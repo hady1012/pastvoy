@@ -198,26 +198,55 @@ void main() {
   });
 
   test(
-    'remaining non-English ARBs retain drafts and use English fallback',
+    'Spanish, German, Italian and Portuguese are fully translated',
     () async {
-      const originalFoundationKeys = {
-        'languageSelectorTooltip',
-        'languageSelectorTitle',
-        'systemLanguage',
-        'translationCoverageNotice',
-      };
+      final placeholderPattern = RegExp(r'\{([A-Za-z][A-Za-z0-9]*)(?=[},])');
+      final englishKeys = english.keys
+          .where((key) => !key.startsWith('@'))
+          .toSet();
       for (final code in ['es', 'de', 'it', 'pt']) {
         final values = jsonDecode(
           File('lib/l10n/app_$code.arb').readAsStringSync(),
         ) as Map<String, dynamic>;
-        final translatedKeys = values.keys
-            .where((key) => !key.startsWith('@'))
-            .toSet();
-        expect(translatedKeys, originalFoundationKeys, reason: code);
+        final keys = values.keys.where((key) => !key.startsWith('@')).toSet();
+        expect(keys, englishKeys, reason: code);
+        for (final key in englishKeys) {
+          final englishPlaceholders = placeholderPattern
+              .allMatches(english[key]! as String)
+              .map((match) => match.group(1))
+              .toSet();
+          final translatedPlaceholders = placeholderPattern
+              .allMatches(values[key]! as String)
+              .map((match) => match.group(1))
+              .toSet();
+          expect(
+            translatedPlaceholders,
+            englishPlaceholders,
+            reason: '$code $key',
+          );
+        }
+        // Only names and a few words that are the same in both languages
+        // may match English.
+        final untranslated = englishKeys
+            .where((key) => values[key] == english[key])
+            .toList();
+        expect(
+          untranslated.length,
+          lessThan(10),
+          reason: '$code $untranslated',
+        );
       }
       final spanish = await AppLocalizations.delegate.load(const Locale('es'));
-      expect(spanish.homeTagline, english['homeTagline']);
-      expect(spanish.guideGenericFailure, english['guideGenericFailure']);
+      expect(spanish.homeTagline, 'Explora el pasado. Vive la historia.');
+      expect(spanish.destinationResultCount(3), '3 destinos');
+      final german = await AppLocalizations.delegate.load(const Locale('de'));
+      expect(german.takeMeBack, 'Zurück in die Zeit');
+      final italian = await AppLocalizations.delegate.load(const Locale('it'));
+      expect(italian.quizScore(2, 3), 'Hai risposto bene a 2 su 3');
+      final portuguese = await AppLocalizations.delegate.load(
+        const Locale('pt'),
+      );
+      expect(portuguese.visitedProgress(1, 12), 'Você visitou 1 de 12 lugares');
     },
   );
 
