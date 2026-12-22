@@ -58,9 +58,6 @@ class _Photo extends StatelessWidget {
   final DestinationPhoto photo;
   final bool showCredit;
 
-  /// Labels the offline illustration as a placeholder (off on cards).
-  final bool showPlaceholderLabel;
-
   @override
   Widget build(BuildContext context) {
     return Image.network(
