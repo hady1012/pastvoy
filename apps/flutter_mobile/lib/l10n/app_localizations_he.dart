@@ -945,4 +945,36 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get view360 => 'תצפית 360°';
+
+  @override
+  String get settingsNarrationSpeed => 'מהירות הקריינות';
+
+  @override
+  String get settingsNarrationSpeedDescription => 'כמה מהר הקריין בסרט מדבר.';
+
+  @override
+  String get narrationSpeedSlow => 'איטי';
+
+  @override
+  String get narrationSpeedNormal => 'רגיל';
+
+  @override
+  String get narrationSpeedFast => 'מהיר';
+
+  @override
+  String get getDirections => 'הוראות הגעה';
+
+  @override
+  String get directionsUnavailable => 'לא ניתן לפתוח מפות בטלפון הזה.';
+
+  @override
+  String get shareDestination => 'שיתוף';
+
+  @override
+  String shareDestinationText(String name, String location, String link) {
+    return 'גלו את $name ב$location עם PastVoy. $link';
+  }
+
+  @override
+  String get shareCopied => 'הועתק לשיתוף';
 }

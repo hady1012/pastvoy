@@ -34,4 +34,17 @@ abstract final class ExternalLinkLauncher {
       return false;
     }
   }
+
+  /// Opens the phone's share sheet with [text]. Returns false when sharing
+  /// is not available.
+  static Future<bool> share(String text) async {
+    try {
+      final shared = await channel.invokeMethod<bool>('share', {'text': text});
+      return shared ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
 }

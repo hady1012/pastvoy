@@ -1723,6 +1723,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'360° view'**
   String get view360;
+
+  /// No description provided for @settingsNarrationSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration speed'**
+  String get settingsNarrationSpeed;
+
+  /// No description provided for @settingsNarrationSpeedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How fast the film narrator speaks.'**
+  String get settingsNarrationSpeedDescription;
+
+  /// No description provided for @narrationSpeedSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow'**
+  String get narrationSpeedSlow;
+
+  /// No description provided for @narrationSpeedNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get narrationSpeedNormal;
+
+  /// No description provided for @narrationSpeedFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get narrationSpeedFast;
+
+  /// No description provided for @getDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Get directions'**
+  String get getDirections;
+
+  /// No description provided for @directionsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open maps on this phone.'**
+  String get directionsUnavailable;
+
+  /// No description provided for @shareDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareDestination;
+
+  /// Message sent when sharing a place.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover {name} in {location} with PastVoy. {link}'**
+  String shareDestinationText(String name, String location, String link);
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to share'**
+  String get shareCopied;
 }
 
 class _AppLocalizationsDelegate

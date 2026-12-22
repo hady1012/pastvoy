@@ -25,6 +25,10 @@ class MainActivity : FlutterActivity() {
             flutterEngine.dartExecutor.binaryMessenger,
             "pastvoy/external_links",
         ).setMethodCallHandler { call, result ->
+            if (call.method == "share") {
+                share(call.argument<String>("text"), result)
+                return@setMethodCallHandler
+            }
             if (call.method != "openUrl") {
                 result.notImplemented()
                 return@setMethodCallHandler
@@ -42,6 +46,24 @@ class MainActivity : FlutterActivity() {
             } catch (error: ActivityNotFoundException) {
                 result.success(false)
             }
+        }
+    }
+
+    // Opens the phone's share sheet (WhatsApp, Messages, email...).
+    private fun share(text: String?, result: MethodChannel.Result) {
+        if (text.isNullOrBlank()) {
+            result.success(false)
+            return
+        }
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+        try {
+            startActivity(Intent.createChooser(send, null))
+            result.success(true)
+        } catch (error: ActivityNotFoundException) {
+            result.success(false)
         }
     }
 

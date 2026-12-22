@@ -961,4 +961,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get view360 => 'مشهد 360°';
+
+  @override
+  String get settingsNarrationSpeed => 'سرعة السرد';
+
+  @override
+  String get settingsNarrationSpeedDescription =>
+      'مدى سرعة كلام الراوي في الفيلم.';
+
+  @override
+  String get narrationSpeedSlow => 'بطيء';
+
+  @override
+  String get narrationSpeedNormal => 'عادي';
+
+  @override
+  String get narrationSpeedFast => 'سريع';
+
+  @override
+  String get getDirections => 'الاتجاهات';
+
+  @override
+  String get directionsUnavailable => 'تعذّر فتح الخرائط على هذا الهاتف.';
+
+  @override
+  String get shareDestination => 'مشاركة';
+
+  @override
+  String shareDestinationText(String name, String location, String link) {
+    return 'اكتشف $name في $location مع PastVoy. $link';
+  }
+
+  @override
+  String get shareCopied => 'تم النسخ للمشاركة';
 }

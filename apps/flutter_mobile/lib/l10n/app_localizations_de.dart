@@ -961,4 +961,37 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get view360 => '360° view';
+
+  @override
+  String get settingsNarrationSpeed => 'Narration speed';
+
+  @override
+  String get settingsNarrationSpeedDescription =>
+      'How fast the film narrator speaks.';
+
+  @override
+  String get narrationSpeedSlow => 'Slow';
+
+  @override
+  String get narrationSpeedNormal => 'Normal';
+
+  @override
+  String get narrationSpeedFast => 'Fast';
+
+  @override
+  String get getDirections => 'Get directions';
+
+  @override
+  String get directionsUnavailable => 'Couldn\'t open maps on this phone.';
+
+  @override
+  String get shareDestination => 'Share';
+
+  @override
+  String shareDestinationText(String name, String location, String link) {
+    return 'Discover $name in $location with PastVoy. $link';
+  }
+
+  @override
+  String get shareCopied => 'Copied to share';
 }

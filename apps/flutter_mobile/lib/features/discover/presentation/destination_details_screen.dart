@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/media/network_media.dart';
 import '../../../l10n/app_localizations.dart';
@@ -29,9 +30,28 @@ class DestinationDetailsScreen extends StatelessWidget {
     final message = AppLocalizations.of(context).directionsUnavailable;
     final opened = await ExternalLinkLauncher.open(point.directionsUri);
     if (!opened && context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    }
+  }
+
+  Future<void> _share(BuildContext context) async {
+    final localizations = AppLocalizations.of(context);
+    final point = DestinationCoordinates.of(destination.id);
+    final text = localizations.shareDestinationText(
+      destination.name,
+      localizations.destinationLocation(
+        destination.location,
+        destination.country,
+      ),
+      point?.mapUri.toString() ?? '',
+    );
+    final shared = await ExternalLinkLauncher.share(text.trim());
+    if (!shared && context.mounted) {
+      await Clipboard.setData(ClipboardData(text: text.trim()));
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(localizations.shareCopied)));
     }
   }
 
@@ -79,6 +99,12 @@ class DestinationDetailsScreen extends StatelessWidget {
               iconTheme: const IconThemeData(color: Colors.white),
               actionsIconTheme: const IconThemeData(color: Colors.white),
               actions: [
+                IconButton(
+                  key: const Key('share-destination'),
+                  tooltip: localizations.shareDestination,
+                  icon: const Icon(Icons.share_outlined),
+                  onPressed: () => _share(context),
+                ),
                 if (saved != null)
                   IconButton(
                     key: const Key('toggle-saved-destination'),

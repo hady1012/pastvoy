@@ -620,5 +620,22 @@
   "narrationSpeedNormal": "Normal",
   "narrationSpeedFast": "Fast",
   "getDirections": "Get directions",
-  "directionsUnavailable": "Couldn't open maps on this phone."
+  "directionsUnavailable": "Couldn't open maps on this phone.",
+  "shareDestination": "Share",
+  "shareDestinationText": "Discover {name} in {location} with PastVoy. {link}",
+  "@shareDestinationText": {
+    "description": "Message sent when sharing a place.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCopied": "Copied to share"
 }

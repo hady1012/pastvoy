@@ -275,5 +275,8 @@
   "narrationSpeedNormal": "Normale",
   "narrationSpeedFast": "Rapide",
   "getDirections": "Itinéraire",
-  "directionsUnavailable": "Impossible d'ouvrir les cartes sur ce téléphone."
+  "directionsUnavailable": "Impossible d'ouvrir les cartes sur ce téléphone.",
+  "shareDestination": "Partager",
+  "shareDestinationText": "Découvrez {name} à {location} avec PastVoy. {link}",
+  "shareCopied": "Copié pour partager"
 }

@@ -22,9 +22,7 @@ void main() {
     }
   });
 
-  testWidgets('Get directions opens Google Maps for the place', (
-    tester,
-  ) async {
+  testWidgets('Get directions opens Google Maps for the place', (tester) async {
     final calls = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       ExternalLinkLauncher.channel,
@@ -61,5 +59,41 @@ void main() {
     final url = Uri.parse((opened.arguments as Map)['url'] as String);
     expect(url.host, 'www.google.com');
     expect(url.queryParameters['destination'], '30.3285,35.4444');
+  });
+
+  testWidgets('Share sends the place name and a map link', (tester) async {
+    final calls = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      ExternalLinkLauncher.channel,
+      (call) async {
+        calls.add(call);
+        return true;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        ExternalLinkLauncher.channel,
+        null,
+      ),
+    );
+    final petra = LocalDestinationRepository.instance.destinations.firstWhere(
+      (destination) => destination.id == 'petra-demo',
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: DestinationDetailsScreen(destination: petra),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('share-destination')));
+    await tester.pump();
+
+    final share = calls.where((call) => call.method == 'share').single;
+    final text = (share.arguments as Map)['text'] as String;
+    expect(text, contains(petra.name));
+    expect(text, contains('google.com/maps'));
   });
 }

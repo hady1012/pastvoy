@@ -974,4 +974,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get view360 => 'Vue à 360°';
+
+  @override
+  String get settingsNarrationSpeed => 'Vitesse de narration';
+
+  @override
+  String get settingsNarrationSpeedDescription =>
+      'La vitesse à laquelle parle le narrateur du film.';
+
+  @override
+  String get narrationSpeedSlow => 'Lente';
+
+  @override
+  String get narrationSpeedNormal => 'Normale';
+
+  @override
+  String get narrationSpeedFast => 'Rapide';
+
+  @override
+  String get getDirections => 'Itinéraire';
+
+  @override
+  String get directionsUnavailable =>
+      'Impossible d\'ouvrir les cartes sur ce téléphone.';
+
+  @override
+  String get shareDestination => 'Partager';
+
+  @override
+  String shareDestinationText(String name, String location, String link) {
+    return 'Découvrez $name à $location avec PastVoy. $link';
+  }
+
+  @override
+  String get shareCopied => 'Copié pour partager';
 }

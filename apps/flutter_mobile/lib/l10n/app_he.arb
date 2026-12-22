@@ -275,5 +275,8 @@
   "narrationSpeedNormal": "רגיל",
   "narrationSpeedFast": "מהיר",
   "getDirections": "הוראות הגעה",
-  "directionsUnavailable": "לא ניתן לפתוח מפות בטלפון הזה."
+  "directionsUnavailable": "לא ניתן לפתוח מפות בטלפון הזה.",
+  "shareDestination": "שיתוף",
+  "shareDestinationText": "גלו את {name} ב{location} עם PastVoy. {link}",
+  "shareCopied": "הועתק לשיתוף"
 }
