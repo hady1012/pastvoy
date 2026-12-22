@@ -137,6 +137,11 @@ void main() {
     await tester.pump();
     expect(find.text(place.periods.first.label('en')), findsWidgets);
     expect(find.byKey(const Key('time-travel-replay')), findsOneWidget);
+    // The chosen period's story is shown under the 360° view.
+    expect(
+      find.text(place.periods.first.lines('en').join(' ')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/media/network_media.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../discover/domain/destination.dart';
 import '../../experience/presentation/widgets/panorama_viewer.dart';
@@ -222,6 +223,28 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
     );
   }
 
+  /// The place's real photo, used for periods without an AI reconstruction.
+  DestinationPhoto? get _photo =>
+      NetworkMedia.enabled ? widget.destination.photo : null;
+
+  Widget _photoImage(DestinationPhoto photo, Alignment alignment) {
+    return Image.network(
+      photo.imageUri.toString(),
+      headers: NetworkMedia.headers,
+      fit: BoxFit.cover,
+      alignment: alignment,
+      gaplessPlayback: true,
+      errorBuilder: (context, error, stackTrace) =>
+          _Fallback(accent: widget.destination.accent),
+    );
+  }
+
+  String? _badgeFor(ui.Image? image, AppLocalizations localizations) {
+    if (image != null) return localizations.aiReconstruction;
+    final photo = _photo;
+    return photo == null ? null : localizations.photoCredit(photo.credit);
+  }
+
   Widget _buildFilm(TimeTravelPlace place, AppLocalizations localizations) {
     final step = _steps.isEmpty ? null : _steps[_step];
     final period = place.periods[step?.periodIndex ?? 0];
@@ -237,6 +260,15 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
               animation: _camera,
               builder: (context, _) {
                 final t = Curves.easeInOut.transform(_camera.value);
+                final photo = _photo;
+                if (image == null && photo != null) {
+                  return ClipRect(
+                    child: Transform.scale(
+                      scale: 1.05 + 0.12 * t,
+                      child: _photoImage(photo, Alignment(-0.6 + 1.2 * t, 0)),
+                    ),
+                  );
+                }
                 return image == null
                     ? _Fallback(accent: widget.destination.accent)
                     : ClipRect(
@@ -276,7 +308,7 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
               children: [
                 _PeriodTitle(
                   label: period.label(_language),
-                  badge: image == null ? null : localizations.aiReconstruction,
+                  badge: _badgeFor(image, localizations),
                 ),
                 const Spacer(),
                 if (step != null)
@@ -324,6 +356,13 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
             onOrientationChanged: (value) =>
                 setState(() => _orientation = value),
           )
+        else if (_photo != null)
+          InteractiveViewer(
+            key: ValueKey('photo-${period.id}'),
+            minScale: 1,
+            maxScale: 4,
+            child: SizedBox.expand(child: _photoImage(_photo!, Alignment.center)),
+          )
         else
           Stack(
             fit: StackFit.expand,
@@ -349,9 +388,9 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
               children: [
                 _PeriodTitle(
                   label: period.label(_language),
-                  badge: image == null ? null : localizations.aiReconstruction,
+                  badge: _badgeFor(image, localizations),
                 ),
-                if (image != null) ...[
+                if (image != null || _photo != null) ...[
                   const SizedBox(height: 8),
                   Text(
                     localizations.dragToLookAround,
@@ -359,6 +398,21 @@ class _TimeTravelScreenState extends State<TimeTravelScreen>
                   ),
                 ],
                 const Spacer(),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.black54,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Text(
+                      period.lines(_language).join(' '),
+                      key: const Key('time-travel-period-story'),
+                      style: const TextStyle(color: Colors.white, height: 1.35),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
