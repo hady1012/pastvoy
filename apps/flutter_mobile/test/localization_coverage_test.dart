@@ -176,6 +176,7 @@ void main() {
       'appTitle',
       'categoryArchitecture',
       'destinationLocation',
+      'distanceKm',
       'periodSemantics',
       'periodReviewSummary',
       'sources',

@@ -11,6 +11,10 @@ class LocalQuizRepository {
 
   bool hasQuiz(String destinationId) => _quizzes.containsKey(destinationId);
 
+  List<QuizQuestion> get allQuestions => [
+    for (final questions in _quizzes.values) ...questions,
+  ];
+
   List<QuizQuestion> questionsFor(String destinationId) =>
       _quizzes[destinationId] ?? const [];
 }

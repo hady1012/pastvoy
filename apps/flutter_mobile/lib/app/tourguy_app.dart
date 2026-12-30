@@ -17,6 +17,7 @@ import '../features/discover/presentation/saved_destinations_controller.dart';
 import '../features/experience/data/bundled_content_pack_repository.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/lock/presentation/lock_screen.dart';
+import '../features/my_data/my_data.dart';
 import '../features/onboarding/presentation/onboarding_controller.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/quiz/presentation/quiz_progress_controller.dart';
@@ -86,6 +87,7 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
   VisitNotesController? _visitNotes;
   RecentlyViewedController? _recentlyViewed;
   VisitedPlacesController? _visitedPlaces;
+  MyData? _myData;
 
   @override
   void initState() {
@@ -134,11 +136,20 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
       unawaited(_recentlyViewed!.load());
       _visitedPlaces = VisitedPlacesController(preferences);
       unawaited(_visitedPlaces!.load());
+      _myData = MyData(preferences, onRestored: _reloadPersonalData);
+      unawaited(_myData!.load());
       if (widget.enableOnboarding) {
         _onboarding = OnboardingController(preferences);
         unawaited(_onboarding!.load());
       }
     }
+  }
+
+  Future<void> _reloadPersonalData() async {
+    await _quizProgress?.load();
+    await _visitNotes?.load();
+    await _recentlyViewed?.load();
+    await _visitedPlaces?.load();
   }
 
   void _onAppSettingsChanged() {
@@ -197,6 +208,7 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
     _visitNotes?.dispose();
     _recentlyViewed?.dispose();
     _visitedPlaces?.dispose();
+    _myData?.dispose();
     if (_ownsLocale) _localeController.dispose();
     if (_ownsAppSettings) _appSettingsController.dispose();
     if (_ownsAuth) _authController.dispose();
@@ -307,6 +319,10 @@ class _TourGuyAppState extends State<TourGuyApp> with WidgetsBindingObserver {
     final visitedPlaces = _visitedPlaces;
     if (visitedPlaces != null) {
       scoped = VisitedPlacesScope(controller: visitedPlaces, child: scoped);
+    }
+    final myData = _myData;
+    if (myData != null) {
+      scoped = MyDataScope(data: myData, child: scoped);
     }
     return scoped;
   }

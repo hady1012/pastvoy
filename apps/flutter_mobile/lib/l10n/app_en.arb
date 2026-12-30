@@ -686,5 +686,136 @@
       }
     }
   },
-  "quizPracticeRound": "Practice round: does not change your best score"
+  "quizPracticeRound": "Practice round: does not change your best score",
+  "toolboxTitle": "Travel tools",
+  "toolboxLearn": "Learn",
+  "toolboxPlan": "Plan",
+  "toolboxMine": "My progress",
+  "dailyFactTitle": "History fact of the day",
+  "historySearchTitle": "Search all history",
+  "historySearchHint": "A word, name or year",
+  "historySearchEmpty": "No facts match your search.",
+  "sortLabel": "Sort places",
+  "sortSuggested": "Suggested",
+  "sortName": "Name",
+  "sortCountry": "Country",
+  "sortOldest": "Oldest first",
+  "nearbyTitle": "Nearest places",
+  "distanceKm": "{km} km",
+  "@distanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "compareTitle": "Compare two places",
+  "compareFirst": "First place",
+  "compareSecond": "Second place",
+  "comparePeriod": "Period",
+  "compareDistance": "Distance between them",
+  "sitesTimelineTitle": "Timeline of all places",
+  "flashcardsTitle": "Flashcards",
+  "flashcardsShow": "Show answer",
+  "flashcardsKnow": "I knew it",
+  "flashcardsAgain": "Show it again later",
+  "flashcardsLeft": "{count, plural, =1{1 card left} other{{count} cards left}}",
+  "@flashcardsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flashcardsDone": "You know all the cards!",
+  "mixedQuizTitle": "Mixed quiz: 10 questions",
+  "quizHistoryTitle": "Quiz history",
+  "quizHistoryEmpty": "Finish a quiz to see it here.",
+  "quizHistoryClear": "Clear quiz history",
+  "visitDateAdd": "Add the date of your visit",
+  "visitDateOn": "Visited on {date}",
+  "@visitDateOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingTitle": "My rating",
+  "ratingStars": "{count} out of 5 stars",
+  "@ratingStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgesTitle": "Badges",
+  "badgesProgress": "{earned} of {total} earned",
+  "@badgesProgress": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeFirstVisit": "Visit your first place",
+  "badgeFiveVisits": "Visit 5 places",
+  "badgeAllVisits": "Visit every place",
+  "badgeFirstNote": "Write your first note",
+  "badgeFirstQuiz": "Finish your first quiz",
+  "badgePerfectQuiz": "Answer a whole quiz correctly",
+  "badgeAllQuizzes": "Get a full score in every quiz",
+  "badgeThreeRatings": "Rate 3 places",
+  "tripTitle": "Trip planner",
+  "tripEmpty": "Add places to plan a trip.",
+  "tripAdd": "Add a place",
+  "tripTotal": "About {km} km in a straight line",
+  "@tripTotal": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "tripShorten": "Put in a shorter order",
+  "tripOpenMap": "Open route in Google Maps",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "removeItem": "Remove",
+  "packingTitle": "Packing list",
+  "packingAdd": "Add an item",
+  "packingProgress": "{done} of {total} packed",
+  "@packingProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "packingReset": "Uncheck everything",
+  "packPassport": "Passport or ID",
+  "packWater": "Water bottle",
+  "packHat": "Hat",
+  "packShoes": "Walking shoes",
+  "packSunscreen": "Sunscreen",
+  "packCharger": "Phone charger",
+  "packMedicine": "Personal medicine",
+  "packTickets": "Tickets and bookings",
+  "notesExport": "Share my notes",
+  "backupTitle": "Back up my data",
+  "backupBody": "Your notes, visits, scores and trip stay only on this phone. Copy the backup text and keep it somewhere safe, or paste it on a new phone.",
+  "backupCopy": "Copy backup",
+  "backupCopied": "Backup copied. It includes your notes, so share it with care.",
+  "backupPaste": "Paste a backup here",
+  "backupRestore": "Restore",
+  "backupConfirm": "This replaces the notes, visits, scores and trip that are on this phone now. This cannot be undone.",
+  "backupInvalid": "This is not a valid PastVoy backup. Nothing was changed.",
+  "backupRestored": "Your data was restored."
 }
