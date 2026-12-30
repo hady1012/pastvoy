@@ -203,6 +203,19 @@ void main() {
       await tap(find.text('View all'));
       await tapKey('open-sites-map');
       await settle(1500);
+      final name = k('map-name-stonehenge');
+      await t.scrollUntilVisible(
+        name,
+        150,
+        scrollable: find.descendant(
+          of: k('sites-map-names'),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await settle(400);
+      await t.tap(name);
+      await settle();
+      expect(k('sites-map-selected'), findsOneWidget);
       await t.tap(k('marker-stonehenge'));
       await settle();
       await tapKey('sites-map-open');
@@ -378,8 +391,7 @@ void main() {
         await t.tap(choice);
         await settle(1200);
       }
-      await tapKey('trip-shorten');
-      await show(k('trip-stop-1-colosseum-demo'));
+      await show(k('trip-stop-2-colosseum-demo'));
       links.clear();
       await tapKey('trip-open-map');
       expect('${links.single.arguments}', contains('google.com'));
