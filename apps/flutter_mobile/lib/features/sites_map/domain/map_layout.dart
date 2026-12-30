@@ -12,9 +12,7 @@ Offset projectPoint(GeoPoint point, Size size) => Offset(
 
 /// Destinations drawn as one marker because they are close on screen.
 class MarkerGroup {
-  MarkerGroup(String id, Offset position)
-    : ids = [id],
-      _positions = [position];
+  MarkerGroup(String id, Offset position) : ids = [id], _positions = [position];
 
   final List<String> ids;
   final List<Offset> _positions;

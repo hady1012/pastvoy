@@ -136,9 +136,7 @@ void main() {
     session
       ..answer(questions[0].correctIndex)
       ..next()
-      ..answer(
-        (questions[1].correctIndex + 1) % questions[1].options.length,
-      );
+      ..answer((questions[1].correctIndex + 1) % questions[1].options.length);
     expect(session.missedQuestions, [questions[1]]);
   });
 

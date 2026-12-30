@@ -1034,4 +1034,36 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get visitNotesNoMatches => 'Keine Notiz passt zu deiner Suche.';
+
+  @override
+  String get placeGuideIntro =>
+      'Stell eine Frage zu diesem Ort. Die Antworten stammen aus der in der App gespeicherten Geschichte. Das ist keine Live-KI.';
+
+  @override
+  String get placeGuideQuestion => 'Deine Frage';
+
+  @override
+  String get placeGuidePeriods => 'Oder wähle eine Epoche';
+
+  @override
+  String get placeGuideNoMatch =>
+      'Dazu ist in der App nichts gespeichert. Versuche andere Wörter oder wähle eine Epoche.';
+
+  @override
+  String get sitesMapTitle => 'Karte aller Orte';
+
+  @override
+  String get sitesMapHint =>
+      'Tippe auf eine Markierung, um einen Ort zu wählen. Tippe auf eine Zahl, um heranzuzoomen.';
+
+  @override
+  String get sitesMapCredit => 'Kartendaten: Natural Earth';
+
+  @override
+  String quizPractiseMistakes(int count) {
+    return 'Fehler üben ($count)';
+  }
+
+  @override
+  String get quizPracticeRound => 'Übungsrunde: ändert deinen Bestwert nicht';
 }

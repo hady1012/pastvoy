@@ -49,16 +49,16 @@ class _SitesMapScreenState extends State<SitesMapScreen> {
   Future<void> _loadLand() async {
     try {
       final data = await rootBundle.load(_landAsset);
-      final json =
-          jsonDecode(utf8.decode(data.buffer.asUint8List()))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        utf8.decode(data.buffer.asUint8List()),
+      ) as Map<String, dynamic>;
       final land = [
         for (final ring in json['rings'] as List<dynamic>)
           [for (final value in ring as List) (value as num).toDouble()],
       ];
       if (mounted) setState(() => _land = land);
     } on Exception catch (error) {
-      debugPrint('World map could not be loaded: $error');
+      debugPrint('$_landAsset: $error');
     }
   }
 
@@ -216,9 +216,8 @@ class _SitesMapScreenState extends State<SitesMapScreen> {
                   ? widget.destinations
                         .firstWhere((item) => item.id == group.ids.single)
                         .name
-                  : AppLocalizations.of(
-                      context,
-                    ).destinationResultCount(group.ids.length),
+                  : AppLocalizations.of(context)
+                        .destinationResultCount(group.ids.length),
               count: group.ids.length,
               selected: group.ids.contains(_selected?.id),
               onTap: () => _tapMarker(group, map, viewport),

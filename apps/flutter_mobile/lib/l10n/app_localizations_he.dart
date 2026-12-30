@@ -1010,4 +1010,36 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get visitNotesNoMatches => 'אין הערות שמתאימות לחיפוש.';
+
+  @override
+  String get placeGuideIntro =>
+      'שאלו על המקום הזה. התשובות מגיעות מההיסטוריה ששמורה באפליקציה. זו לא בינה מלאכותית חיה.';
+
+  @override
+  String get placeGuideQuestion => 'השאלה שלכם';
+
+  @override
+  String get placeGuidePeriods => 'או בחרו תקופה';
+
+  @override
+  String get placeGuideNoMatch =>
+      'אין באפליקציה עובדה שמורה על כך. נסו מילים אחרות או בחרו תקופה.';
+
+  @override
+  String get sitesMapTitle => 'מפת כל המקומות';
+
+  @override
+  String get sitesMapHint =>
+      'הקישו על סימון כדי לבחור מקום. הקישו על מספר כדי להתקרב.';
+
+  @override
+  String get sitesMapCredit => 'נתוני מפה: Natural Earth';
+
+  @override
+  String quizPractiseMistakes(int count) {
+    return 'תרגול הטעויות ($count)';
+  }
+
+  @override
+  String get quizPracticeRound => 'סבב תרגול: לא משנה את השיא שלכם';
 }

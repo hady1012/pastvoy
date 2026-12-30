@@ -1837,6 +1837,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No notes match your search.'**
   String get visitNotesNoMatches;
+
+  /// No description provided for @placeGuideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this place. Answers come from the history saved in the app. This is not live AI.'**
+  String get placeGuideIntro;
+
+  /// No description provided for @placeGuideQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question'**
+  String get placeGuideQuestion;
+
+  /// No description provided for @placeGuidePeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Or choose a period'**
+  String get placeGuidePeriods;
+
+  /// No description provided for @placeGuideNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The app has no saved fact about that. Try other words or choose a period.'**
+  String get placeGuideNoMatch;
+
+  /// No description provided for @sitesMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of all places'**
+  String get sitesMapTitle;
+
+  /// No description provided for @sitesMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a marker to choose a place. Tap a number to zoom in.'**
+  String get sitesMapHint;
+
+  /// No description provided for @sitesMapCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Map data: Natural Earth'**
+  String get sitesMapCredit;
+
+  /// No description provided for @quizPractiseMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise your mistakes ({count})'**
+  String quizPractiseMistakes(int count);
+
+  /// No description provided for @quizPracticeRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice round: does not change your best score'**
+  String get quizPracticeRound;
 }
 
 class _AppLocalizationsDelegate

@@ -15,10 +15,7 @@ void main() {
     const map = Size(360, 180);
     expect(projectPoint(const GeoPoint(0, 0), map), const Offset(180, 90));
     expect(projectPoint(const GeoPoint(90, -180), map), Offset.zero);
-    expect(
-      projectPoint(const GeoPoint(-90, 180), map),
-      const Offset(360, 180),
-    );
+    expect(projectPoint(const GeoPoint(-90, 180), map), const Offset(360, 180));
   });
 
   test('close markers are grouped and far ones are not', () {
@@ -53,9 +50,9 @@ void main() {
   });
 
   test('the bundled coastline is valid', () {
-    final json =
-        jsonDecode(File('assets/map/world_land.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/map/world_land.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final rings = json['rings'] as List<dynamic>;
     expect(rings, isNotEmpty);
     for (final ring in rings.cast<List<dynamic>>()) {

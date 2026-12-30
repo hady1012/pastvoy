@@ -1042,4 +1042,37 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get visitNotesNoMatches =>
       'Aucune note ne correspond à votre recherche.';
+
+  @override
+  String get placeGuideIntro =>
+      'Posez une question sur ce lieu. Les réponses viennent de l\'histoire enregistrée dans l\'application. Ce n\'est pas une IA en direct.';
+
+  @override
+  String get placeGuideQuestion => 'Votre question';
+
+  @override
+  String get placeGuidePeriods => 'Ou choisissez une période';
+
+  @override
+  String get placeGuideNoMatch =>
+      'L\'application n\'a pas d\'information à ce sujet. Essayez d\'autres mots ou choisissez une période.';
+
+  @override
+  String get sitesMapTitle => 'Carte de tous les lieux';
+
+  @override
+  String get sitesMapHint =>
+      'Touchez un repère pour choisir un lieu. Touchez un nombre pour zoomer.';
+
+  @override
+  String get sitesMapCredit => 'Données cartographiques : Natural Earth';
+
+  @override
+  String quizPractiseMistakes(int count) {
+    return 'Revoir vos erreurs ($count)';
+  }
+
+  @override
+  String get quizPracticeRound =>
+      'Entraînement : ne change pas votre meilleur score';
 }

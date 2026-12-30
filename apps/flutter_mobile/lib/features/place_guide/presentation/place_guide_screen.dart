@@ -8,7 +8,11 @@ import '../domain/place_guide.dart';
 
 /// "Ask PastVoy": questions about one place, answered offline.
 class PlaceGuideScreen extends StatefulWidget {
-  const PlaceGuideScreen({required this.destination, this.loadPlace, super.key});
+  const PlaceGuideScreen({
+    required this.destination,
+    this.loadPlace,
+    super.key,
+  });
 
   final Destination destination;
 
@@ -138,10 +142,7 @@ class _PlaceGuideScreenState extends State<PlaceGuideScreen> {
               label: Text(strings.findOfflineAnswer),
             ),
             const SizedBox(height: 20),
-            Text(
-              strings.placeGuidePeriods,
-              style: theme.textTheme.titleSmall,
-            ),
+            Text(strings.placeGuidePeriods, style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,

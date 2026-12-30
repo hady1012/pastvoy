@@ -11,6 +11,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_mobile/app/tourguy_app.dart';
 import 'package:flutter_mobile/features/discover/data/local_destination_repository.dart';
+import 'package:flutter_mobile/core/theme/app_theme.dart';
+import 'package:flutter_mobile/features/place_guide/presentation/place_guide_screen.dart';
+import 'package:flutter_mobile/features/sites_map/presentation/sites_map_screen.dart';
 import 'package:flutter_mobile/features/time_travel/presentation/time_travel_screen.dart';
 import 'package:flutter_mobile/l10n/app_localizations.dart';
 
@@ -118,5 +121,54 @@ void main() {
     await _shot(tester, 'explore');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 20));
+  }, skip: !_enabled);
+
+  testWidgets('snapshot: map, guide', (tester) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final destinations = LocalDestinationRepository.instance.destinations;
+    Widget app(Widget home) => _frame(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: home,
+      ),
+    );
+
+    await tester.pumpWidget(
+      app(SitesMapScreen(destinations: destinations, onOpen: (_) {})),
+    );
+    await _settle(tester);
+    await _shot(tester, 'map');
+    final group = find.byWidgetPredicate((widget) {
+      final key = widget.key;
+      return key is ValueKey<String> &&
+          key.value.startsWith('marker-') &&
+          key.value.contains('petra-demo+') | key.value.contains('+petra-demo');
+    });
+    if (group.evaluate().isNotEmpty) await tester.tap(group.first);
+    await _settle(tester);
+    await _shot(tester, 'map-zoomed');
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      app(
+        PlaceGuideScreen(
+          destination: destinations.firstWhere((d) => d.id == 'petra-demo'),
+        ),
+      ),
+    );
+    await _settle(tester);
+    await tester.enterText(
+      find.byKey(const Key('place-guide-input')),
+      'Was there an earthquake?',
+    );
+    await tester.tap(find.byKey(const Key('place-guide-ask')));
+    await _settle(tester);
+    await _shot(tester, 'guide');
   }, skip: !_enabled);
 }

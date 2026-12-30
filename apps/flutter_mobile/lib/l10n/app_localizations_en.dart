@@ -1027,4 +1027,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visitNotesNoMatches => 'No notes match your search.';
+
+  @override
+  String get placeGuideIntro =>
+      'Ask about this place. Answers come from the history saved in the app. This is not live AI.';
+
+  @override
+  String get placeGuideQuestion => 'Your question';
+
+  @override
+  String get placeGuidePeriods => 'Or choose a period';
+
+  @override
+  String get placeGuideNoMatch =>
+      'The app has no saved fact about that. Try other words or choose a period.';
+
+  @override
+  String get sitesMapTitle => 'Map of all places';
+
+  @override
+  String get sitesMapHint =>
+      'Tap a marker to choose a place. Tap a number to zoom in.';
+
+  @override
+  String get sitesMapCredit => 'Map data: Natural Earth';
+
+  @override
+  String quizPractiseMistakes(int count) {
+    return 'Practise your mistakes ($count)';
+  }
+
+  @override
+  String get quizPracticeRound =>
+      'Practice round: does not change your best score';
 }

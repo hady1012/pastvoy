@@ -53,13 +53,14 @@ class PlaceGuide {
         scores[i] += 1 / matches.length;
       }
     }
-    final ranked = [
-      for (var i = 0; i < facts.length; i++)
-        if (scores[i] > 0) i,
-    ]..sort((a, b) {
-      final byScore = scores[b].compareTo(scores[a]);
-      return byScore != 0 ? byScore : a.compareTo(b);
-    });
+    final ranked =
+        [
+          for (var i = 0; i < facts.length; i++)
+            if (scores[i] > 0) i,
+        ]..sort((a, b) {
+          final byScore = scores[b].compareTo(scores[a]);
+          return byScore != 0 ? byScore : a.compareTo(b);
+        });
     return [for (final i in ranked.take(_maxAnswers)) facts[i]];
   }
 
