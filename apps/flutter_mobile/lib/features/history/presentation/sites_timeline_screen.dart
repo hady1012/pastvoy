@@ -32,6 +32,7 @@ class SitesTimelineScreen extends StatelessWidget {
                 if (LocalDestinationRepository.instance.byId(event.id)
                     case final place?)
                   Card(
+                    margin: const EdgeInsets.only(bottom: 10),
                     child: ListTile(
                       key: Key('timeline-${event.id}-${event.period.id}'),
                       leading: Icon(place.icon, color: place.accent),

@@ -72,6 +72,7 @@ class TripScreen extends StatelessWidget {
           if (stops.isEmpty) Text(strings.tripEmpty),
           for (final (index, id) in stops.indexed)
             Card(
+              margin: const EdgeInsets.only(bottom: 10),
               child: Padding(
                 padding: const EdgeInsets.all(8),
                 child: Column(

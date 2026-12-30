@@ -60,6 +60,7 @@ class BadgesScreen extends StatelessWidget {
           const SizedBox(height: 12),
           for (final badge in TravelBadge.values)
             Card(
+              margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
                 key: Key('badge-${badge.name}'),
                 leading: Icon(

@@ -35,6 +35,7 @@ class ToolboxScreen extends StatelessWidget {
       String title,
       Widget Function() page,
     ) => Card(
+      margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
         key: Key('tool-$id'),
         leading: Icon(icon),

@@ -24,6 +24,7 @@ class QuizHistoryScreen extends StatelessWidget {
           if (attempts.isEmpty) Text(strings.quizHistoryEmpty),
           for (final attempt in attempts)
             Card(
+              margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
                 leading: Icon(
                   attempt.score == attempt.total

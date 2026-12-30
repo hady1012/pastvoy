@@ -54,6 +54,7 @@ class _HistorySearchScreenState extends State<HistorySearchScreen> {
               children: [
                 for (final fact in facts)
                   Card(
+                    margin: const EdgeInsets.only(bottom: 10),
                     child: ListTile(
                       title: Text(
                         '${catalog.byId(fact.destinationId)?.name} · '
