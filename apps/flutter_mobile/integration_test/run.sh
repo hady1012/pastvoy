@@ -6,5 +6,5 @@ LOOP=$!
 timeout 1800 flutter test integration_test/all_features_test.dart -d emulator-5554 --reporter expanded
 CODE=$?
 kill $LOOP
-adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime" | head -20
+adb logcat -d | grep -iE "FATAL EXCEPTION|AndroidRuntime: |clipboard" | head -20
 exit $CODE

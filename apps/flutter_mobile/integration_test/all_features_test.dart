@@ -399,8 +399,12 @@ void main() {
     await check('34 backup and restore', () async {
       await openTool('backup');
       await tapKey('backup-copy');
-      await settle(1000);
+      await waitFor(find.textContaining('Backup copied'));
       final text = (await Clipboard.getData('text/plain'))?.text ?? '';
+      debugPrint('DEVICE_CHECK info: after copy ${text.length} characters');
+      await Clipboard.setData(const ClipboardData(text: 'probe'));
+      final probe = await Clipboard.getData('text/plain');
+      debugPrint('DEVICE_CHECK info: plain clipboard probe: ${probe?.text}');
       expect(text, contains('Sunset'));
       await home();
       await openTool('packing');
