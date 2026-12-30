@@ -677,5 +677,14 @@
   "placeGuideNoMatch": "The app has no saved fact about that. Try other words or choose a period.",
   "sitesMapTitle": "Map of all places",
   "sitesMapHint": "Tap a marker to choose a place. Tap a number to zoom in.",
-  "sitesMapCredit": "Map data: Natural Earth"
+  "sitesMapCredit": "Map data: Natural Earth",
+  "quizPractiseMistakes": "Practise your mistakes ({count})",
+  "@quizPractiseMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quizPracticeRound": "Practice round: does not change your best score"
 }

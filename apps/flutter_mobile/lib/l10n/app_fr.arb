@@ -294,5 +294,7 @@
   "placeGuideNoMatch": "L'application n'a pas d'information à ce sujet. Essayez d'autres mots ou choisissez une période.",
   "sitesMapTitle": "Carte de tous les lieux",
   "sitesMapHint": "Touchez un repère pour choisir un lieu. Touchez un nombre pour zoomer.",
-  "sitesMapCredit": "Données cartographiques : Natural Earth"
+  "sitesMapCredit": "Données cartographiques : Natural Earth",
+  "quizPractiseMistakes": "Revoir vos erreurs ({count})",
+  "quizPracticeRound": "Entraînement : ne change pas votre meilleur score"
 }

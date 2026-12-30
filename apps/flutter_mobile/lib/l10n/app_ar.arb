@@ -294,5 +294,7 @@
   "placeGuideNoMatch": "لا توجد في التطبيق معلومة محفوظة عن ذلك. جرّب كلمات أخرى أو اختر فترة.",
   "sitesMapTitle": "خريطة كل الأماكن",
   "sitesMapHint": "انقر على علامة لاختيار مكان. انقر على رقم للتكبير.",
-  "sitesMapCredit": "بيانات الخريطة: Natural Earth"
+  "sitesMapCredit": "بيانات الخريطة: Natural Earth",
+  "quizPractiseMistakes": "تدرّب على أخطائك ({count})",
+  "quizPracticeRound": "جولة تدريب: لا تغيّر أفضل نتيجة لك"
 }

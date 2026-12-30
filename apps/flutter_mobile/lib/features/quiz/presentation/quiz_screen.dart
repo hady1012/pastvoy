@@ -24,8 +24,12 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  late final QuizSession _session = QuizSession(widget.questions);
+  late QuizSession _session = QuizSession(widget.questions);
   bool _newBest = false;
+
+  /// True while repeating only the missed questions. Practice rounds are
+  /// shorter than the quiz, so their score never counts as a best score.
+  bool _practising = false;
 
   void _answer(int option) {
     setState(() => _session.answer(option));
@@ -35,7 +39,7 @@ class _QuizScreenState extends State<QuizScreen> {
     setState(_session.next);
     if (!_session.finished) return;
     final progress = widget.progress;
-    if (progress == null) return;
+    if (progress == null || _practising) return;
     final newBest = await progress.recordScore(
       widget.destination.id,
       _session.score,
@@ -45,7 +49,16 @@ class _QuizScreenState extends State<QuizScreen> {
 
   void _restart() {
     setState(() {
-      _session.restart();
+      _session = QuizSession(widget.questions);
+      _practising = false;
+      _newBest = false;
+    });
+  }
+
+  void _practiseMistakes() {
+    setState(() {
+      _session = QuizSession(_session.missedQuestions);
+      _practising = true;
       _newBest = false;
     });
   }
@@ -75,6 +88,14 @@ class _QuizScreenState extends State<QuizScreen> {
     final theme = Theme.of(context);
     final question = _session.current;
     return [
+      if (_practising) ...[
+        Text(
+          strings.quizPracticeRound,
+          key: const Key('quiz-practice-round'),
+          style: theme.textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+      ],
       Text(
         strings.quizQuestionProgress(_session.index + 1, _session.total),
         key: const Key('quiz-progress'),
@@ -146,7 +167,10 @@ class _QuizScreenState extends State<QuizScreen> {
 
   List<Widget> _buildResult(BuildContext context, AppLocalizations strings) {
     final theme = Theme.of(context);
-    final best = widget.progress?.bestScore(widget.destination.id);
+    final best = _practising
+        ? null
+        : widget.progress?.bestScore(widget.destination.id);
+    final missed = _session.missedQuestions.length;
     return [
       const SizedBox(height: 24),
       Icon(
@@ -197,6 +221,15 @@ class _QuizScreenState extends State<QuizScreen> {
           chosen: _session.answers[i],
         ),
       const SizedBox(height: 20),
+      if (missed > 0) ...[
+        FilledButton.tonalIcon(
+          key: const Key('quiz-practise-mistakes'),
+          onPressed: _practiseMistakes,
+          icon: const Icon(Icons.fitness_center_rounded),
+          label: Text(strings.quizPractiseMistakes(missed)),
+        ),
+        const SizedBox(height: 10),
+      ],
       FilledButton.icon(
         key: const Key('quiz-restart'),
         onPressed: _restart,

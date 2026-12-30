@@ -40,6 +40,14 @@ class QuizSession {
   /// The option chosen for each question so far (`null` = not answered),
   /// for reviewing answers at the end.
   List<int?> get answers => List.unmodifiable(_answers);
+
+  /// The questions answered incorrectly, for a practice round.
+  List<QuizQuestion> get missedQuestions => [
+    for (var i = 0; i < questions.length; i++)
+      if (_answers[i] != null && _answers[i] != questions[i].correctIndex)
+        questions[i],
+  ];
+
   bool get answered => _selected != null;
   bool get finished => _finished;
   bool get isLastQuestion => _index == questions.length - 1;

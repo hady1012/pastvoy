@@ -6,6 +6,8 @@ import 'package:flutter_mobile/features/discover/data/local_destination_reposito
 import 'package:flutter_mobile/features/quiz/data/local_quiz_repository.dart';
 import 'package:flutter_mobile/features/quiz/domain/quiz.dart';
 import 'package:flutter_mobile/features/quiz/presentation/quiz_progress_controller.dart';
+import 'package:flutter_mobile/features/quiz/presentation/quiz_screen.dart';
+import 'package:flutter_mobile/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/reveal.dart';
@@ -125,6 +127,70 @@ void main() {
     expect(session.answers, [wrong, questions[1].correctIndex, null]);
     session.restart();
     expect(session.answers, [null, null, null]);
+  });
+
+  test('missedQuestions holds only the wrong answers', () {
+    final questions = LocalQuizRepository.instance.questionsFor('petra-demo');
+    final session = QuizSession(questions);
+    expect(session.missedQuestions, isEmpty);
+    session
+      ..answer(questions[0].correctIndex)
+      ..next()
+      ..answer(
+        (questions[1].correctIndex + 1) % questions[1].options.length,
+      );
+    expect(session.missedQuestions, [questions[1]]);
+  });
+
+  testWidgets('practising a mistake keeps the best score', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(430, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final destination = LocalDestinationRepository.instance.destinations
+        .firstWhere((item) => item.id == 'petra-demo');
+    final questions = LocalQuizRepository.instance.questionsFor('petra-demo');
+    final progress = QuizProgressController(MemoryKeyValueStore());
+    addTearDown(progress.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: QuizScreen(
+          destination: destination,
+          questions: questions,
+          progress: progress,
+        ),
+      ),
+    );
+
+    Future<void> choose(int option) async {
+      await tester.tap(find.byKey(Key('quiz-option-$option')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('quiz-next')));
+      await tester.pumpAndSettle();
+    }
+
+    await choose((questions[0].correctIndex + 1) % questions[0].options.length);
+    await choose(questions[1].correctIndex);
+    await choose(questions[2].correctIndex);
+    expect(progress.bestScore('petra-demo'), 2);
+
+    final practise = find.byKey(const Key('quiz-practise-mistakes'));
+    await tester.ensureVisible(practise);
+    await tester.pumpAndSettle();
+    await tester.tap(practise);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('quiz-practice-round')), findsOneWidget);
+    expect(find.text('Question 1 of 1'), findsOneWidget);
+    expect(find.text(questions[0].prompt), findsOneWidget);
+
+    await choose(questions[0].correctIndex);
+    expect(find.text('You scored 1 out of 1'), findsOneWidget);
+    expect(practise, findsNothing);
+    expect(progress.bestScore('petra-demo'), 2);
+
+    await tester.tap(find.byKey(const Key('quiz-restart')));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 3'), findsOneWidget);
   });
 
   testWidgets('quiz journey from destination details stores a best score', (

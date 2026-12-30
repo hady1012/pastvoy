@@ -294,5 +294,7 @@
   "placeGuideNoMatch": "אין באפליקציה עובדה שמורה על כך. נסו מילים אחרות או בחרו תקופה.",
   "sitesMapTitle": "מפת כל המקומות",
   "sitesMapHint": "הקישו על סימון כדי לבחור מקום. הקישו על מספר כדי להתקרב.",
-  "sitesMapCredit": "נתוני מפה: Natural Earth"
+  "sitesMapCredit": "נתוני מפה: Natural Earth",
+  "quizPractiseMistakes": "תרגול הטעויות ({count})",
+  "quizPracticeRound": "סבב תרגול: לא משנה את השיא שלכם"
 }

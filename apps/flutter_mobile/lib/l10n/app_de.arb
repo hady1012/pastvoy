@@ -294,5 +294,7 @@
   "placeGuideNoMatch": "Dazu ist in der App nichts gespeichert. Versuche andere Wörter oder wähle eine Epoche.",
   "sitesMapTitle": "Karte aller Orte",
   "sitesMapHint": "Tippe auf eine Markierung, um einen Ort zu wählen. Tippe auf eine Zahl, um heranzuzoomen.",
-  "sitesMapCredit": "Kartendaten: Natural Earth"
+  "sitesMapCredit": "Kartendaten: Natural Earth",
+  "quizPractiseMistakes": "Fehler üben ({count})",
+  "quizPracticeRound": "Übungsrunde: ändert deinen Bestwert nicht"
 }

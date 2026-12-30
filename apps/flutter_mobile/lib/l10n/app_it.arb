@@ -294,5 +294,7 @@
   "placeGuideNoMatch": "L'app non ha informazioni salvate su questo. Prova altre parole o scegli un periodo.",
   "sitesMapTitle": "Mappa di tutti i luoghi",
   "sitesMapHint": "Tocca un segnaposto per scegliere un luogo. Tocca un numero per ingrandire.",
-  "sitesMapCredit": "Dati della mappa: Natural Earth"
+  "sitesMapCredit": "Dati della mappa: Natural Earth",
+  "quizPractiseMistakes": "Ripassa i tuoi errori ({count})",
+  "quizPracticeRound": "Allenamento: non cambia il tuo record"
 }
