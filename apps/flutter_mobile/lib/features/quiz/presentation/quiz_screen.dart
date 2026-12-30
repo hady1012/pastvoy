@@ -4,18 +4,23 @@ import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../discover/domain/destination.dart';
+import '../../my_data/my_data.dart';
 import '../domain/quiz.dart';
 import 'quiz_progress_controller.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({
-    required this.destination,
     required this.questions,
+    this.destination,
+    this.title,
     this.progress,
     super.key,
-  });
+  }) : assert(destination != null || title != null);
 
-  final Destination destination;
+  /// Null for a quiz about several places, which then needs a [title] and
+  /// has no best score.
+  final Destination? destination;
+  final String? title;
   final List<QuizQuestion> questions;
   final QuizProgressController? progress;
 
@@ -37,13 +42,20 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Future<void> _next() async {
     setState(_session.next);
-    if (!_session.finished) return;
-    final progress = widget.progress;
-    if (progress == null || _practising) return;
-    final newBest = await progress.recordScore(
-      widget.destination.id,
-      _session.score,
+    if (!_session.finished || _practising) return;
+    final destination = widget.destination;
+    final history = MyDataScope.maybeOf(context)?.addQuizAttempt(
+      QuizAttempt(
+        quizId: destination?.id ?? QuizAttempt.mixedQuizId,
+        score: _session.score,
+        total: _session.total,
+        finishedAt: DateTime.now(),
+      ),
     );
+    if (history != null) unawaited(history);
+    final progress = widget.progress;
+    if (progress == null || destination == null) return;
+    final newBest = await progress.recordScore(destination.id, _session.score);
     if (mounted) setState(() => _newBest = newBest);
   }
 
@@ -67,7 +79,11 @@ class _QuizScreenState extends State<QuizScreen> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(strings.quizTitle(widget.destination.name))),
+      appBar: AppBar(
+        title: Text(
+          widget.title ?? strings.quizTitle(widget.destination!.name),
+        ),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -167,9 +183,10 @@ class _QuizScreenState extends State<QuizScreen> {
 
   List<Widget> _buildResult(BuildContext context, AppLocalizations strings) {
     final theme = Theme.of(context);
-    final best = _practising
+    final destination = widget.destination;
+    final best = _practising || destination == null
         ? null
-        : widget.progress?.bestScore(widget.destination.id);
+        : widget.progress?.bestScore(destination.id);
     final missed = _session.missedQuestions.length;
     return [
       const SizedBox(height: 24),
@@ -239,7 +256,11 @@ class _QuizScreenState extends State<QuizScreen> {
       const SizedBox(height: 10),
       OutlinedButton(
         onPressed: () => Navigator.of(context).pop(),
-        child: Text(strings.quizBackToDestination),
+        child: Text(
+          destination == null
+              ? MaterialLocalizations.of(context).closeButtonLabel
+              : strings.quizBackToDestination,
+        ),
       ),
     ];
   }
