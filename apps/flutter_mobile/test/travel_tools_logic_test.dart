@@ -139,7 +139,7 @@ void main() {
 
   test('badges follow the progress', () {
     const none = BadgeProgress();
-    expect(Badge.values.where(none.has), isEmpty);
+    expect(TravelBadge.values.where(none.has), isEmpty);
     const some = BadgeProgress(
       places: 12,
       visited: 5,
@@ -148,12 +148,12 @@ void main() {
       perfectQuizzes: 1,
       ratings: 2,
     );
-    expect(Badge.values.where(some.has), [
-      Badge.firstVisit,
-      Badge.fiveVisits,
-      Badge.firstNote,
-      Badge.firstQuiz,
-      Badge.perfectQuiz,
+    expect(TravelBadge.values.where(some.has), [
+      TravelBadge.firstVisit,
+      TravelBadge.fiveVisits,
+      TravelBadge.firstNote,
+      TravelBadge.firstQuiz,
+      TravelBadge.perfectQuiz,
     ]);
   });
 

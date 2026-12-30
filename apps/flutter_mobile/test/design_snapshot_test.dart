@@ -9,6 +9,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:flutter_mobile/features/toolbox/presentation/trip_screen.dart';
+import 'package:flutter_mobile/features/toolbox/presentation/toolbox_screen.dart';
+import 'package:flutter_mobile/features/toolbox/presentation/packing_screen.dart';
+import 'package:flutter_mobile/features/toolbox/presentation/compare_screen.dart';
+import 'package:flutter_mobile/features/quiz/presentation/flashcards_screen.dart';
+import 'package:flutter_mobile/features/my_data/my_data.dart';
+import 'package:flutter_mobile/features/history/presentation/sites_timeline_screen.dart';
+import 'package:flutter_mobile/features/discover/presentation/destination_details_screen.dart';
+import 'package:flutter_mobile/core/storage/key_value_store.dart';
 import 'package:flutter_mobile/app/tourguy_app.dart';
 import 'package:flutter_mobile/features/discover/data/local_destination_repository.dart';
 import 'package:flutter_mobile/core/theme/app_theme.dart';
@@ -170,5 +179,34 @@ void main() {
     await tester.tap(find.byKey(const Key('place-guide-ask')));
     await _settle(tester);
     await _shot(tester, 'guide');
+
+    final data = MyData(MemoryKeyValueStore());
+    await data.trip.save(['colosseum-demo', 'pompeii-ruins', 'petra-demo']);
+    await data.rate('petra-demo', 4);
+    for (final (name, page) in <(String, Widget)>[
+      ('toolbox', const ToolboxScreen()),
+      ('timeline', const SitesTimelineScreen()),
+      ('trip', TripScreen(data: data)),
+      ('compare', const CompareScreen()),
+      ('packing', PackingScreen(data: data)),
+      ('flashcards', const FlashcardsScreen()),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(MyDataScope(data: data, child: app(page)));
+      await _settle(tester);
+      await _shot(tester, name);
+    }
+    final petra = destinations.firstWhere((d) => d.id == 'petra-demo');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      MyDataScope(
+        data: data,
+        child: app(DestinationDetailsScreen(destination: petra)),
+      ),
+    );
+    await _settle(tester);
+    await tester.ensureVisible(find.byKey(const Key('nearby-places')));
+    await _settle(tester);
+    await _shot(tester, 'details-end');
   }, skip: !_enabled);
 }

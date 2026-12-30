@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:flutter_mobile/features/toolbox/presentation/trip_screen.dart';
+import 'package:flutter_mobile/features/toolbox/presentation/toolbox_screen.dart';
+import 'package:flutter_mobile/features/toolbox/presentation/packing_screen.dart';
+import 'package:flutter_mobile/features/toolbox/presentation/compare_screen.dart';
+import 'package:flutter_mobile/features/toolbox/presentation/badges_screen.dart';
+import 'package:flutter_mobile/features/toolbox/presentation/backup_screen.dart';
+import 'package:flutter_mobile/features/quiz/presentation/flashcards_screen.dart';
+import 'package:flutter_mobile/features/my_data/my_data.dart';
+import 'package:flutter_mobile/core/storage/key_value_store.dart';
 import 'package:flutter_mobile/core/auth/auth_controller.dart';
 import 'package:flutter_mobile/core/localization/app_locale_controller.dart';
 import 'package:flutter_mobile/core/lock/app_lock_controller.dart';
@@ -92,6 +101,12 @@ Future<void> _scrollThrough(WidgetTester tester) async {
   }
 }
 
+MyData _toolData() {
+  final data = MyData(MemoryKeyValueStore());
+  data.trip.save(['petra-demo', 'acropolis-athens', 'great-wall']);
+  return data;
+}
+
 void main() {
   final caesarea = LocalDestinationRepository.instance.destinations.firstWhere(
     (destination) => destination.name == 'Caesarea',
@@ -102,6 +117,13 @@ void main() {
     'Discover': () =>
         DiscoverScreen(repository: LocalDestinationRepository.instance),
     'Site details': () => DestinationDetailsScreen(destination: caesarea),
+    'Travel tools': () => const ToolboxScreen(),
+    'Compare': () => const CompareScreen(),
+    'Flashcards': () => const FlashcardsScreen(),
+    'Trip': () => TripScreen(data: _toolData()),
+    'Packing': () => PackingScreen(data: _toolData()),
+    'Badges': () => BadgesScreen(data: _toolData()),
+    'Backup': () => BackupScreen(data: _toolData()),
     'Settings': () => const SettingsScreen(),
     'Lock screen': () => const LockScreen(),
   };
