@@ -5,6 +5,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/local_destination_repository.dart';
 import '../domain/destination.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
+import '../../sites_map/presentation/sites_map_screen.dart';
 import 'destination_details_screen.dart';
 import 'widgets/destination_card.dart';
 
@@ -58,6 +59,17 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
   }
 
+  void _openMap() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SitesMapScreen(
+          destinations: widget.repository.destinations,
+          onOpen: _openDetails,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
@@ -66,7 +78,17 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     final destinationCardExtent =
         380.0 + ((textScale - 1).clamp(0.0, 1.5) * 160);
     return Scaffold(
-      appBar: AppBar(title: Text(localizations.discoverTitle)),
+      appBar: AppBar(
+        title: Text(localizations.discoverTitle),
+        actions: [
+          IconButton(
+            key: const Key('open-sites-map'),
+            tooltip: localizations.sitesMapTitle,
+            onPressed: _openMap,
+            icon: const Icon(Icons.map_outlined),
+          ),
+        ],
+      ),
       body: CustomScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [

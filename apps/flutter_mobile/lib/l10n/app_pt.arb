@@ -291,5 +291,8 @@
   "placeGuideIntro": "Pergunte sobre este lugar. As respostas vêm da história guardada no app. Não é IA ao vivo.",
   "placeGuideQuestion": "A sua pergunta",
   "placeGuidePeriods": "Ou escolha um período",
-  "placeGuideNoMatch": "O app não tem informações guardadas sobre isso. Tente outras palavras ou escolha um período."
+  "placeGuideNoMatch": "O app não tem informações guardadas sobre isso. Tente outras palavras ou escolha um período.",
+  "sitesMapTitle": "Mapa de todos os lugares",
+  "sitesMapHint": "Toque num marcador para escolher um lugar. Toque num número para ampliar.",
+  "sitesMapCredit": "Dados do mapa: Natural Earth"
 }

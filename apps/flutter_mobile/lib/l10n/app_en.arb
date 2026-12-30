@@ -674,5 +674,8 @@
   "placeGuideIntro": "Ask about this place. Answers come from the history saved in the app. This is not live AI.",
   "placeGuideQuestion": "Your question",
   "placeGuidePeriods": "Or choose a period",
-  "placeGuideNoMatch": "The app has no saved fact about that. Try other words or choose a period."
+  "placeGuideNoMatch": "The app has no saved fact about that. Try other words or choose a period.",
+  "sitesMapTitle": "Map of all places",
+  "sitesMapHint": "Tap a marker to choose a place. Tap a number to zoom in.",
+  "sitesMapCredit": "Map data: Natural Earth"
 }

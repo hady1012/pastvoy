@@ -68,6 +68,7 @@ flutter:
   assets:
     - assets/m3/synthetic-panorama-v1/
     - assets/m3/synthetic-panorama-v1/assets/
+    - assets/map/
     - assets/time_travel/
     - assets/time_travel/images/
     - assets/time_travel/audio/
