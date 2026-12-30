@@ -1046,8 +1046,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sitesMapTitle => 'خريطة كل الأماكن';
 
   @override
-  String get sitesMapHint =>
-      'انقر على علامة لاختيار مكان. انقر على رقم للتكبير.';
+  String get sitesMapHint => 'انقر على علامة أو اسم لاختيار مكان.';
 
   @override
   String get sitesMapCredit => 'بيانات الخريطة: Natural Earth';
@@ -1228,9 +1227,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String tripTotal(String km) {
     return 'حوالي $km كم في خط مستقيم';
   }
-
-  @override
-  String get tripShorten => 'ترتيب بمسار أقصر';
 
   @override
   String get tripOpenMap => 'افتح المسار في Google Maps';

@@ -1051,7 +1051,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sitesMapHint =>
-      'Tocca un segnaposto per scegliere un luogo. Tocca un numero per ingrandire.';
+      'Tocca un segnaposto o un nome per scegliere un luogo.';
 
   @override
   String get sitesMapCredit => 'Dati della mappa: Natural Earth';
@@ -1228,9 +1228,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String tripTotal(String km) {
     return 'Circa $km km in linea d\'aria';
   }
-
-  @override
-  String get tripShorten => 'Metti in un ordine più breve';
 
   @override
   String get tripOpenMap => 'Apri il percorso in Google Maps';

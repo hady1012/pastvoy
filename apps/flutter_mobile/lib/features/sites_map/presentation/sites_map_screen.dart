@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -31,8 +30,11 @@ class SitesMapScreen extends StatefulWidget {
 
 class _SitesMapScreenState extends State<SitesMapScreen> {
   static const _landAsset = 'assets/map/world_land.json';
-  static const _startZoom = 4.0;
-  static const _placeZoom = 16.0;
+
+  /// Ten pixels per degree: the world is 360 degrees wide and 180 high.
+  static const _map = Size(3600, 1800);
+  static const _startZoom = 1.0;
+  static const _placeZoom = 5.0;
   static const _markerSize = 40.0;
 
   /// Holds the current zoom and position of the map.
@@ -60,9 +62,9 @@ class _SitesMapScreenState extends State<SitesMapScreen> {
   Future<void> _loadLand() async {
     try {
       final data = await rootBundle.load(_landAsset);
-      final json =
-          jsonDecode(utf8.decode(data.buffer.asUint8List()))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        utf8.decode(data.buffer.asUint8List()),
+      ) as Map<String, dynamic>;
       final land = [
         for (final ring in json['rings'] as List<dynamic>)
           [for (final value in ring as List) (value as num).toDouble()],
@@ -86,17 +88,12 @@ class _SitesMapScreenState extends State<SitesMapScreen> {
       ..scaleByDouble(zoom, zoom, 1, 1);
   }
 
-  /// The map is twice as wide as it is high and always fills the screen.
-  Size _mapSize(Size viewport) {
-    final width = math.max(viewport.width, viewport.height * 2);
-    return Size(width, width / 2);
-  }
-
+  /// Selects a place and moves the map to it.
   void _select(Destination destination) {
     final viewport = _viewport;
     final point = DestinationCoordinates.of(destination.id);
     if (viewport != null && point != null) {
-      _moveTo(projectPoint(point, _mapSize(viewport)), _placeZoom, viewport);
+      _moveTo(projectPoint(point, _map), _placeZoom, viewport);
     }
     setState(() => _selected = destination);
   }
@@ -160,19 +157,18 @@ class _SitesMapScreenState extends State<SitesMapScreen> {
   Widget _buildMap(BuildContext context, BoxConstraints constraints) {
     final colors = Theme.of(context).colorScheme;
     final viewport = constraints.biggest;
-    final map = _mapSize(viewport);
     if (_viewport == null) {
       // Start near the Mediterranean, where most of the places are.
-      _moveTo(projectPoint(const GeoPoint(35, 30), map), _startZoom, viewport);
+      _moveTo(projectPoint(const GeoPoint(35, 30), _map), _startZoom, viewport);
     }
     _viewport = viewport;
     return InteractiveViewer(
       transformationController: _transform,
       constrained: false,
-      minScale: 1,
-      maxScale: 40,
+      minScale: 0.5,
+      maxScale: 12,
       child: SizedBox.fromSize(
-        size: map,
+        size: _map,
         // Rebuilds the markers whenever the zoom changes.
         child: ListenableBuilder(
           listenable: _transform,
@@ -186,12 +182,12 @@ class _SitesMapScreenState extends State<SitesMapScreen> {
                 for (final destination in widget.destinations)
                   if (DestinationCoordinates.of(destination.id)
                       case final point?)
-                    _buildMarker(destination, projectPoint(point, map), size),
+                    _buildMarker(destination, projectPoint(point, _map), size),
               ],
             );
           },
           child: CustomPaint(
-            size: map,
+            size: _map,
             painter: _WorldPainter(
               land: _land,
               seaColor: colors.surfaceContainerHighest,

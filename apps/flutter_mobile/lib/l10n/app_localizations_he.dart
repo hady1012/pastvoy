@@ -1029,8 +1029,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get sitesMapTitle => 'מפת כל המקומות';
 
   @override
-  String get sitesMapHint =>
-      'הקישו על סימון כדי לבחור מקום. הקישו על מספר כדי להתקרב.';
+  String get sitesMapHint => 'הקישו על סימון או על שם כדי לבחור מקום.';
 
   @override
   String get sitesMapCredit => 'נתוני מפה: Natural Earth';
@@ -1207,9 +1206,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String tripTotal(String km) {
     return 'כ-$km ק״מ בקו אווירי';
   }
-
-  @override
-  String get tripShorten => 'סידור במסלול קצר יותר';
 
   @override
   String get tripOpenMap => 'פתיחת המסלול ב-Google Maps';

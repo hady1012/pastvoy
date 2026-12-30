@@ -1062,7 +1062,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sitesMapHint =>
-      'Touchez un repère pour choisir un lieu. Touchez un nombre pour zoomer.';
+      'Touchez un repère ou un nom pour choisir un lieu.';
 
   @override
   String get sitesMapCredit => 'Données cartographiques : Natural Earth';
@@ -1241,9 +1241,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String tripTotal(String km) {
     return 'Environ $km km à vol d\'oiseau';
   }
-
-  @override
-  String get tripShorten => 'Mettre dans un ordre plus court';
 
   @override
   String get tripOpenMap => 'Ouvrir l\'itinéraire dans Google Maps';
