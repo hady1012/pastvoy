@@ -9,6 +9,13 @@ class LocalDestinationRepository {
 
   List<Destination> get destinations => _destinations;
 
+  Destination? byId(String id) {
+    for (final destination in _destinations) {
+      if (destination.id == id) return destination;
+    }
+    return null;
+  }
+
   List<Destination> get featured =>
       _destinations.where((destination) => destination.featured).toList();
 

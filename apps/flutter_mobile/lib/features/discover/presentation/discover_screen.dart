@@ -4,10 +4,13 @@ import '../../../core/lock/app_lock_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/local_destination_repository.dart';
 import '../domain/destination.dart';
+import '../../history/domain/place_facts.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
 import '../../sites_map/presentation/sites_map_screen.dart';
 import 'destination_details_screen.dart';
 import 'widgets/destination_card.dart';
+
+enum _Sort { suggested, name, country, oldest }
 
 class DiscoverScreen extends StatefulWidget {
   const DiscoverScreen({
@@ -27,12 +30,32 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   final _searchController = TextEditingController();
   DestinationCategory? _category;
   String? _country;
+  _Sort _sort = _Sort.suggested;
 
-  List<Destination> get _results => widget.repository.search(
-    query: _searchController.text,
-    category: _category,
-    country: _country,
-  );
+  List<Destination> get _results {
+    final results = widget.repository.search(
+      query: _searchController.text,
+      category: _category,
+      country: _country,
+    );
+    int byName(Destination a, Destination b) => a.name.compareTo(b.name);
+    switch (_sort) {
+      case _Sort.suggested:
+        break;
+      case _Sort.name:
+        results.sort(byName);
+      case _Sort.country:
+        results.sort((a, b) {
+          final byCountry = a.country.compareTo(b.country);
+          return byCountry != 0 ? byCountry : byName(a, b);
+        });
+      case _Sort.oldest:
+        // Places without a known year go last.
+        int year(Destination place) => oldestYear(place.id) ?? 9999;
+        results.sort((a, b) => year(a).compareTo(year(b)));
+    }
+    return results;
+  }
 
   @override
   void dispose() {
@@ -182,6 +205,29 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       ),
                     ],
                     onChanged: (value) => setState(() => _country = value),
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<_Sort>(
+                    key: const Key('sort-places'),
+                    initialValue: _sort,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      labelText: localizations.sortLabel,
+                      prefixIcon: const Icon(Icons.sort_rounded),
+                    ),
+                    items: [
+                      for (final sort in _Sort.values)
+                        DropdownMenuItem(
+                          value: sort,
+                          child: Text(switch (sort) {
+                            _Sort.suggested => localizations.sortSuggested,
+                            _Sort.name => localizations.sortName,
+                            _Sort.country => localizations.sortCountry,
+                            _Sort.oldest => localizations.sortOldest,
+                          }),
+                        ),
+                    ],
+                    onChanged: (value) => setState(() => _sort = value!),
                   ),
                   const SizedBox(height: 18),
                   Text(

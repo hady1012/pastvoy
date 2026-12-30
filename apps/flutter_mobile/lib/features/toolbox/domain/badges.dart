@@ -1,5 +1,5 @@
 /// Achievements worked out from the user's saved data.
-enum Badge {
+enum TravelBadge {
   firstVisit,
   fiveVisits,
   allVisits,
@@ -30,14 +30,14 @@ class BadgeProgress {
   final int perfectQuizzes;
   final int ratings;
 
-  bool has(Badge badge) => switch (badge) {
-    Badge.firstVisit => visited >= 1,
-    Badge.fiveVisits => visited >= 5,
-    Badge.allVisits => places > 0 && visited >= places,
-    Badge.firstNote => notes >= 1,
-    Badge.firstQuiz => quizzesFinished >= 1,
-    Badge.perfectQuiz => perfectQuizzes >= 1,
-    Badge.allQuizzes => places > 0 && perfectQuizzes >= places,
-    Badge.threeRatings => ratings >= 3,
+  bool has(TravelBadge badge) => switch (badge) {
+    TravelBadge.firstVisit => visited >= 1,
+    TravelBadge.fiveVisits => visited >= 5,
+    TravelBadge.allVisits => places > 0 && visited >= places,
+    TravelBadge.firstNote => notes >= 1,
+    TravelBadge.firstQuiz => quizzesFinished >= 1,
+    TravelBadge.perfectQuiz => perfectQuizzes >= 1,
+    TravelBadge.allQuizzes => places > 0 && perfectQuizzes >= places,
+    TravelBadge.threeRatings => ratings >= 3,
   };
 }

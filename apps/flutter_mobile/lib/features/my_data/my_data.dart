@@ -68,9 +68,8 @@ class MyData {
         decode: (json) => (json! as Map<String, dynamic>).map(
           (id, date) => MapEntry(id, DateTime.parse(date as String)),
         ),
-        encode: (value) => value.map(
-          (id, date) => MapEntry(id, date.toIso8601String()),
-        ),
+        encode: (value) =>
+            value.map((id, date) => MapEntry(id, date.toIso8601String())),
       ),
       ratings = JsonValue(
         _store,
@@ -132,7 +131,8 @@ class MyData {
     packing,
   ];
 
-  Future<void> load() => Future.wait([for (final value in _values) value.load()]);
+  Future<void> load() =>
+      Future.wait([for (final value in _values) value.load()]);
 
   void dispose() {
     for (final value in _values) {

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../core/media/network_media.dart';
+import '../../../core/media/share_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
+import '../../my_data/my_data.dart';
 import '../../place_guide/presentation/place_guide_screen.dart';
 import '../../quiz/data/local_quiz_repository.dart';
 import '../../quiz/presentation/quiz_progress_controller.dart';
@@ -18,6 +19,8 @@ import '../data/destination_coordinates.dart';
 import '../domain/destination.dart';
 import 'saved_destinations_controller.dart';
 import 'widgets/destination_artwork.dart';
+import 'widgets/my_visit_card.dart';
+import 'widgets/nearby_places.dart';
 
 class DestinationDetailsScreen extends StatelessWidget {
   const DestinationDetailsScreen({
@@ -49,13 +52,7 @@ class DestinationDetailsScreen extends StatelessWidget {
       ),
       point?.mapUri.toString() ?? '',
     );
-    final shared = await ExternalLinkLauncher.share(text.trim());
-    if (!shared && context.mounted) {
-      await Clipboard.setData(ClipboardData(text: text.trim()));
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(localizations.shareCopied)));
-    }
+    await shareText(context, text.trim());
   }
 
   void _startPreview(BuildContext context) {
@@ -89,6 +86,7 @@ class DestinationDetailsScreen extends StatelessWidget {
     final bestScore = quizProgress?.bestScore(destination.id);
     final visitNotes = VisitNotesScope.maybeOf(context);
     final visited = VisitedPlacesScope.maybeOf(context);
+    final myData = MyDataScope.maybeOf(context);
     final isSaved = saved?.contains(destination.id) ?? false;
     return RecordRecentVisit(
       destinationId: destination.id,
@@ -282,6 +280,13 @@ class DestinationDetailsScreen extends StatelessWidget {
                             controller: visited,
                           ),
                         ],
+                        if (myData != null)
+                          MyVisitCard(
+                            destinationId: destination.id,
+                            data: myData,
+                            visited:
+                                visited?.isVisited(destination.id) ?? false,
+                          ),
                         if (visitNotes != null) ...[
                           const SizedBox(height: 26),
                           VisitNoteCard(
@@ -289,6 +294,8 @@ class DestinationDetailsScreen extends StatelessWidget {
                             controller: visitNotes,
                           ),
                         ],
+                        const SizedBox(height: 26),
+                        NearbyPlaces(destinationId: destination.id),
                       ],
                     ),
                   ),
@@ -318,10 +325,13 @@ class _VisitedButton extends StatelessWidget {
       child: OutlinedButton.icon(
         key: const Key('toggle-visited'),
         onPressed: () async {
+          final myData = MyDataScope.maybeOf(context);
           final ok = await controller.setVisited(
             destinationId,
             visited: !visited,
           );
+          // A place that is no longer visited has no visit date either.
+          if (ok && visited) await myData?.setVisitDate(destinationId, null);
           if (!ok && context.mounted) {
             ScaffoldMessenger.of(
               context,

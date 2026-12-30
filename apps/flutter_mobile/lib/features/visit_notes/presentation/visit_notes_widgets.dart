@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/media/share_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../discover/data/local_destination_repository.dart';
 import '../../discover/domain/destination.dart';
@@ -202,7 +203,29 @@ class _VisitNotesScreenState extends State<VisitNotesScreen> {
     final validatedPack = widget.validatedPack;
     final catalog = {for (final item in repository.destinations) item.id: item};
     return Scaffold(
-      appBar: AppBar(title: Text(strings.visitNotesTitle)),
+      appBar: AppBar(
+        title: Text(strings.visitNotesTitle),
+        actions: [
+          ListenableBuilder(
+            listenable: controller,
+            builder: (context, _) => IconButton(
+              key: const Key('export-visit-notes'),
+              tooltip: strings.notesExport,
+              onPressed: controller.count == 0
+                  ? null
+                  : () => shareText(
+                      context,
+                      [
+                        for (final id in controller.destinationIds)
+                          if (catalog[id] case final place?)
+                            '${place.name}\n${controller.noteFor(id)}',
+                      ].join('\n\n'),
+                    ),
+              icon: const Icon(Icons.ios_share_rounded),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
