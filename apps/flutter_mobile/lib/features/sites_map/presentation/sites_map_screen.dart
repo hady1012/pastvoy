@@ -130,8 +130,11 @@ class _SitesMapScreenState extends State<SitesMapScreen> {
                             size: map,
                             painter: _WorldPainter(
                               land: _land,
-                              seaColor: colors.surfaceContainerHighest,
-                              landColor: colors.primaryContainer,
+                              seaColor: Color.alphaBlend(
+                                colors.primary.withValues(alpha: 0.16),
+                                colors.surface,
+                              ),
+                              landColor: colors.surface,
                               lineColor: colors.outline,
                               transform: _transform,
                             ),
@@ -280,7 +283,10 @@ class _WorldPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = seaColor);
+    canvas
+      // Land that crosses the date line continues past the map's edge.
+      ..clipRect(Offset.zero & size)
+      ..drawRect(Offset.zero & size, Paint()..color = seaColor);
     final path = Path()..fillType = PathFillType.evenOdd;
     for (final ring in land) {
       path.addPolygon([

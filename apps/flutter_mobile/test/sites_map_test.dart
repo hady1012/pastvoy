@@ -58,6 +58,16 @@ void main() {
     for (final ring in rings.cast<List<dynamic>>()) {
       expect(ring.length.isEven, isTrue);
       expect(ring.length, greaterThanOrEqualTo(6));
+      // A jump across the date line would draw a line over the whole map.
+      final outline = ring.cast<num>();
+      for (var i = 2; i < outline.length; i += 2) {
+        final onPole = outline[i + 1] <= -89.9;
+        expect(
+          onPole || (outline[i] - outline[i - 2]).abs() < 180,
+          isTrue,
+          reason: 'jump at ${outline[i]}, ${outline[i + 1]}',
+        );
+      }
     }
   });
 
