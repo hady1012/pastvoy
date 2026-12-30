@@ -1891,6 +1891,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Practice round: does not change your best score'**
   String get quizPracticeRound;
+
+  /// No description provided for @toolboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel tools'**
+  String get toolboxTitle;
+
+  /// No description provided for @toolboxLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get toolboxLearn;
+
+  /// No description provided for @toolboxPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get toolboxPlan;
+
+  /// No description provided for @toolboxMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My progress'**
+  String get toolboxMine;
+
+  /// No description provided for @dailyFactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History fact of the day'**
+  String get dailyFactTitle;
+
+  /// No description provided for @historySearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search all history'**
+  String get historySearchTitle;
+
+  /// No description provided for @historySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A word, name or year'**
+  String get historySearchHint;
+
+  /// No description provided for @historySearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No facts match your search.'**
+  String get historySearchEmpty;
+
+  /// No description provided for @sortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort places'**
+  String get sortLabel;
+
+  /// No description provided for @sortSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get sortSuggested;
+
+  /// No description provided for @sortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sortName;
+
+  /// No description provided for @sortCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get sortCountry;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get sortOldest;
+
+  /// No description provided for @nearbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest places'**
+  String get nearbyTitle;
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String distanceKm(String km);
+
+  /// No description provided for @compareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two places'**
+  String get compareTitle;
+
+  /// No description provided for @compareFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First place'**
+  String get compareFirst;
+
+  /// No description provided for @compareSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Second place'**
+  String get compareSecond;
+
+  /// No description provided for @comparePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get comparePeriod;
+
+  /// No description provided for @compareDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance between them'**
+  String get compareDistance;
+
+  /// No description provided for @sitesTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline of all places'**
+  String get sitesTimelineTitle;
+
+  /// No description provided for @flashcardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashcards'**
+  String get flashcardsTitle;
+
+  /// No description provided for @flashcardsShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show answer'**
+  String get flashcardsShow;
+
+  /// No description provided for @flashcardsKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'I knew it'**
+  String get flashcardsKnow;
+
+  /// No description provided for @flashcardsAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show it again later'**
+  String get flashcardsAgain;
+
+  /// No description provided for @flashcardsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 card left} other{{count} cards left}}'**
+  String flashcardsLeft(int count);
+
+  /// No description provided for @flashcardsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You know all the cards!'**
+  String get flashcardsDone;
+
+  /// No description provided for @mixedQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed quiz: 10 questions'**
+  String get mixedQuizTitle;
+
+  /// No description provided for @quizHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz history'**
+  String get quizHistoryTitle;
+
+  /// No description provided for @quizHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a quiz to see it here.'**
+  String get quizHistoryEmpty;
+
+  /// No description provided for @quizHistoryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear quiz history'**
+  String get quizHistoryClear;
+
+  /// No description provided for @visitDateAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the date of your visit'**
+  String get visitDateAdd;
+
+  /// No description provided for @visitDateOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited on {date}'**
+  String visitDateOn(String date);
+
+  /// No description provided for @ratingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My rating'**
+  String get ratingTitle;
+
+  /// No description provided for @ratingStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} out of 5 stars'**
+  String ratingStars(int count);
+
+  /// No description provided for @badgesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get badgesTitle;
+
+  /// No description provided for @badgesProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} earned'**
+  String badgesProgress(int earned, int total);
+
+  /// No description provided for @badgeFirstVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit your first place'**
+  String get badgeFirstVisit;
+
+  /// No description provided for @badgeFiveVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit 5 places'**
+  String get badgeFiveVisits;
+
+  /// No description provided for @badgeAllVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit every place'**
+  String get badgeAllVisits;
+
+  /// No description provided for @badgeFirstNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your first note'**
+  String get badgeFirstNote;
+
+  /// No description provided for @badgeFirstQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first quiz'**
+  String get badgeFirstQuiz;
+
+  /// No description provided for @badgePerfectQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a whole quiz correctly'**
+  String get badgePerfectQuiz;
+
+  /// No description provided for @badgeAllQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a full score in every quiz'**
+  String get badgeAllQuizzes;
+
+  /// No description provided for @badgeThreeRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate 3 places'**
+  String get badgeThreeRatings;
+
+  /// No description provided for @tripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip planner'**
+  String get tripTitle;
+
+  /// No description provided for @tripEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add places to plan a trip.'**
+  String get tripEmpty;
+
+  /// No description provided for @tripAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get tripAdd;
+
+  /// No description provided for @tripTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'About {km} km in a straight line'**
+  String tripTotal(String km);
+
+  /// No description provided for @tripShorten.
+  ///
+  /// In en, this message translates to:
+  /// **'Put in a shorter order'**
+  String get tripShorten;
+
+  /// No description provided for @tripOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open route in Google Maps'**
+  String get tripOpenMap;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get moveDown;
+
+  /// No description provided for @removeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeItem;
+
+  /// No description provided for @packingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing list'**
+  String get packingTitle;
+
+  /// No description provided for @packingAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get packingAdd;
+
+  /// No description provided for @packingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} packed'**
+  String packingProgress(int done, int total);
+
+  /// No description provided for @packingReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncheck everything'**
+  String get packingReset;
+
+  /// No description provided for @packPassport.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport or ID'**
+  String get packPassport;
+
+  /// No description provided for @packWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water bottle'**
+  String get packWater;
+
+  /// No description provided for @packHat.
+  ///
+  /// In en, this message translates to:
+  /// **'Hat'**
+  String get packHat;
+
+  /// No description provided for @packShoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking shoes'**
+  String get packShoes;
+
+  /// No description provided for @packSunscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunscreen'**
+  String get packSunscreen;
+
+  /// No description provided for @packCharger.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone charger'**
+  String get packCharger;
+
+  /// No description provided for @packMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal medicine'**
+  String get packMedicine;
+
+  /// No description provided for @packTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets and bookings'**
+  String get packTickets;
+
+  /// No description provided for @notesExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my notes'**
+  String get notesExport;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up my data'**
+  String get backupTitle;
+
+  /// No description provided for @backupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notes, visits, scores and trip stay only on this phone. Copy the backup text and keep it somewhere safe, or paste it on a new phone.'**
+  String get backupBody;
+
+  /// No description provided for @backupCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy backup'**
+  String get backupCopy;
+
+  /// No description provided for @backupCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup copied. It includes your notes, so share it with care.'**
+  String get backupCopied;
+
+  /// No description provided for @backupPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a backup here'**
+  String get backupPaste;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestore;
+
+  /// No description provided for @backupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This replaces the notes, visits, scores and trip that are on this phone now. This cannot be undone.'**
+  String get backupConfirm;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a valid PastVoy backup. Nothing was changed.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data was restored.'**
+  String get backupRestored;
 }
 
 class _AppLocalizationsDelegate

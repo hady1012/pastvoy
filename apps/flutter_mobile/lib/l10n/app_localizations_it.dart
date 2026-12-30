@@ -1063,4 +1063,256 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quizPracticeRound => 'Allenamento: non cambia il tuo record';
+
+  @override
+  String get toolboxTitle => 'Strumenti di viaggio';
+
+  @override
+  String get toolboxLearn => 'Impara';
+
+  @override
+  String get toolboxPlan => 'Pianifica';
+
+  @override
+  String get toolboxMine => 'I miei progressi';
+
+  @override
+  String get dailyFactTitle => 'Il fatto storico del giorno';
+
+  @override
+  String get historySearchTitle => 'Cerca in tutta la storia';
+
+  @override
+  String get historySearchHint => 'Una parola, un nome o un anno';
+
+  @override
+  String get historySearchEmpty => 'Nessun fatto corrisponde alla ricerca.';
+
+  @override
+  String get sortLabel => 'Ordina i luoghi';
+
+  @override
+  String get sortSuggested => 'Consigliati';
+
+  @override
+  String get sortName => 'Nome';
+
+  @override
+  String get sortCountry => 'Paese';
+
+  @override
+  String get sortOldest => 'Dal più antico';
+
+  @override
+  String get nearbyTitle => 'Luoghi più vicini';
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get compareTitle => 'Confronta due luoghi';
+
+  @override
+  String get compareFirst => 'Primo luogo';
+
+  @override
+  String get compareSecond => 'Secondo luogo';
+
+  @override
+  String get comparePeriod => 'Periodo';
+
+  @override
+  String get compareDistance => 'Distanza tra loro';
+
+  @override
+  String get sitesTimelineTitle => 'Cronologia di tutti i luoghi';
+
+  @override
+  String get flashcardsTitle => 'Schede di studio';
+
+  @override
+  String get flashcardsShow => 'Mostra la risposta';
+
+  @override
+  String get flashcardsKnow => 'Lo sapevo';
+
+  @override
+  String get flashcardsAgain => 'Mostrala di nuovo dopo';
+
+  @override
+  String flashcardsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede rimaste',
+      one: '1 scheda rimasta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flashcardsDone => 'Conosci tutte le schede!';
+
+  @override
+  String get mixedQuizTitle => 'Quiz misto: 10 domande';
+
+  @override
+  String get quizHistoryTitle => 'Cronologia dei quiz';
+
+  @override
+  String get quizHistoryEmpty => 'Finisci un quiz per vederlo qui.';
+
+  @override
+  String get quizHistoryClear => 'Cancella cronologia dei quiz';
+
+  @override
+  String get visitDateAdd => 'Aggiungi la data della visita';
+
+  @override
+  String visitDateOn(String date) {
+    return 'Visitato il $date';
+  }
+
+  @override
+  String get ratingTitle => 'Il mio voto';
+
+  @override
+  String ratingStars(int count) {
+    return '$count stelle su 5';
+  }
+
+  @override
+  String get badgesTitle => 'Distintivi';
+
+  @override
+  String badgesProgress(int earned, int total) {
+    return '$earned ottenuti su $total';
+  }
+
+  @override
+  String get badgeFirstVisit => 'Visita il tuo primo luogo';
+
+  @override
+  String get badgeFiveVisits => 'Visita 5 luoghi';
+
+  @override
+  String get badgeAllVisits => 'Visita tutti i luoghi';
+
+  @override
+  String get badgeFirstNote => 'Scrivi la tua prima nota';
+
+  @override
+  String get badgeFirstQuiz => 'Finisci il tuo primo quiz';
+
+  @override
+  String get badgePerfectQuiz => 'Rispondi bene a un quiz intero';
+
+  @override
+  String get badgeAllQuizzes => 'Ottieni il massimo in ogni quiz';
+
+  @override
+  String get badgeThreeRatings => 'Vota 3 luoghi';
+
+  @override
+  String get tripTitle => 'Pianifica il viaggio';
+
+  @override
+  String get tripEmpty => 'Aggiungi luoghi per pianificare un viaggio.';
+
+  @override
+  String get tripAdd => 'Aggiungi un luogo';
+
+  @override
+  String tripTotal(String km) {
+    return 'Circa $km km in linea d\'aria';
+  }
+
+  @override
+  String get tripShorten => 'Metti in un ordine più breve';
+
+  @override
+  String get tripOpenMap => 'Apri il percorso in Google Maps';
+
+  @override
+  String get moveUp => 'Sposta su';
+
+  @override
+  String get moveDown => 'Sposta giù';
+
+  @override
+  String get removeItem => 'Rimuovi';
+
+  @override
+  String get packingTitle => 'Lista dei bagagli';
+
+  @override
+  String get packingAdd => 'Aggiungi un oggetto';
+
+  @override
+  String packingProgress(int done, int total) {
+    return '$done su $total in valigia';
+  }
+
+  @override
+  String get packingReset => 'Deseleziona tutto';
+
+  @override
+  String get packPassport => 'Passaporto o documento';
+
+  @override
+  String get packWater => 'Borraccia d\'acqua';
+
+  @override
+  String get packHat => 'Cappello';
+
+  @override
+  String get packShoes => 'Scarpe comode';
+
+  @override
+  String get packSunscreen => 'Crema solare';
+
+  @override
+  String get packCharger => 'Caricabatterie';
+
+  @override
+  String get packMedicine => 'Medicine personali';
+
+  @override
+  String get packTickets => 'Biglietti e prenotazioni';
+
+  @override
+  String get notesExport => 'Condividi le mie note';
+
+  @override
+  String get backupTitle => 'Backup dei miei dati';
+
+  @override
+  String get backupBody =>
+      'Le tue note, visite, punteggi e viaggio sono solo su questo telefono. Copia il testo del backup e conservalo al sicuro, oppure incollalo su un nuovo telefono.';
+
+  @override
+  String get backupCopy => 'Copia il backup';
+
+  @override
+  String get backupCopied =>
+      'Backup copiato. Contiene le tue note: condividilo con attenzione.';
+
+  @override
+  String get backupPaste => 'Incolla qui un backup';
+
+  @override
+  String get backupRestore => 'Ripristina';
+
+  @override
+  String get backupConfirm =>
+      'Questo sostituisce note, visite, punteggi e viaggio presenti ora su questo telefono. Non si può annullare.';
+
+  @override
+  String get backupInvalid =>
+      'Questo non è un backup PastVoy valido. Non è cambiato nulla.';
+
+  @override
+  String get backupRestored => 'I tuoi dati sono stati ripristinati.';
 }

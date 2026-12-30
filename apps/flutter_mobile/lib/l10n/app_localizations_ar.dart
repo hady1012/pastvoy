@@ -1059,4 +1059,259 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quizPracticeRound => 'جولة تدريب: لا تغيّر أفضل نتيجة لك';
+
+  @override
+  String get toolboxTitle => 'أدوات السفر';
+
+  @override
+  String get toolboxLearn => 'تعلّم';
+
+  @override
+  String get toolboxPlan => 'خطّط';
+
+  @override
+  String get toolboxMine => 'تقدّمي';
+
+  @override
+  String get dailyFactTitle => 'معلومة اليوم التاريخية';
+
+  @override
+  String get historySearchTitle => 'البحث في كل التاريخ';
+
+  @override
+  String get historySearchHint => 'كلمة أو اسم أو سنة';
+
+  @override
+  String get historySearchEmpty => 'لا توجد معلومات تطابق بحثك.';
+
+  @override
+  String get sortLabel => 'ترتيب الأماكن';
+
+  @override
+  String get sortSuggested => 'مقترح';
+
+  @override
+  String get sortName => 'الاسم';
+
+  @override
+  String get sortCountry => 'البلد';
+
+  @override
+  String get sortOldest => 'الأقدم أولًا';
+
+  @override
+  String get nearbyTitle => 'أقرب الأماكن';
+
+  @override
+  String distanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get compareTitle => 'قارن بين مكانين';
+
+  @override
+  String get compareFirst => 'المكان الأول';
+
+  @override
+  String get compareSecond => 'المكان الثاني';
+
+  @override
+  String get comparePeriod => 'الفترة';
+
+  @override
+  String get compareDistance => 'المسافة بينهما';
+
+  @override
+  String get sitesTimelineTitle => 'الخط الزمني لكل الأماكن';
+
+  @override
+  String get flashcardsTitle => 'بطاقات تعليمية';
+
+  @override
+  String get flashcardsShow => 'أظهر الإجابة';
+
+  @override
+  String get flashcardsKnow => 'كنت أعرفها';
+
+  @override
+  String get flashcardsAgain => 'أظهرها لاحقًا';
+
+  @override
+  String flashcardsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقيت $count بطاقة',
+      many: 'بقيت $count بطاقة',
+      few: 'بقيت $count بطاقات',
+      two: 'بقيت بطاقتان',
+      one: 'بقيت بطاقة واحدة',
+      zero: 'لم تبقَ بطاقات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flashcardsDone => 'أنت تعرف كل البطاقات!';
+
+  @override
+  String get mixedQuizTitle => 'اختبار متنوع: 10 أسئلة';
+
+  @override
+  String get quizHistoryTitle => 'سجل الاختبارات';
+
+  @override
+  String get quizHistoryEmpty => 'أكمل اختبارًا لتراه هنا.';
+
+  @override
+  String get quizHistoryClear => 'مسح سجل الاختبارات';
+
+  @override
+  String get visitDateAdd => 'أضف تاريخ زيارتك';
+
+  @override
+  String visitDateOn(String date) {
+    return 'زيارة بتاريخ $date';
+  }
+
+  @override
+  String get ratingTitle => 'تقييمي';
+
+  @override
+  String ratingStars(int count) {
+    return '$count من 5 نجوم';
+  }
+
+  @override
+  String get badgesTitle => 'الشارات';
+
+  @override
+  String badgesProgress(int earned, int total) {
+    return 'حصلت على $earned من $total';
+  }
+
+  @override
+  String get badgeFirstVisit => 'زر أول مكان';
+
+  @override
+  String get badgeFiveVisits => 'زر 5 أماكن';
+
+  @override
+  String get badgeAllVisits => 'زر كل الأماكن';
+
+  @override
+  String get badgeFirstNote => 'اكتب أول ملاحظة';
+
+  @override
+  String get badgeFirstQuiz => 'أكمل أول اختبار';
+
+  @override
+  String get badgePerfectQuiz => 'أجب عن اختبار كامل بشكل صحيح';
+
+  @override
+  String get badgeAllQuizzes => 'احصل على العلامة الكاملة في كل اختبار';
+
+  @override
+  String get badgeThreeRatings => 'قيّم 3 أماكن';
+
+  @override
+  String get tripTitle => 'مخطط الرحلة';
+
+  @override
+  String get tripEmpty => 'أضف أماكن لتخطيط رحلة.';
+
+  @override
+  String get tripAdd => 'أضف مكانًا';
+
+  @override
+  String tripTotal(String km) {
+    return 'حوالي $km كم في خط مستقيم';
+  }
+
+  @override
+  String get tripShorten => 'ترتيب بمسار أقصر';
+
+  @override
+  String get tripOpenMap => 'افتح المسار في Google Maps';
+
+  @override
+  String get moveUp => 'تحريك لأعلى';
+
+  @override
+  String get moveDown => 'تحريك لأسفل';
+
+  @override
+  String get removeItem => 'إزالة';
+
+  @override
+  String get packingTitle => 'قائمة الأمتعة';
+
+  @override
+  String get packingAdd => 'أضف غرضًا';
+
+  @override
+  String packingProgress(int done, int total) {
+    return 'تم حزم $done من $total';
+  }
+
+  @override
+  String get packingReset => 'إلغاء كل العلامات';
+
+  @override
+  String get packPassport => 'جواز السفر أو الهوية';
+
+  @override
+  String get packWater => 'زجاجة ماء';
+
+  @override
+  String get packHat => 'قبعة';
+
+  @override
+  String get packShoes => 'حذاء للمشي';
+
+  @override
+  String get packSunscreen => 'واقي الشمس';
+
+  @override
+  String get packCharger => 'شاحن الهاتف';
+
+  @override
+  String get packMedicine => 'الأدوية الشخصية';
+
+  @override
+  String get packTickets => 'التذاكر والحجوزات';
+
+  @override
+  String get notesExport => 'مشاركة ملاحظاتي';
+
+  @override
+  String get backupTitle => 'نسخ بياناتي احتياطيًا';
+
+  @override
+  String get backupBody =>
+      'ملاحظاتك وزياراتك ونتائجك ورحلتك محفوظة على هذا الهاتف فقط. انسخ نص النسخة الاحتياطية واحفظه في مكان آمن، أو الصقه على هاتف جديد.';
+
+  @override
+  String get backupCopy => 'نسخ النص الاحتياطي';
+
+  @override
+  String get backupCopied => 'تم النسخ. يتضمن ملاحظاتك، فشاركه بحذر.';
+
+  @override
+  String get backupPaste => 'الصق نسخة احتياطية هنا';
+
+  @override
+  String get backupRestore => 'استعادة';
+
+  @override
+  String get backupConfirm =>
+      'سيستبدل هذا الملاحظات والزيارات والنتائج والرحلة الموجودة على هذا الهاتف الآن. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get backupInvalid =>
+      'هذه ليست نسخة احتياطية صالحة من PastVoy. لم يتغير شيء.';
+
+  @override
+  String get backupRestored => 'تمت استعادة بياناتك.';
 }

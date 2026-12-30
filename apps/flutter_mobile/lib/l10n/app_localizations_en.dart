@@ -1060,4 +1060,256 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quizPracticeRound =>
       'Practice round: does not change your best score';
+
+  @override
+  String get toolboxTitle => 'Travel tools';
+
+  @override
+  String get toolboxLearn => 'Learn';
+
+  @override
+  String get toolboxPlan => 'Plan';
+
+  @override
+  String get toolboxMine => 'My progress';
+
+  @override
+  String get dailyFactTitle => 'History fact of the day';
+
+  @override
+  String get historySearchTitle => 'Search all history';
+
+  @override
+  String get historySearchHint => 'A word, name or year';
+
+  @override
+  String get historySearchEmpty => 'No facts match your search.';
+
+  @override
+  String get sortLabel => 'Sort places';
+
+  @override
+  String get sortSuggested => 'Suggested';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String get sortCountry => 'Country';
+
+  @override
+  String get sortOldest => 'Oldest first';
+
+  @override
+  String get nearbyTitle => 'Nearest places';
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get compareTitle => 'Compare two places';
+
+  @override
+  String get compareFirst => 'First place';
+
+  @override
+  String get compareSecond => 'Second place';
+
+  @override
+  String get comparePeriod => 'Period';
+
+  @override
+  String get compareDistance => 'Distance between them';
+
+  @override
+  String get sitesTimelineTitle => 'Timeline of all places';
+
+  @override
+  String get flashcardsTitle => 'Flashcards';
+
+  @override
+  String get flashcardsShow => 'Show answer';
+
+  @override
+  String get flashcardsKnow => 'I knew it';
+
+  @override
+  String get flashcardsAgain => 'Show it again later';
+
+  @override
+  String flashcardsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards left',
+      one: '1 card left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flashcardsDone => 'You know all the cards!';
+
+  @override
+  String get mixedQuizTitle => 'Mixed quiz: 10 questions';
+
+  @override
+  String get quizHistoryTitle => 'Quiz history';
+
+  @override
+  String get quizHistoryEmpty => 'Finish a quiz to see it here.';
+
+  @override
+  String get quizHistoryClear => 'Clear quiz history';
+
+  @override
+  String get visitDateAdd => 'Add the date of your visit';
+
+  @override
+  String visitDateOn(String date) {
+    return 'Visited on $date';
+  }
+
+  @override
+  String get ratingTitle => 'My rating';
+
+  @override
+  String ratingStars(int count) {
+    return '$count out of 5 stars';
+  }
+
+  @override
+  String get badgesTitle => 'Badges';
+
+  @override
+  String badgesProgress(int earned, int total) {
+    return '$earned of $total earned';
+  }
+
+  @override
+  String get badgeFirstVisit => 'Visit your first place';
+
+  @override
+  String get badgeFiveVisits => 'Visit 5 places';
+
+  @override
+  String get badgeAllVisits => 'Visit every place';
+
+  @override
+  String get badgeFirstNote => 'Write your first note';
+
+  @override
+  String get badgeFirstQuiz => 'Finish your first quiz';
+
+  @override
+  String get badgePerfectQuiz => 'Answer a whole quiz correctly';
+
+  @override
+  String get badgeAllQuizzes => 'Get a full score in every quiz';
+
+  @override
+  String get badgeThreeRatings => 'Rate 3 places';
+
+  @override
+  String get tripTitle => 'Trip planner';
+
+  @override
+  String get tripEmpty => 'Add places to plan a trip.';
+
+  @override
+  String get tripAdd => 'Add a place';
+
+  @override
+  String tripTotal(String km) {
+    return 'About $km km in a straight line';
+  }
+
+  @override
+  String get tripShorten => 'Put in a shorter order';
+
+  @override
+  String get tripOpenMap => 'Open route in Google Maps';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String get removeItem => 'Remove';
+
+  @override
+  String get packingTitle => 'Packing list';
+
+  @override
+  String get packingAdd => 'Add an item';
+
+  @override
+  String packingProgress(int done, int total) {
+    return '$done of $total packed';
+  }
+
+  @override
+  String get packingReset => 'Uncheck everything';
+
+  @override
+  String get packPassport => 'Passport or ID';
+
+  @override
+  String get packWater => 'Water bottle';
+
+  @override
+  String get packHat => 'Hat';
+
+  @override
+  String get packShoes => 'Walking shoes';
+
+  @override
+  String get packSunscreen => 'Sunscreen';
+
+  @override
+  String get packCharger => 'Phone charger';
+
+  @override
+  String get packMedicine => 'Personal medicine';
+
+  @override
+  String get packTickets => 'Tickets and bookings';
+
+  @override
+  String get notesExport => 'Share my notes';
+
+  @override
+  String get backupTitle => 'Back up my data';
+
+  @override
+  String get backupBody =>
+      'Your notes, visits, scores and trip stay only on this phone. Copy the backup text and keep it somewhere safe, or paste it on a new phone.';
+
+  @override
+  String get backupCopy => 'Copy backup';
+
+  @override
+  String get backupCopied =>
+      'Backup copied. It includes your notes, so share it with care.';
+
+  @override
+  String get backupPaste => 'Paste a backup here';
+
+  @override
+  String get backupRestore => 'Restore';
+
+  @override
+  String get backupConfirm =>
+      'This replaces the notes, visits, scores and trip that are on this phone now. This cannot be undone.';
+
+  @override
+  String get backupInvalid =>
+      'This is not a valid PastVoy backup. Nothing was changed.';
+
+  @override
+  String get backupRestored => 'Your data was restored.';
 }

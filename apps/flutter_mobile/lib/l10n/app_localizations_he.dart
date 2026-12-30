@@ -1042,4 +1042,255 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get quizPracticeRound => 'סבב תרגול: לא משנה את השיא שלכם';
+
+  @override
+  String get toolboxTitle => 'כלי טיול';
+
+  @override
+  String get toolboxLearn => 'ללמוד';
+
+  @override
+  String get toolboxPlan => 'לתכנן';
+
+  @override
+  String get toolboxMine => 'ההתקדמות שלי';
+
+  @override
+  String get dailyFactTitle => 'העובדה ההיסטורית היומית';
+
+  @override
+  String get historySearchTitle => 'חיפוש בכל ההיסטוריה';
+
+  @override
+  String get historySearchHint => 'מילה, שם או שנה';
+
+  @override
+  String get historySearchEmpty => 'אין עובדות שמתאימות לחיפוש.';
+
+  @override
+  String get sortLabel => 'מיון המקומות';
+
+  @override
+  String get sortSuggested => 'מומלץ';
+
+  @override
+  String get sortName => 'שם';
+
+  @override
+  String get sortCountry => 'מדינה';
+
+  @override
+  String get sortOldest => 'מהעתיק ביותר';
+
+  @override
+  String get nearbyTitle => 'המקומות הקרובים ביותר';
+
+  @override
+  String distanceKm(String km) {
+    return '$km ק״מ';
+  }
+
+  @override
+  String get compareTitle => 'השוואת שני מקומות';
+
+  @override
+  String get compareFirst => 'מקום ראשון';
+
+  @override
+  String get compareSecond => 'מקום שני';
+
+  @override
+  String get comparePeriod => 'תקופה';
+
+  @override
+  String get compareDistance => 'המרחק ביניהם';
+
+  @override
+  String get sitesTimelineTitle => 'ציר הזמן של כל המקומות';
+
+  @override
+  String get flashcardsTitle => 'כרטיסיות לימוד';
+
+  @override
+  String get flashcardsShow => 'הצגת התשובה';
+
+  @override
+  String get flashcardsKnow => 'ידעתי';
+
+  @override
+  String get flashcardsAgain => 'להציג שוב בהמשך';
+
+  @override
+  String flashcardsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'נשארו $count כרטיסיות',
+      one: 'נשארה כרטיסייה אחת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flashcardsDone => 'אתם יודעים את כל הכרטיסיות!';
+
+  @override
+  String get mixedQuizTitle => 'חידון מעורב: 10 שאלות';
+
+  @override
+  String get quizHistoryTitle => 'היסטוריית החידונים';
+
+  @override
+  String get quizHistoryEmpty => 'סיימו חידון כדי לראות אותו כאן.';
+
+  @override
+  String get quizHistoryClear => 'ניקוי היסטוריית החידונים';
+
+  @override
+  String get visitDateAdd => 'הוספת תאריך הביקור';
+
+  @override
+  String visitDateOn(String date) {
+    return 'ביקור בתאריך $date';
+  }
+
+  @override
+  String get ratingTitle => 'הדירוג שלי';
+
+  @override
+  String ratingStars(int count) {
+    return '$count מתוך 5 כוכבים';
+  }
+
+  @override
+  String get badgesTitle => 'תגים';
+
+  @override
+  String badgesProgress(int earned, int total) {
+    return 'הושגו $earned מתוך $total';
+  }
+
+  @override
+  String get badgeFirstVisit => 'ביקור במקום הראשון';
+
+  @override
+  String get badgeFiveVisits => 'ביקור ב-5 מקומות';
+
+  @override
+  String get badgeAllVisits => 'ביקור בכל המקומות';
+
+  @override
+  String get badgeFirstNote => 'כתיבת ההערה הראשונה';
+
+  @override
+  String get badgeFirstQuiz => 'סיום החידון הראשון';
+
+  @override
+  String get badgePerfectQuiz => 'מענה נכון על חידון שלם';
+
+  @override
+  String get badgeAllQuizzes => 'ציון מלא בכל החידונים';
+
+  @override
+  String get badgeThreeRatings => 'דירוג 3 מקומות';
+
+  @override
+  String get tripTitle => 'תכנון טיול';
+
+  @override
+  String get tripEmpty => 'הוסיפו מקומות כדי לתכנן טיול.';
+
+  @override
+  String get tripAdd => 'הוספת מקום';
+
+  @override
+  String tripTotal(String km) {
+    return 'כ-$km ק״מ בקו אווירי';
+  }
+
+  @override
+  String get tripShorten => 'סידור במסלול קצר יותר';
+
+  @override
+  String get tripOpenMap => 'פתיחת המסלול ב-Google Maps';
+
+  @override
+  String get moveUp => 'הזזה למעלה';
+
+  @override
+  String get moveDown => 'הזזה למטה';
+
+  @override
+  String get removeItem => 'הסרה';
+
+  @override
+  String get packingTitle => 'רשימת ציוד';
+
+  @override
+  String get packingAdd => 'הוספת פריט';
+
+  @override
+  String packingProgress(int done, int total) {
+    return 'נארזו $done מתוך $total';
+  }
+
+  @override
+  String get packingReset => 'ביטול כל הסימונים';
+
+  @override
+  String get packPassport => 'דרכון או תעודת זהות';
+
+  @override
+  String get packWater => 'בקבוק מים';
+
+  @override
+  String get packHat => 'כובע';
+
+  @override
+  String get packShoes => 'נעלי הליכה';
+
+  @override
+  String get packSunscreen => 'קרם הגנה';
+
+  @override
+  String get packCharger => 'מטען לטלפון';
+
+  @override
+  String get packMedicine => 'תרופות אישיות';
+
+  @override
+  String get packTickets => 'כרטיסים והזמנות';
+
+  @override
+  String get notesExport => 'שיתוף ההערות שלי';
+
+  @override
+  String get backupTitle => 'גיבוי הנתונים שלי';
+
+  @override
+  String get backupBody =>
+      'ההערות, הביקורים, הציונים והטיול נשמרים רק בטלפון הזה. העתיקו את טקסט הגיבוי ושמרו אותו במקום בטוח, או הדביקו אותו בטלפון חדש.';
+
+  @override
+  String get backupCopy => 'העתקת הגיבוי';
+
+  @override
+  String get backupCopied =>
+      'הגיבוי הועתק. הוא כולל את ההערות שלכם, אז שתפו אותו בזהירות.';
+
+  @override
+  String get backupPaste => 'הדביקו כאן גיבוי';
+
+  @override
+  String get backupRestore => 'שחזור';
+
+  @override
+  String get backupConfirm =>
+      'הפעולה תחליף את ההערות, הביקורים, הציונים והטיול שנמצאים עכשיו בטלפון. אי אפשר לבטל אותה.';
+
+  @override
+  String get backupInvalid => 'זה לא גיבוי תקין של PastVoy. שום דבר לא השתנה.';
+
+  @override
+  String get backupRestored => 'הנתונים שלכם שוחזרו.';
 }

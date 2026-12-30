@@ -11,7 +11,9 @@ import '../../discover/presentation/widgets/destination_card.dart';
 import '../../discover/presentation/saved_destinations_controller.dart';
 import '../../discover/presentation/saved_destinations_screen.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
+import '../../history/presentation/daily_fact_card.dart';
 import '../../settings/presentation/settings_screen.dart';
+import '../../toolbox/presentation/toolbox_screen.dart';
 import 'widgets/your_journey_section.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -102,6 +104,21 @@ class HomeScreen extends StatelessWidget {
           ),
           SliverToBoxAdapter(
             child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 28),
+              child: FilledButton.tonalIcon(
+                key: const Key('open-toolbox'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ToolboxScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.handyman_outlined),
+                label: Text(localizations.toolboxTitle),
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
@@ -163,6 +180,12 @@ class HomeScreen extends StatelessWidget {
                 icon: const Icon(Icons.travel_explore_rounded),
                 label: Text(localizations.discoverHistoricalDestinations),
               ),
+            ),
+          ),
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(20, 0, 20, 28),
+              child: DailyFactCard(),
             ),
           ),
           SliverToBoxAdapter(
