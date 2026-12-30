@@ -287,5 +287,9 @@
   "quizYourAnswer": "Deine Antwort: {answer}",
   "quizCorrectAnswer": "Richtige Antwort: {answer}",
   "visitNotesSearchHint": "Notizen durchsuchen",
-  "visitNotesNoMatches": "Keine Notiz passt zu deiner Suche."
+  "visitNotesNoMatches": "Keine Notiz passt zu deiner Suche.",
+  "placeGuideIntro": "Stell eine Frage zu diesem Ort. Die Antworten stammen aus der in der App gespeicherten Geschichte. Das ist keine Live-KI.",
+  "placeGuideQuestion": "Deine Frage",
+  "placeGuidePeriods": "Oder wähle eine Epoche",
+  "placeGuideNoMatch": "Dazu ist in der App nichts gespeichert. Versuche andere Wörter oder wähle eine Epoche."
 }

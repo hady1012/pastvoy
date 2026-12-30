@@ -287,5 +287,9 @@
   "quizYourAnswer": "התשובה שלך: {answer}",
   "quizCorrectAnswer": "התשובה הנכונה: {answer}",
   "visitNotesSearchHint": "חיפוש בהערות שלך",
-  "visitNotesNoMatches": "אין הערות שמתאימות לחיפוש."
+  "visitNotesNoMatches": "אין הערות שמתאימות לחיפוש.",
+  "placeGuideIntro": "שאלו על המקום הזה. התשובות מגיעות מההיסטוריה ששמורה באפליקציה. זו לא בינה מלאכותית חיה.",
+  "placeGuideQuestion": "השאלה שלכם",
+  "placeGuidePeriods": "או בחרו תקופה",
+  "placeGuideNoMatch": "אין באפליקציה עובדה שמורה על כך. נסו מילים אחרות או בחרו תקופה."
 }

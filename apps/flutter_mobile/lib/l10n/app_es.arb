@@ -287,5 +287,9 @@
   "quizYourAnswer": "Tu respuesta: {answer}",
   "quizCorrectAnswer": "Respuesta correcta: {answer}",
   "visitNotesSearchHint": "Busca en tus notas",
-  "visitNotesNoMatches": "Ninguna nota coincide con tu búsqueda."
+  "visitNotesNoMatches": "Ninguna nota coincide con tu búsqueda.",
+  "placeGuideIntro": "Pregunta sobre este lugar. Las respuestas vienen de la historia guardada en la app. No es IA en directo.",
+  "placeGuideQuestion": "Tu pregunta",
+  "placeGuidePeriods": "O elige un período",
+  "placeGuideNoMatch": "La app no tiene datos guardados sobre eso. Prueba otras palabras o elige un período."
 }

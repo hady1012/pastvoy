@@ -4,10 +4,12 @@ import 'package:flutter/services.dart';
 import '../../../core/media/network_media.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../experience/data/bundled_content_pack_repository.dart';
+import '../../place_guide/presentation/place_guide_screen.dart';
 import '../../quiz/data/local_quiz_repository.dart';
 import '../../quiz/presentation/quiz_progress_controller.dart';
 import '../../quiz/presentation/quiz_screen.dart';
 import '../../recently_viewed/presentation/recently_viewed_controller.dart';
+import '../../time_travel/data/time_travel_repository.dart';
 import '../../time_travel/presentation/time_travel_screen.dart';
 import '../../visit_notes/presentation/visit_notes_controller.dart';
 import '../../visited/presentation/visited_places_controller.dart';
@@ -227,6 +229,24 @@ class DestinationDetailsScreen extends StatelessWidget {
                               onPressed: () => _openDirections(context, point),
                               icon: const Icon(Icons.directions_rounded),
                               label: Text(localizations.getDirections),
+                            ),
+                          ),
+                        ],
+                        if (TimeTravelRepository.supports(destination.id)) ...[
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              key: const Key('open-place-guide'),
+                              onPressed: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => PlaceGuideScreen(
+                                    destination: destination,
+                                  ),
+                                ),
+                              ),
+                              icon: const Icon(Icons.question_answer_outlined),
+                              label: Text(localizations.askPastVoy),
                             ),
                           ),
                         ],
