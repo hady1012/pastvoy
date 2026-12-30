@@ -13,6 +13,7 @@ class TripScreen extends StatelessWidget {
 
   final MyData data;
 
+  /// Lets the user choose a place that is not in the trip yet.
   Future<void> _add(BuildContext context, List<String> stops) async {
     final id = await showModalBottomSheet<String>(
       context: context,
@@ -41,12 +42,14 @@ class TripScreen extends StatelessWidget {
     await reportFailedSave(context, data.trip.save([...stops, id]));
   }
 
+  /// Moves a stop in the list and saves the new order.
   void _move(BuildContext context, List<String> stops, int from, int to) {
     final next = [...stops];
     next.insert(to, next.removeAt(from));
     reportFailedSave(context, data.trip.save(next));
   }
 
+  /// Opens the route, or tells the user that no maps app could be opened.
   Future<void> _openMap(BuildContext context, Uri uri) async {
     final message = AppLocalizations.of(context).directionsUnavailable;
     final messenger = ScaffoldMessenger.of(context);
@@ -129,18 +132,6 @@ class TripScreen extends StatelessWidget {
               icon: const Icon(Icons.add_rounded),
               label: Text(strings.tripAdd),
             ),
-          if (stops.length > 2) ...[
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              key: const Key('trip-shorten'),
-              onPressed: () => reportFailedSave(
-                context,
-                data.trip.save(shorterOrder(stops)),
-              ),
-              icon: const Icon(Icons.route_rounded),
-              label: Text(strings.tripShorten),
-            ),
-          ],
           if (map != null) ...[
             const SizedBox(height: 10),
             OutlinedButton.icon(

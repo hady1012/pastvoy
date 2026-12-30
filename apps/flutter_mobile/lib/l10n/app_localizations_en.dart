@@ -1046,8 +1046,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sitesMapTitle => 'Map of all places';
 
   @override
-  String get sitesMapHint =>
-      'Tap a marker to choose a place. Tap a number to zoom in.';
+  String get sitesMapHint => 'Tap a marker or a name to choose a place.';
 
   @override
   String get sitesMapCredit => 'Map data: Natural Earth';
@@ -1225,9 +1224,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String tripTotal(String km) {
     return 'About $km km in a straight line';
   }
-
-  @override
-  String get tripShorten => 'Put in a shorter order';
 
   @override
   String get tripOpenMap => 'Open route in Google Maps';

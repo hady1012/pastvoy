@@ -1871,7 +1871,7 @@ abstract class AppLocalizations {
   /// No description provided for @sitesMapHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap a marker to choose a place. Tap a number to zoom in.'**
+  /// **'Tap a marker or a name to choose a place.'**
   String get sitesMapHint;
 
   /// No description provided for @sitesMapCredit.
@@ -2185,12 +2185,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About {km} km in a straight line'**
   String tripTotal(String km);
-
-  /// No description provided for @tripShorten.
-  ///
-  /// In en, this message translates to:
-  /// **'Put in a shorter order'**
-  String get tripShorten;
 
   /// No description provided for @tripOpenMap.
   ///

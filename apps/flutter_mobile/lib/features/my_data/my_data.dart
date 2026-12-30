@@ -49,6 +49,9 @@ class PackingState {
 }
 
 /// Personal data of the travel tools, saved only on this device.
+///
+/// Each kind of data is one [JsonValue]. `decode` turns the saved JSON into
+/// Dart objects and `encode` does the opposite.
 class MyData {
   MyData(this._store, {this.onRestored})
     : quizHistory = JsonValue(
@@ -123,6 +126,7 @@ class MyData {
   final JsonValue<List<String>> trip;
   final JsonValue<PackingState> packing;
 
+  /// All values in one list, for actions that apply to every one of them.
   List<JsonValue<Object?>> get _values => [
     quizHistory,
     visitDates,
@@ -131,6 +135,7 @@ class MyData {
     packing,
   ];
 
+  /// Reads everything from storage when the app starts.
   Future<void> load() =>
       Future.wait([for (final value in _values) value.load()]);
 
@@ -140,12 +145,14 @@ class MyData {
     }
   }
 
+  /// Adds a quiz at the top of the history and drops the oldest ones.
   Future<bool> addQuizAttempt(QuizAttempt attempt) => quizHistory.save(
     [attempt, ...quizHistory.value].take(maxQuizHistory).toList(),
   );
 
   /// Sets the visit date, or removes it when [date] is null.
   Future<bool> setVisitDate(String destinationId, DateTime? date) {
+    // Change a copy: the saved value must stay as it is if saving fails.
     final next = {...visitDates.value}..remove(destinationId);
     if (date != null) next[destinationId] = date;
     return visitDates.save(next);
@@ -162,7 +169,7 @@ class MyData {
     return ratings.save(next);
   }
 
-  /// Everything a backup contains.
+  /// The storage names of everything a backup contains.
   Set<String> get backupKeys => {
     for (final value in _values) value.storageName,
     QuizProgressController.storageKey,
@@ -171,58 +178,77 @@ class MyData {
     RecentlyViewedController.storageKey,
   };
 
+  /// Returns all saved data as one JSON text that the user can copy.
   Future<String> createBackup() async {
-    final data = <String, String>{};
-    for (final key in backupKeys) {
-      final value = await _store.read(key);
-      if (value != null) data[key] = value;
-    }
-    return jsonEncode({'app': 'PastVoy', 'version': 1, 'data': data});
+    final saved = await _readAll();
+    // Names without a value have nothing to back up.
+    saved.removeWhere((name, value) => value == null);
+    return jsonEncode({'app': 'PastVoy', 'version': 1, 'data': saved});
   }
 
-  /// Replaces the saved data with [backup]. Returns `false`, leaving the data
-  /// as it was, when the text is not a backup or could not be saved.
+  /// Replaces the saved data with [backup].
+  ///
+  /// The text is checked completely before anything is replaced, and the old
+  /// data is put back if saving fails. In both cases this returns `false`.
   Future<bool> restoreBackup(String backup) async {
-    final Map<String, String> data;
+    final data = _parseBackup(backup);
+    if (data == null) return false;
+    Map<String, String?>? old;
     try {
-      final json = jsonDecode(backup) as Map<String, dynamic>;
-      if (json['app'] != 'PastVoy' || json['version'] != 1) return false;
-      data = (json['data'] as Map<String, dynamic>).cast<String, String>();
-      // Reading every entry finds damaged ones before anything is replaced.
-      for (final entry in data.entries) {
-        if (!backupKeys.contains(entry.key)) return false;
-        final decoded = jsonDecode(entry.value);
-        for (final value in _values) {
-          if (value.storageName == entry.key) value.decode(decoded);
-        }
-      }
-    } on Object {
-      return false;
-    }
-    final previous = <String, String?>{};
-    try {
-      for (final key in backupKeys) {
-        previous[key] = await _store.read(key);
-      }
-      for (final key in backupKeys) {
-        await _store.write(key, data[key]);
-      }
+      old = await _readAll();
+      await _writeAll(data);
     } on Exception {
-      for (final entry in previous.entries) {
-        try {
-          await _store.write(entry.key, entry.value);
-        } on Exception catch (error) {
-          debugPrint('${entry.key}: $error');
-        }
-      }
+      if (old != null) await _putBack(old);
       return false;
     }
+    // The screens still show the old values until everything is read again.
     await load();
     await onRestored?.call();
     return true;
   }
+
+  Future<Map<String, String?>> _readAll() async => {
+    for (final key in backupKeys) key: await _store.read(key),
+  };
+
+  /// Saves every value; a name that is missing from [data] is cleared.
+  Future<void> _writeAll(Map<String, String?> data) async {
+    for (final key in backupKeys) {
+      await _store.write(key, data[key]);
+    }
+  }
+
+  Future<void> _putBack(Map<String, String?> old) async {
+    try {
+      await _writeAll(old);
+    } on Exception catch (error) {
+      debugPrint('Old data could not be put back: $error');
+    }
+  }
+
+  /// Checks the backup text and returns its data, or null when it is wrong.
+  Map<String, String>? _parseBackup(String backup) {
+    try {
+      final json = jsonDecode(backup) as Map<String, dynamic>;
+      if (json['app'] != 'PastVoy' || json['version'] != 1) return null;
+      final data = {
+        for (final entry in (json['data'] as Map<String, dynamic>).entries)
+          entry.key: entry.value as String,
+      };
+      if (!backupKeys.containsAll(data.keys)) return null;
+      // Decoding throws when a value is damaged.
+      for (final value in _values) {
+        final text = data[value.storageName];
+        if (text != null) value.decode(jsonDecode(text));
+      }
+      return data;
+    } on Object {
+      return null;
+    }
+  }
 }
 
+/// Gives every screen below it access to [MyData].
 class MyDataScope extends InheritedWidget {
   const MyDataScope({required this.data, required super.child, super.key});
 

@@ -1054,7 +1054,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sitesMapHint =>
-      'Tippe auf eine Markierung, um einen Ort zu wählen. Tippe auf eine Zahl, um heranzuzoomen.';
+      'Tippe auf eine Markierung oder einen Namen, um einen Ort zu wählen.';
 
   @override
   String get sitesMapCredit => 'Kartendaten: Natural Earth';
@@ -1231,9 +1231,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String tripTotal(String km) {
     return 'Etwa $km km Luftlinie';
   }
-
-  @override
-  String get tripShorten => 'Kürzer anordnen';
 
   @override
   String get tripOpenMap => 'Route in Google Maps öffnen';

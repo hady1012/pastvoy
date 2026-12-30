@@ -67,6 +67,7 @@ class _QuizScreenState extends State<QuizScreen> {
     });
   }
 
+  /// Starts a new session with only the missed questions.
   void _practiseMistakes() {
     setState(() {
       _session = QuizSession(_session.missedQuestions);

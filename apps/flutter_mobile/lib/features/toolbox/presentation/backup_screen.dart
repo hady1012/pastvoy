@@ -28,6 +28,7 @@ class _BackupScreenState extends State<BackupScreen> {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message)));
 
+  /// Puts the backup text on the clipboard.
   Future<void> _copy() async {
     final strings = AppLocalizations.of(context);
     try {
@@ -39,6 +40,8 @@ class _BackupScreenState extends State<BackupScreen> {
     }
   }
 
+  /// Restores the pasted text after the user has confirmed, because the
+  /// current data is replaced.
   Future<void> _restore() async {
     final strings = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(

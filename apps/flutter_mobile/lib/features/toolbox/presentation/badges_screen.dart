@@ -16,6 +16,7 @@ class BadgesScreen extends StatelessWidget {
 
   final MyData data;
 
+  /// Collects the numbers the badges depend on from all saved data.
   BadgeProgress _progress(BuildContext context) {
     final places = LocalDestinationRepository.instance.destinations;
     final scores = QuizProgressScope.maybeOf(context);

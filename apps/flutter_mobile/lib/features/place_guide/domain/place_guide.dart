@@ -8,11 +8,12 @@ class GuideFact {
   final String text;
 }
 
-/// Answers questions about one place from its own bundled history.
+/// Answers questions about one place from the history saved in the app.
 ///
-/// This is a keyword search, not an AI model: it only ever returns sentences
-/// that are already in the app, so it cannot invent history.
+/// This is a word search, not an AI model. It only returns sentences that are
+/// already in the app, so it can never invent history.
 class PlaceGuide {
+  /// Turns the place's periods into one flat list of facts.
   PlaceGuide(TimeTravelPlace place, String languageCode)
     : facts = [
         for (final period in place.periods)
@@ -23,81 +24,45 @@ class PlaceGuide {
   static const maxQuestionLength = 240;
   static const _maxAnswers = 2;
 
+  /// Question words appear in many sentences but do not say what the question
+  /// is about, so they are not searched for.
+  static const _questionWords = {
+    'what', 'when', 'where', 'there', 'which', 'about', 'this', 'that', //
+    'with', 'from', 'have', 'does', 'were',
+  };
+
   final List<GuideFact> facts;
 
-  /// The place's periods, offered as suggested questions.
+  /// The names of the periods, without repeats (a Set keeps each name once).
   List<String> get periods => {for (final fact in facts) fact.period}.toList();
 
-  List<GuideFact> about(String period) => [
-    for (final fact in facts)
-      if (fact.period == period) fact,
-  ];
+  /// All facts of one period.
+  List<GuideFact> about(String period) =>
+      facts.where((fact) => fact.period == period).toList();
 
-  /// The best matching facts, or an empty list when nothing matches.
+  /// The facts that contain the most words of [question].
   ///
-  /// A word found in few facts says more than one found in many, so each
-  /// match adds `1 / number of facts containing the word`. Words found in
-  /// more than half of the facts are ignored.
+  /// Returns an empty list when no word is found, and the screen then says
+  /// that it has no answer.
   List<GuideFact> ask(String question) {
-    final factWords = [
-      for (final fact in facts) _words('${fact.period} ${fact.text}'),
-    ];
-    final scores = List<double>.filled(facts.length, 0);
-    for (final word in _words(question).difference(_commonWords)) {
-      final matches = [
-        for (var i = 0; i < factWords.length; i++)
-          if (factWords[i].any((other) => _sameWord(word, other))) i,
-      ];
-      if (matches.isEmpty || matches.length > facts.length / 2) continue;
-      for (final i in matches) {
-        scores[i] += 1 / matches.length;
-      }
-    }
-    final ranked =
-        [
-          for (var i = 0; i < facts.length; i++)
-            if (scores[i] > 0) i,
-        ]..sort((a, b) {
-          final byScore = scores[b].compareTo(scores[a]);
-          return byScore != 0 ? byScore : a.compareTo(b);
-        });
-    return [for (final i in ranked.take(_maxAnswers)) facts[i]];
+    final words = _searchWords(question);
+    final matches = facts.where((fact) => _score(fact, words) > 0).toList();
+    // Highest score first.
+    matches.sort((a, b) => _score(b, words).compareTo(_score(a, words)));
+    return matches.take(_maxAnswers).toList();
   }
 
-  /// Lower-case words of three or more letters or digits, in any alphabet.
-  static Set<String> _words(String text) => {
-    for (final match in RegExp(
-      r'[\p{L}\p{M}\p{N}]{3,}',
-      unicode: true,
-    ).allMatches(text.toLowerCase()))
-      match.group(0)!,
-  };
-
-  /// Treats "earthquake" and "earthquakes" as the same word. In Hebrew and
-  /// Arabic short words are attached to the front, so endings match too.
-  static bool _sameWord(String a, String b) {
-    if (a == b) return true;
-    final short = a.length < b.length ? a : b;
-    final long = a.length < b.length ? b : a;
-    if (short.length < 4 || long.length - short.length > 3) return false;
-    if (long.startsWith(short)) return true;
-    return _rightToLeft.hasMatch(short) && long.endsWith(short);
+  /// How many of [words] appear in the fact.
+  int _score(GuideFact fact, List<String> words) {
+    final text = '${fact.period} ${fact.text}'.toLowerCase();
+    return words.where(text.contains).length;
   }
 
-  static final _rightToLeft = RegExp(r'[\u0590-\u06FF]');
-
-  /// Question words and other words that say nothing about the topic.
-  static const _commonWords = {
-    'the', 'and', 'was', 'were', 'did', 'does', 'what', 'when', 'where', //
-    'who', 'why', 'how', 'which', 'about', 'for', 'with', 'this', 'that',
-    'here', 'there', 'tell', 'has', 'have', 'had', 'are', 'its', 'from',
-    'מתי', 'איפה', 'למה', 'איך', 'היה', 'היו', 'הוא', 'היא', 'متى', 'أين',
-    'لماذا', 'كيف', 'كان', 'كانت', 'هذا', 'هذه', 'ماذا', 'quand',
-    'pourquoi', 'comment', 'qui', 'que', 'est', 'les', 'des', 'une',
-    'dans', 'pour', 'cuándo', 'dónde', 'por', 'qué', 'cómo', 'quién',
-    'fue', 'los', 'las', 'una', 'del', 'para', 'con', 'wann', 'warum',
-    'wie', 'wer', 'der', 'die', 'das', 'und', 'ist', 'war', 'den', 'dem',
-    'ein', 'eine', 'quando', 'dove', 'perché', 'come', 'chi', 'cosa',
-    'che', 'gli', 'della', 'onde', 'quem', 'como', 'foi', 'uma', 'dos',
-  };
+  /// Splits the question into words. Words of up to three letters ("the",
+  /// "was") are skipped because they match almost every fact.
+  List<String> _searchWords(String question) => question
+      .toLowerCase()
+      .split(RegExp(r'[\s?!.,]+'))
+      .where((word) => word.length > 3 && !_questionWords.contains(word))
+      .toList();
 }
