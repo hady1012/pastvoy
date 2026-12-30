@@ -53,7 +53,7 @@ class MyData {
   MyData(this._store, {this.onRestored})
     : quizHistory = JsonValue(
         _store,
-        storageKey: 'pastvoy.quiz_history_v1',
+        storageName: 'pastvoy.quiz_history_v1',
         empty: const [],
         decode: (json) => [
           for (final item in json! as List<dynamic>)
@@ -63,7 +63,7 @@ class MyData {
       ),
       visitDates = JsonValue(
         _store,
-        storageKey: 'pastvoy.visit_dates_v1',
+        storageName: 'pastvoy.visit_dates_v1',
         empty: const {},
         decode: (json) => (json! as Map<String, dynamic>).map(
           (id, date) => MapEntry(id, DateTime.parse(date as String)),
@@ -73,7 +73,7 @@ class MyData {
       ),
       ratings = JsonValue(
         _store,
-        storageKey: 'pastvoy.ratings_v1',
+        storageName: 'pastvoy.ratings_v1',
         empty: const {},
         decode: (json) => {
           for (final entry in (json! as Map<String, dynamic>).entries)
@@ -83,14 +83,14 @@ class MyData {
       ),
       trip = JsonValue(
         _store,
-        storageKey: 'pastvoy.trip_v1',
+        storageName: 'pastvoy.trip_v1',
         empty: const [],
         decode: (json) => (json! as List<dynamic>).cast<String>().toList(),
         encode: (value) => value,
       ),
       packing = JsonValue(
         _store,
-        storageKey: 'pastvoy.packing_v1',
+        storageName: 'pastvoy.packing_v1',
         empty: const PackingState(),
         decode: (json) {
           final map = json! as Map<String, dynamic>;
@@ -164,7 +164,7 @@ class MyData {
 
   /// Everything a backup contains.
   Set<String> get backupKeys => {
-    for (final value in _values) value.storageKey,
+    for (final value in _values) value.storageName,
     QuizProgressController.storageKey,
     VisitNotesController.storageKey,
     VisitedPlacesController.storageKey,
@@ -193,7 +193,7 @@ class MyData {
         if (!backupKeys.contains(entry.key)) return false;
         final decoded = jsonDecode(entry.value);
         for (final value in _values) {
-          if (value.storageKey == entry.key) value.decode(decoded);
+          if (value.storageName == entry.key) value.decode(decoded);
         }
       }
     } on Object {

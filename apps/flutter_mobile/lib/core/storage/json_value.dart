@@ -11,14 +11,14 @@ import 'key_value_store.dart';
 class JsonValue<T> extends ChangeNotifier {
   JsonValue(
     this._store, {
-    required this.storageKey,
+    required this.storageName,
     required this.empty,
     required this.decode,
     required this.encode,
   }) : _value = empty;
 
   final KeyValueStore _store;
-  final String storageKey;
+  final String storageName;
   final T empty;
   final T Function(Object? json) decode;
   final Object? Function(T value) encode;
@@ -29,10 +29,10 @@ class JsonValue<T> extends ChangeNotifier {
 
   Future<void> load() async {
     try {
-      final raw = await _store.read(storageKey);
+      final raw = await _store.read(storageName);
       _value = raw == null ? empty : decode(jsonDecode(raw));
     } on Object catch (error) {
-      debugPrint('$storageKey: $error');
+      debugPrint('$storageName: $error');
       _value = empty;
     }
     if (!_disposed) notifyListeners();
@@ -41,7 +41,7 @@ class JsonValue<T> extends ChangeNotifier {
   /// Returns `false`, and keeps the old value, if saving failed.
   Future<bool> save(T next) async {
     try {
-      await _store.write(storageKey, jsonEncode(encode(next)));
+      await _store.write(storageName, jsonEncode(encode(next)));
     } on Exception {
       return false;
     }
