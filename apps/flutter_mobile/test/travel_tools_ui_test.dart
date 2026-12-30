@@ -251,12 +251,9 @@ void main() {
 
     await data.trip.save(['stonehenge', 'petra-demo', 'colosseum-demo']);
     await tester.pumpAndSettle();
-    await _tap(tester, 'trip-shorten');
-    expect(data.trip.value, ['stonehenge', 'colosseum-demo', 'petra-demo']);
-
     await tester.tap(find.byTooltip('Move down').first);
     await tester.pumpAndSettle();
-    expect(data.trip.value.first, 'colosseum-demo');
+    expect(data.trip.value, ['petra-demo', 'stonehenge', 'colosseum-demo']);
 
     await _tap(tester, 'trip-open-map');
     expect(links.single.method, 'openUrl');

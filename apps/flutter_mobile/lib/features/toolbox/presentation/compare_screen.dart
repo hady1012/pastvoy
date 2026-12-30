@@ -19,6 +19,8 @@ class _CompareScreenState extends State<CompareScreen> {
   late Destination _first = _places[0];
   late Destination _second = _places[1];
 
+  /// A list of places, without the one chosen in the [other] picker, so a
+  /// place cannot be compared with itself.
   Widget _picker(
     String label,
     Destination value,

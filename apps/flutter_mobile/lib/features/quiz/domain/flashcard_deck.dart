@@ -16,14 +16,17 @@ class FlashcardDeck {
   bool get revealed => _revealed;
   QuizQuestion get current => _cards.first;
 
+  /// Shows the answer of the current card.
   void reveal() => _revealed = true;
 
+  /// Removes the card. Ignored until the answer has been shown.
   void know() {
     if (!_revealed || finished) return;
     _cards.removeAt(0);
     _revealed = false;
   }
 
+  /// Moves the card to the bottom of the deck.
   void again() {
     if (!_revealed || finished) return;
     _cards.add(_cards.removeAt(0));

@@ -17,6 +17,7 @@ class MyVisitCard extends StatelessWidget {
   final MyData data;
   final bool visited;
 
+  /// Lets the user pick a day in the past and saves it.
   Future<void> _pickDate(BuildContext context, DateTime? current) async {
     final today = DateUtils.dateOnly(DateTime.now());
     final date = await showDatePicker(

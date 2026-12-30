@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../../time_travel/data/time_travel_repository.dart';
 
 /// One sentence of a place's history.
@@ -13,29 +15,25 @@ class PlaceFact {
   final String text;
 }
 
-/// All facts, with the places taking turns so neighbours differ.
+/// Collects the facts of all [places] in one list.
 ///
 /// The last line about "today" ends with an instruction for the film ("look
-/// around and switch periods"), which makes no sense elsewhere, so it is
-/// left out.
+/// around and switch periods"), which makes no sense elsewhere, so only the
+/// first line of that period is used.
 List<PlaceFact> placeFacts(List<TimeTravelPlace> places, String language) {
-  final perPlace = [
-    for (final place in places)
-      [
-        for (final period in place.periods)
-          for (final (index, line) in period.lines(language).indexed)
-            if (period.id != 'today' || index == 0)
-              PlaceFact(
-                destinationId: place.destinationId,
-                period: period.label(language),
-                text: line,
-              ),
-      ],
-  ];
   final facts = <PlaceFact>[];
-  for (var i = 0; perPlace.any((list) => i < list.length); i++) {
-    for (final list in perPlace) {
-      if (i < list.length) facts.add(list[i]);
+  for (final place in places) {
+    for (final period in place.periods) {
+      final lines = period.lines(language);
+      for (final line in period.id == 'today' ? lines.take(1) : lines) {
+        facts.add(
+          PlaceFact(
+            destinationId: place.destinationId,
+            period: period.label(language),
+            text: line,
+          ),
+        );
+      }
     }
   }
   return facts;
@@ -44,30 +42,33 @@ List<PlaceFact> placeFacts(List<TimeTravelPlace> places, String language) {
 /// The same fact all day, and the next one tomorrow.
 PlaceFact? factForDay(List<PlaceFact> facts, DateTime day) {
   if (facts.isEmpty) return null;
-  final days = DateTime.utc(
-    day.year,
-    day.month,
-    day.day,
-  ).difference(DateTime.utc(2026)).inDays;
-  return facts[days % facts.length];
+  // The same seed gives the same order every time, so the list is mixed but
+  // the fact does not change when the app is opened again.
+  final mixed = [...facts]..shuffle(Random(1));
+  // UTC days always have 24 hours; local days can have 23 or 25.
+  final date = DateTime.utc(day.year, day.month, day.day);
+  final dayNumber = date.difference(DateTime.utc(2026)).inDays;
+  // The remainder starts again at the first fact after the last one.
+  return mixed[dayNumber % mixed.length];
 }
 
 /// Facts that contain every word of [query], in any order.
+///
+/// [nameOf] gives the name of a place, so that a search for "petra" finds the
+/// facts of Petra even when they do not mention the name.
 List<PlaceFact> searchFacts(
   List<PlaceFact> facts,
   String query,
   String Function(String destinationId) nameOf,
 ) {
-  final words = query.toLowerCase().split(RegExp(r'\s+'))
-    ..removeWhere((word) => word.isEmpty);
-  if (words.isEmpty) return const [];
-  return [
-    for (final fact in facts)
-      if ('${nameOf(fact.destinationId)} ${fact.period} ${fact.text}'
-              .toLowerCase()
-          case final text when words.every(text.contains))
-        fact,
-  ];
+  final words = query.toLowerCase().trim().split(RegExp(r'\s+'));
+  // Splitting an empty text gives one empty word, which matches everything.
+  if (words.first.isEmpty) return const [];
+  return facts.where((fact) {
+    final text = '${nameOf(fact.destinationId)} ${fact.period} ${fact.text}'
+        .toLowerCase();
+    return words.every(text.contains);
+  }).toList();
 }
 
 /// The year each past period starts, for ordering only. Negative is BCE; a

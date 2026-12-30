@@ -22,7 +22,6 @@ void main() {
       final facts = placeFacts(places, 'en');
       expect(facts, hasLength(60));
       expect(facts.where((f) => f.text.contains('switch')), isEmpty);
-      expect(facts[0].destinationId, isNot(facts[1].destinationId));
     });
 
     test('the daily fact stays for a day and then changes', () async {
@@ -82,19 +81,13 @@ void main() {
       expect(near, hasLength(3));
     });
 
-    test('a shorter order keeps the start and every stop', () {
-      const stops = [
-        'stonehenge',
-        'great-wall',
-        'colosseum-demo',
-        'angkor-wat',
-        'pompeii-ruins',
-      ];
-      final shorter = shorterOrder(stops);
-      expect(shorter.first, 'stonehenge');
-      expect(shorter.toSet(), stops.toSet());
-      expect(routeLength(shorter), lessThan(routeLength(stops)));
-      expect(shorterOrder(const ['petra-demo']), ['petra-demo']);
+    test('the trip length adds up the distances', () {
+      expect(routeLength(const ['petra-demo']), 0);
+      final there = distanceBetween('petra-demo', 'stonehenge')!;
+      expect(
+        routeLength(const ['petra-demo', 'stonehenge', 'petra-demo']),
+        closeTo(there * 2, 0.001),
+      );
     });
 
     test('the map link has the stops in between as waypoints', () {
@@ -247,6 +240,19 @@ void main() {
         contains('Hot day'),
       );
       expect(reloaded, isTrue);
+    });
+
+    test('a restore that cannot be saved keeps the old data', () async {
+      final store = MemoryKeyValueStore();
+      final data = MyData(store);
+      addTearDown(data.dispose);
+      await data.trip.save(['stonehenge']);
+      final backup = await data.createBackup();
+      await data.trip.save(['petra-demo']);
+      store.failWrite = true;
+      expect(await data.restoreBackup(backup), isFalse);
+      expect(data.trip.value, ['petra-demo']);
+      expect(store.values['pastvoy.trip_v1'], contains('petra-demo'));
     });
 
     test('a wrong backup changes nothing', () async {

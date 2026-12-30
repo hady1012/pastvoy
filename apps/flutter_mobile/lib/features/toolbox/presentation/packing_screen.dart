@@ -33,6 +33,7 @@ class _PackingScreenState extends State<PackingScreen> {
   void _save(PackingState state) =>
       reportFailedSave(context, widget.data.packing.save(state));
 
+  /// Adds the typed item, unless it is empty or already in the list.
   void _add() {
     final item = _newItem.text.trim();
     final state = widget.data.packing.value;

@@ -153,13 +153,7 @@ void main() {
     );
     await _settle(tester);
     await _shot(tester, 'map');
-    final group = find.byWidgetPredicate((widget) {
-      final key = widget.key;
-      return key is ValueKey<String> &&
-          key.value.startsWith('marker-') &&
-          key.value.contains('petra-demo+') | key.value.contains('+petra-demo');
-    });
-    if (group.evaluate().isNotEmpty) await tester.tap(group.first);
+    await tester.tap(find.byKey(const Key('marker-petra-demo')));
     await _settle(tester);
     await _shot(tester, 'map-zoomed');
 

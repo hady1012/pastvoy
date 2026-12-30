@@ -25,8 +25,10 @@ class JsonValue<T> extends ChangeNotifier {
   T _value;
   bool _disposed = false;
 
+  /// The current value. Change it with [save], not directly.
   T get value => _value;
 
+  /// Reads the value from storage and tells the screens that use it.
   Future<void> load() async {
     try {
       final raw = await _store.read(storageName);
@@ -35,9 +37,13 @@ class JsonValue<T> extends ChangeNotifier {
       debugPrint('$storageName: $error');
       _value = empty;
     }
+    // Notifying after dispose is an error, and the app may close while the
+    // storage is still being read.
     if (!_disposed) notifyListeners();
   }
 
+  /// Saves [next] first and only then shows it.
+  ///
   /// Returns `false`, and keeps the old value, if saving failed.
   Future<bool> save(T next) async {
     try {

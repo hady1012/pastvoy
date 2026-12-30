@@ -676,7 +676,7 @@
   "placeGuidePeriods": "Or choose a period",
   "placeGuideNoMatch": "The app has no saved fact about that. Try other words or choose a period.",
   "sitesMapTitle": "Map of all places",
-  "sitesMapHint": "Tap a marker to choose a place. Tap a number to zoom in.",
+  "sitesMapHint": "Tap a marker or a name to choose a place.",
   "sitesMapCredit": "Map data: Natural Earth",
   "quizPractiseMistakes": "Practise your mistakes ({count})",
   "@quizPractiseMistakes": {
@@ -781,7 +781,6 @@
       }
     }
   },
-  "tripShorten": "Put in a shorter order",
   "tripOpenMap": "Open route in Google Maps",
   "moveUp": "Move up",
   "moveDown": "Move down",
