@@ -44,9 +44,11 @@ List<PlaceFact> placeFacts(List<TimeTravelPlace> places, String language) {
 /// The same fact all day, and the next one tomorrow.
 PlaceFact? factForDay(List<PlaceFact> facts, DateTime day) {
   if (facts.isEmpty) return null;
-  final days = DateTime.utc(day.year, day.month, day.day)
-      .difference(DateTime.utc(2026))
-      .inDays;
+  final days = DateTime.utc(
+    day.year,
+    day.month,
+    day.day,
+  ).difference(DateTime.utc(2026)).inDays;
   return facts[days % facts.length];
 }
 
@@ -62,7 +64,7 @@ List<PlaceFact> searchFacts(
   return [
     for (final fact in facts)
       if ('${nameOf(fact.destinationId)} ${fact.period} ${fact.text}'
-          .toLowerCase()
+              .toLowerCase()
           case final text when words.every(text.contains))
         fact,
   ];
